@@ -85,7 +85,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .item.done span{text-decoration:line-through;color:#9a918a}
 /* recipes */
 .recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.rc{border:1.5px solid var(--rule);border-radius:12px;padding:20px 22px;background:#fff}
+.rc{border:1.5px solid var(--rule);border-radius:12px;padding:0 22px 20px;background:#fff;overflow:hidden}
+.rc .ph{display:block;width:calc(100% + 44px);margin:0 -22px 16px;height:220px;object-fit:cover;background:#f3ece2}
+.rc svg.ph{height:220px}
+.credit{font-size:13px;color:var(--soft);margin:-8px 0 18px}
 .rc h3{font-size:25px;color:var(--pine)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .tags span{font-size:13px;font-weight:700;background:#f6ede0;color:#6b4b12;padding:3px 10px;border-radius:999px;white-space:nowrap}
@@ -245,6 +248,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 <section id="recipes" class="sheet">
  <h2>Recipe cards</h2>
  <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive. Cards marked "From your pins" are the new additions.</p>
+ <p class="credit">Photos are from the Pinterest screenshots you shared and belong to their creators. The sugared cranberries and peppermint bark are drawings.</p>
  <div class="recipes" id="recipeList"></div>
  <h2 style="margin-top:32px;font-size:32px">Drinks</h2>
  <div class="recipes drinks" id="drinkList" style="margin-top:18px"></div>
@@ -393,7 +397,15 @@ const drinks=[
  {n:'Mistletoe Mimosa',t:['Signature cocktail'],i:['3 oz Prosecco','1½ oz cranberry juice','½ oz orange liqueur','Rosemary sprig + 3 sugared cranberries'],s:['For 7 glasses, mix 1¼ cups cranberry juice with a scant ½ cup orange liqueur in a carafe and chill.','Pour 2 oz of the mix into each flute and top with Prosecco.','Garnish with rosemary and sugared cranberries.']},
  {n:'Crockpot Hot Chocolate',nw:1,t:['About 10 cups','Low 2 hours'],mk:'Start 2 hours before guests',i:['6 cups whole milk','2 cups heavy cream','1 can (14 oz) sweetened condensed milk','2 cups semisweet chocolate chips','1 tsp vanilla extract','Toppings from the Hot Chocolate Bar station'],s:['Add the milk, cream, condensed milk and chocolate chips to the slow cooker.','Cover and cook on low for 2 hours, whisking every 30 minutes, until smooth.','Stir in the vanilla and switch to warm.','Ladle into mugs and let guests add their own toppings.']}
 ];
-const card=r=>`<article class="rc"><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
+const P={'DIY Waffle Bar':'waffle-bar','Mini Chicken & Waffle Sliders':'sliders','Eggnog French Toast Bake':'french-toast','Sausage, Spinach & Gruyère Strata':'strata','Brown-Sugar Christmas Candy Bacon':'bacon','Berry Yogurt Parfait Cups':'parfaits','Christmas Grazing Board & Grinch Skewers':'grazing','Santa Hat Brownie Bites':'brownies','Donut Christmas Tree':'donut-tree','Santa Hat Flutes':'santa-flutes','Mimosa Bar':'mimosa-bar','Mistletoe Mimosa':'mistletoe','Crockpot Hot Chocolate':'hot-chocolate'};
+let cs=11,berries='',bark='';
+const rnd=()=>(cs=cs*16807%2147483647)/2147483647;
+for(let i=0;i<46;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*120,x=300+Math.cos(a)*r*1.5,y=120+Math.sin(a)*r*.45,z=15+rnd()*5;berries+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${z.toFixed(1)}" fill="#a3122a"/><circle r="${z.toFixed(1)}" fill="url(#sug)"/><circle cx="${(-z/3).toFixed(1)}" cy="${(-z/3).toFixed(1)}" r="${(z/3).toFixed(1)}" fill="#fff" opacity=".7"/></g>`}
+const shards=[[60,70,230,40,250,150,80,175],[240,50,400,30,430,140,262,160],[410,60,560,50,545,170,430,150],[100,150,300,140,290,205,90,210],[300,145,500,150,520,210,310,212]];
+shards.forEach((p,i)=>{const pts=p.join(' ');bark+=`<polygon points="${p.map((v,j)=>v+(j%2?10:0)).join(' ')}" fill="#3a1f14"/><polygon points="${pts}" fill="#fbf6ee" stroke="#e5dccd" stroke-width="2"/>`;for(let k=0;k<14;k++){const x=p[0]+rnd()*(p[2]-p[0])*.95+10,y=p[1]+rnd()*((p[5]-p[1])*.8)+8;bark+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(4+rnd()*8).toFixed(0)}" height="${(3+rnd()*5).toFixed(0)}" rx="1.5" fill="${rnd()<.6?'#d0142f':'#fff'}" stroke="#d0142f" stroke-width=".6" transform="rotate(${(rnd()*90).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}});
+const D={'Sugared Cranberries':`<svg class="ph" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="sug" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></radialGradient></defs><rect width="600" height="220" fill="#123b2c"/><ellipse cx="300" cy="150" rx="250" ry="60" fill="#0c2c20"/><ellipse cx="300" cy="130" rx="235" ry="62" fill="#fffdf8"/><ellipse cx="300" cy="122" rx="205" ry="48" fill="#ece3d6"/>${berries}<path d="M120 40l14-14M118 26l18 4" stroke="#2f7a4f" stroke-width="5" stroke-linecap="round"/></svg>`,'Peppermint Bark Favors':`<svg class="ph" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="220" fill="#b3122e"/><rect y="200" width="600" height="20" fill="#7d0c20"/>${bark}</svg>`};
+const pic=r=>P[r.n]?`<img class="ph" src="img/${P[r.n]}.jpg" alt="${esc(r.n)}" loading="lazy">`:(D[r.n]||'');
+const card=r=>`<article class="rc">${pic(r)}<h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
 $('recipeList').innerHTML=recipes.map(card).join('');
 $('drinkList').innerHTML=drinks.map(card).join('');
 
