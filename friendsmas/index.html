@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0405">
+<meta name="description" content="Flannel & Friends: invitation, stations, shopping list, recipes, signs, playlist, quiz and schedule for a cozy Friendsmas pajama brunch.">
 <title>Friendsmas Brunch Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Kaushan+Script&family=Yellowtail&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
@@ -183,11 +185,56 @@ footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
 @media(max-width:700px){.recipes,.quiz,.ros,.stations,.signs{grid-template-columns:minmax(0,1fr)}.frame{max-width:420px;margin:0 auto;width:100%}}
 @media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.q .e{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+/* countdown */
+.count{display:inline-flex;align-items:center;gap:10px;margin:18px auto 0;padding:8px 18px;border-radius:999px;background:#0a0405b3;box-shadow:inset 0 0 0 1px #ffffff2e;font:700 12.5px/1.2 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.count b{font:400 26px/1 "Kaushan Script",cursive;letter-spacing:0;text-transform:none;color:#ff8088;text-shadow:0 0 10px #ff4d5a99}
+.count[hidden]{display:none}
+/* nav: active section + edge fade */
+nav .wrap{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+nav .wrap::-webkit-scrollbar{display:none}
+nav .wrap.end{-webkit-mask-image:none;mask-image:none}
+nav a[aria-current="true"]{background:#c41a2b}
+/* collapsible recipe cards */
+.recipes{align-items:start}
+.rc{padding:0}
+.rc summary{display:block;list-style:none;cursor:pointer;padding:0 22px 18px;border-radius:12px}
+.rc summary::-webkit-details-marker{display:none}
+.rc summary:focus-visible{outline:3px solid #ff8088;outline-offset:-3px}
+.rc .body{padding:0 22px 22px}
+.rc .tags{margin-bottom:12px}
+.more{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;border-radius:999px;background:#2a1a1d;box-shadow:inset 0 0 0 1px #4a3337;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.more svg{width:18px;height:18px;flex:none;transition:transform .2s}
+.rc details[open] .more svg{transform:rotate(45deg)}
+.rc details[open] .more .o{display:none}
+.rc details:not([open]) .more .c{display:none}
+.rc summary:hover .more{background:#3a2226}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+/* shopping extras */
+.grp h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp h3 small{font:700 12px Montserrat,sans-serif;letter-spacing:.08em;color:var(--soft)}
+.grp.alldone h3 small{color:#ff8088}
+.cols.hide .item.done,.cols.hide .grp.alldone{display:none}
+.alldonemsg{display:none;text-align:center;font:400 30px/1.2 "Kaushan Script",cursive;color:#fff;padding:24px 0;text-shadow:0 0 10px #ff4d5a99}
+.cols.hide.complete+.alldonemsg{display:block}
+/* schedule check-off */
+.tl li{display:block;padding:0}
+.tl label{display:grid;grid-template-columns:22px 5.4em minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;cursor:pointer}
+.tl input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--red)}
+.tl li.done b,.tl li.done span{color:#7d6a6c;text-decoration:line-through}
+.tl li.next{box-shadow:inset 3px 0 0 #ff8088;background:linear-gradient(90deg,#ff808817,transparent 70%);padding-left:10px;margin-left:-10px;border-radius:4px}
+.tl li.next span::after{content:"Next up";display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#fff;color:#a3131f;font:800 10.5px/1.6 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px;text-decoration:none}
+/* back to top */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;padding:0;display:grid;place-items:center;box-shadow:0 6px 18px #000a,0 0 0 1px #ffffff2e}
+.totop[hidden]{display:none}
+.totop svg{width:20px;height:20px}
+@media(max-width:480px){.rc summary{padding:0 18px 16px}.rc .body{padding:0 18px 20px}.rc .ph{width:calc(100% + 36px);margin:0 -18px}.pstrip{margin:0 -18px 16px}}
 @media print{
   :root{--ink:#1f1b18;--soft:#5c5550;--rule:#ddd;--pine:#1f1b18;--acc:#a3131f;--paper:#fff}
   body{background:#fff;color:#1f1b18}
   .sheet h2{color:#1f1b18;text-shadow:none}
-  nav,.edit,.btns,.top,footer,.meter,.noprint{display:none!important}
+  nav,.edit,.btns,.top,footer,.meter,.noprint,.more,.totop,.tl input{display:none!important}
+  .cols.hide .item.done{display:flex!important}.cols.hide .grp.alldone{display:block!important}.alldonemsg{display:none!important}
+  .tl label{grid-template-columns:6.4em minmax(0,1fr)}.tl li.next{box-shadow:none;background:none}.tl li.next span::after{display:none}
   .band{padding:0}
   .sheet,.card{box-shadow:none;border:1px solid #ddd}
   section{break-before:page;margin:0}
@@ -206,9 +253,10 @@ footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
   <div class="kick">Your Friendsmas kit</div>
   <h1>Flannel &amp; Friends</h1>
   <p>Everything for your pajama brunch, with your Pinterest ideas built in: a waffle bar, Santa hat flutes, a mimosa bar, a hot chocolate bar, a Christmas grazing board and a donut tree.</p>
+  <p class="count" id="count" hidden></p>
 </div></header>
 
-<nav><div class="wrap">
+<nav aria-label="Kit sections"><div class="wrap" id="navWrap">
   <a href="#invite">Invitation</a><a href="#stations">Stations &amp; decor</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#signs">Signs &amp; labels</a><a href="#watch">Movies &amp; music</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Schedule</a>
 </div></nav>
 
@@ -225,7 +273,7 @@ footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
     <div class="sm">Please join us for a<br>Friendsmas pajama brunch at</div>
     <div class="when"><span id="aDate"></span><br><span id="aTime"></span></div>
     <div class="host" id="aHost"></div>
-    <div class="addr"><b>Our house</b><br><span id="aPlace"></span></div>
+    <div class="addr"><span id="aPlace"></span></div>
     <div class="rsvp">Please RSVP by <span id="aRsvp"></span><br>with one fun fact about you</div>
    </div>
   </article>
@@ -276,7 +324,7 @@ footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
     <div><label for="fGift">Gift limit</label><input id="fGift" value="$25"></div>
    </div>
    <div class="btns">
-    <button id="copyInv">Copy invite text</button>
+    <button id="copyInv" type="button">Copy invite text</button>
     <button class="alt" id="resetInv">Reset</button>
    </div>
    <p class="small" id="copyMsg" aria-live="polite">Send the two card screenshots, then paste the text underneath so links and the address are tappable.</p>
@@ -296,12 +344,16 @@ footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
   <div class="meter noprint"><p id="mText">0 of 0 in the basket</p><div><i id="mBar"></i></div></div>
  </div>
  <div class="cols" id="shopList"></div>
- <div class="btns noprint"><button class="alt" id="resetShop">Untick everything</button></div>
+ <p class="alldonemsg" role="status">Everything&apos;s in the basket!</p>
+ <div class="btns noprint"><button class="alt" id="hideShop" type="button" aria-pressed="false">Hide ticked items</button><button class="alt" id="resetShop" type="button">Untick everything</button></div>
 </section>
 
 <section id="recipes" class="sheet">
- <h2>Recipe cards</h2>
- <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive. Cards marked "From your pins" are the new additions.</p>
+ <div class="rhead">
+  <div><h2>Recipe cards</h2>
+  <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive. Cards marked "From your pins" are the new additions. Tap a card to open it.</p></div>
+  <button class="alt noprint" id="openAll" type="button" style="margin-bottom:20px">Open all recipes</button>
+ </div>
  <p class="credit">Photos are from the Pinterest screenshots you shared and belong to their creators. The wings, breakfast potatoes, croissants and shrimp &amp; grits are drawings.</p>
  <div class="recipes" id="recipeList"></div>
  <h2 style="margin-top:32px;font-size:32px">Drinks</h2>
@@ -367,14 +419,16 @@ footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
 
 <section id="schedule" class="sheet">
  <h2>Schedule</h2>
- <p class="lede">Print this page for the fridge. The plan keeps the casseroles, bacon, wings and grits from fighting over the oven and stove.</p>
+ <p class="lede">Print this page for the fridge. The plan keeps the casseroles, bacon, wings and grits from fighting over the oven and stove. On the day, tick off each step on your phone and the next one lights up.</p>
  <div class="ros">
   <div><h3>Party day</h3><ol class="tl" id="dayList"></ol></div>
   <div><h3>Getting ready</h3><ol class="tl" id="prepList"></ol></div>
  </div>
+ <div class="btns noprint"><button class="alt" id="resetDay" type="button">Untick the schedule</button></div>
 </section>
 
 </div></main>
+<button class="totop noprint" id="toTop" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer>To print, open this page full-screen and use your browser's Print menu. Each part prints on its own page, and the quiz answers stay hidden unless you show them first.</footer>
 
 <script>
@@ -408,17 +462,37 @@ const inv=()=>{
   $('bTime').textContent=v.Time||'Brunch time';
   $('bGift').textContent=v.Gift||'$25';
   $('bRsvp').textContent=v.Rsvp||'soon';
+  countdown(v.Date);
   store.set('fm-inv7',v);return v;
 };
+function countdown(text){
+  const el=$('count');
+  const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  const m=/([a-z]{3})[a-z]*\.?\s+(\d{1,2})/i.exec(text||'');
+  const mi=m?months.indexOf(m[1].toLowerCase()):-1;
+  if(mi<0){el.hidden=true;return}
+  const today=new Date();today.setHours(0,0,0,0);
+  let party=new Date(today.getFullYear(),mi,+m[2]);
+  if(party<today-864e5*2)party=new Date(today.getFullYear()+1,mi,+m[2]);
+  const days=Math.round((party-today)/864e5);
+  el.hidden=false;
+  el.innerHTML=days>1?`<b>${days}</b> sleeps until Friendsmas`:days===1?`<b>1</b> more sleep until Friendsmas`:days===0?`It&apos;s Friendsmas <b>today!</b>`:`Hope Friendsmas was <b>merry!</b>`;
+}
 fields.forEach(f=>$('f'+f).addEventListener('input',inv));
 inv();
 $('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);inv()});
 $('copyInv').addEventListener('click',async()=>{
   const v=inv();
   const t=`🎄 You're invited to Flannel & Friends: A Cozy Friendsmas Pajama Brunch at our place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send us one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' your '+v.Host:''} ❤️`;
+  if(canShare){
+    try{await navigator.share({title:'Flannel & Friends',text:t});$('copyMsg').textContent='Shared. Send the two card screenshots in the same chat.';return}
+    catch(e){if(e.name==='AbortError')return}
+  }
   try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into your group chat or email.'}
   catch(e){$('copyMsg').textContent='Copying was blocked here. Select the card text and copy it by hand.'}
 });
+const canShare=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
+if(canShare)$('copyInv').textContent='Share invite text';
 
 /* stations */
 const stations=[
@@ -445,14 +519,27 @@ const shop=[
 ];
 const ticks=store.get('fm-shop2')||{};
 const total=shop.reduce((n,g)=>n+g[1].length,0);
-const meter=()=>{const n=Object.values(ticks).filter(Boolean).length;$('mText').textContent=`${n} of ${total} in the basket`;$('mBar').style.width=(n/total*100)+'%'};
+const meter=()=>{
+  let n=0;
+  shop.forEach(([,items],gi)=>{
+    const d=items.filter((_,ii)=>ticks[`s${gi}-${ii}`]).length;n+=d;
+    const grp=$('shopList').children[gi];
+    grp.querySelector('small').textContent=d===items.length?'All set':`${d}/${items.length}`;
+    grp.classList.toggle('alldone',d===items.length);
+  });
+  $('mText').textContent=`${n} of ${total} in the basket`;$('mBar').style.width=(n/total*100)+'%';
+  $('shopList').classList.toggle('complete',n===total);
+};
 const drawShop=()=>{
-  $('shopList').innerHTML=shop.map(([g,items],gi)=>`<div class="grp"><h3>${esc(g)}</h3>${items.map(([n,q],ii)=>{const id=`s${gi}-${ii}`;return`<label class="item${ticks[id]?' done':''}" for="${id}"><input type="checkbox" id="${id}"${ticks[id]?' checked':''}><span>${esc(n)}</span><em>${esc(q)}</em></label>`}).join('')}</div>`).join('');
+  $('shopList').innerHTML=shop.map(([g,items],gi)=>`<div class="grp"><h3>${esc(g)}<small></small></h3>${items.map(([n,q],ii)=>{const id=`s${gi}-${ii}`;return`<label class="item${ticks[id]?' done':''}" for="${id}"><input type="checkbox" id="${id}"${ticks[id]?' checked':''}><span>${esc(n)}</span><em>${esc(q)}</em></label>`}).join('')}</div>`).join('');
   meter();
 };
 drawShop();
 $('shopList').addEventListener('change',e=>{const c=e.target;ticks[c.id]=c.checked;c.closest('.item').classList.toggle('done',c.checked);store.set('fm-shop2',ticks);meter()});
 $('resetShop').addEventListener('click',()=>{for(const k in ticks)delete ticks[k];store.set('fm-shop2',ticks);drawShop()});
+const setHide=on=>{$('shopList').classList.toggle('hide',on);$('hideShop').setAttribute('aria-pressed',on);$('hideShop').textContent=on?'Show ticked items':'Hide ticked items';store.set('fm-shop-hide',on)};
+setHide(!!store.get('fm-shop-hide'));
+$('hideShop').addEventListener('click',()=>setHide(!$('shopList').classList.contains('hide')));
 
 /* recipes */
 const recipes=[
@@ -490,9 +577,17 @@ let wg='';cs=5;
 for(let k=0;k<11;k++){const x=150+(k%6)*58+(k>5?28:0)+rnd()*10,y=(k>5?140:95)+rnd()*12,r=(rnd()*60-30).toFixed(0),hot=k%2;wg+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r})"><ellipse cx="4" cy="6" rx="34" ry="20" fill="#5a2a0e" opacity=".35"/><ellipse rx="34" ry="20" fill="${hot?'#b3541b':'#c98a3a'}"/><path d="M-26 -6q12-10 30-8M-18 6q10 6 26 2M2 -12q12 2 20 10" fill="none" stroke="${hot?'#7f3510':'#9a6224'}" stroke-width="3" stroke-linecap="round"/><ellipse cx="-10" cy="-8" rx="12" ry="5" fill="#fff" opacity="${hot ? 0.35 : 0.2}"/></g>`}
 const D={'Roasted Breakfast Potatoes':`<svg class="ph" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="220" fill="#1d1416"/><ellipse cx="300" cy="150" rx="260" ry="62" fill="#0e0809"/><ellipse cx="300" cy="136" rx="250" ry="66" fill="#2b2b2e"/><ellipse cx="300" cy="130" rx="232" ry="58" fill="#3a3a3e"/>${pot}</svg>`,'Crispy Fried Chicken Wings':`<svg class="ph" viewBox="0 0 580 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="580" height="220" fill="#b3122e"/><ellipse cx="300" cy="128" rx="250" ry="88" fill="#7d0c20"/><ellipse cx="295" cy="120" rx="245" ry="84" fill="#fffdf8"/><ellipse cx="295" cy="120" rx="215" ry="66" fill="#f1e8db"/>${wg}<ellipse cx="500" cy="60" rx="38" ry="22" fill="#e8e1d4"/><ellipse cx="500" cy="56" rx="30" ry="15" fill="#fbfaf5"/><circle cx="492" cy="54" r="2.5" fill="#2f7a4f"/><circle cx="506" cy="58" r="2.5" fill="#2f7a4f"/></svg>`,'Shrimp & Grits':`<svg class="ph" viewBox="0 0 580 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="580" height="220" fill="#123b2c"/><rect y="180" width="580" height="40" fill="#8a5a34"/><rect y="180" width="580" height="6" fill="#a9764a"/>${sg}</svg>`,'Warm Butter Croissants':`<svg class="ph" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="220" fill="#5a1018"/><path d="M0 0h600v220H0z" fill="none"/><ellipse cx="300" cy="160" rx="260" ry="56" fill="#3a0a10"/><ellipse cx="300" cy="148" rx="250" ry="58" fill="#a5784a"/><ellipse cx="300" cy="140" rx="228" ry="46" fill="#c89a63"/><path d="M90 128q60 18 120 6M150 168q70 8 140-2M330 170q70 4 130-10M400 124q50 10 100 0" stroke="#8a5f35" stroke-width="3" fill="none"/>${cro}<rect x="500" y="58" width="62" height="40" rx="8" fill="#fffdf8"/><ellipse cx="531" cy="62" rx="24" ry="7" fill="#f3d27a"/></svg>`};
 const pic=r=>P[r.n]?`<img class="ph" src="img/${P[r.n]}.jpg" alt="${esc(r.n)}" loading="lazy">`:(D[r.n]||'');
-const card=r=>`<article class="rc">${pic(r)}<div class="pstrip"></div><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
+const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const card=r=>`<article class="rc"><details><summary>${pic(r)}<div class="pstrip"></div><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="more"><span><span class="o">Show recipe</span><span class="c">Hide recipe</span></span>${plus}</span></summary><div class="body"><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></details></article>`;
 $('recipeList').innerHTML=recipes.map(card).join('');
 $('drinkList').innerHTML=drinks.map(card).join('');
+const cards=()=>[...document.querySelectorAll('#recipes details')];
+const syncOpenAll=()=>{$('openAll').textContent=cards().every(d=>d.open)?'Close all recipes':'Open all recipes'};
+$('openAll').addEventListener('click',()=>{const open=!cards().every(d=>d.open);cards().forEach(d=>d.open=open);syncOpenAll()});
+cards().forEach(d=>d.addEventListener('toggle',syncOpenAll));
+let printOpen=[];
+addEventListener('beforeprint',()=>{printOpen=cards().map(d=>d.open);cards().forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{cards().forEach((d,i)=>d.open=printOpen[i]);syncOpenAll()});
 
 /* food label tents */
 const tents=[['Waffle Bar','Pile on your favorites'],['Fried Chicken Wings','Hot honey or plain, with ranch'],['Eggnog French Toast Bake','With maple & cinnamon crumble'],['Sausage & Gruyère Strata','Spinach, sausage, melty cheese'],['Candy Bacon & Sausages','Brown-sugar bacon, pork & turkey links'],['Berry Parfaits','Greek yogurt, granola, berries'],['Grinch Skewers','Grape, banana, strawberry, marshmallow'],['Breakfast Potatoes','Peppers, onions & crispy edges'],['Warm Croissants','Honey butter & strawberry jam'],['Donut Tree','Help yourself to a branch'],['Shrimp & Grits','Cheesy grits, Cajun shrimp']];
@@ -534,8 +629,26 @@ $('ansBtn').addEventListener('click',()=>{const on=$('quizList').classList.toggl
 const day=[['8:45 AM','Start the crockpot hot chocolate. Take both casseroles out of the fridge.'],['9:00 AM','First fry of the wings at 325°F. Cool, then refrigerate on the rack.'],['9:00 AM','Oven at 400°F: candy bacon (25 min). Cool it on the rack.'],['9:25 AM','Sausage links go in at 400°F for 18–20 minutes.'],['9:30 AM','Build the grazing board and the donut tree.'],['9:45 AM','Sausages out. Oven down to 350°F: French toast bake and strata go in together.'],['10:45 AM','Casseroles out and covered with foil. Oven up to 425°F: breakfast potatoes go in.'],['10:40 AM','Make the grits on the stove and keep them covered on the lowest heat.'],['10:30 AM','Light candles, start the simmer pot, playlist on. Top the parfaits with granola.'],['11:00 AM','Guests arrive to Santa Hat Flutes. Put a brunch-pick movie on the TV with captions on.'],['11:05 AM','Flip the potatoes and add the peppers and onion. Heat the oil to 375°F.'],['11:25 AM','Potatoes out. Oven down to 200°F: warm the croissants and the bacon & sausage platter for 10 minutes.'],['11:15 AM','Second fry of the wings, 3–4 minutes a batch. Toss half in hot honey.'],['11:15 AM','Mimosa bar and hot chocolate bar open. Plug in the waffle iron.'],['11:20 AM','Sear the shrimp and fill the shrimp & grits cups.'],['11:30 AM','Brunch is served. Make the first waffles.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams, using songs from the playlist. Refill cocoa and mimosas.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:30 PM','Afternoon refresh: set out leftovers, refill the grazing board, start a second pot of hot chocolate. Photo booth is open.'],['2:50 PM','Movie vote, then popcorn and blankets. Pick a movie under 1 hour 45 minutes so it ends by about 4:30.'],['4:30 PM','Christmas karaoke round with songs from the playlist.'],['4:50 PM','Group photo at the tinsel booth, hand out the gingerbread favors, hugs goodbye.']];
 day.sort((a,b)=>{const m=t=>{const[h,r]=t.split(':');let x=+h%12*60+parseInt(r);if(t.includes('PM'))x+=720;return x};return m(a[0])-m(b[0])});
 const prep=[['2 weeks','Send invites. Collect RSVPs, fun facts and allergies. Borrow a waffle iron or slow cooker if you need one.'],['1 week','Shop for decor, tableware and pantry items. Print and frame the signs, print the quiz and labels.'],['2–3 days','Decorate the stations.'],['Day before','Buy berries, donuts, croissants and danishes. Cube the potatoes into cold water. Assemble the French toast bake and strata. Bag the favors: 2 gingerbread men per bag, tied with red ribbon and a tag that says "Thanks for being my Friendsmas family." Mix the waffle batter. Set the table, chill the bubbly.'],['Morning','Follow the party-day plan on the left.'],['30 min to go','Get into your own pajamas.']];
-const tl=a=>a.map(([t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('');
-$('dayList').innerHTML=tl(day);$('prepList').innerHTML=tl(prep);
+const done=store.get('fm-day')||{};
+const tl=(a,k)=>a.map(([t,x],i)=>{const id=`${k}${i}`;return`<li class="${done[id]?'done':''}"><label for="${id}"><input type="checkbox" id="${id}"${done[id]?' checked':''}><b>${esc(t)}</b><span>${esc(x)}</span></label></li>`}).join('');
+const markNext=()=>['dayList','prepList'].forEach(l=>{const items=[...$(l).children];items.forEach(li=>li.classList.remove('next'));const n=items.find(li=>!li.classList.contains('done'));if(n)n.classList.add('next')});
+const drawDay=()=>{$('dayList').innerHTML=tl(day,'d');$('prepList').innerHTML=tl(prep,'p');markNext()};
+drawDay();
+document.querySelector('.ros').addEventListener('change',e=>{const c=e.target;done[c.id]=c.checked;c.closest('li').classList.toggle('done',c.checked);store.set('fm-day',done);markNext()});
+$('resetDay').addEventListener('click',()=>{for(const k in done)delete done[k];store.set('fm-day',done);drawDay()});
+
+/* nav: highlight the section on screen */
+const navWrap=$('navWrap'),links=[...navWrap.querySelectorAll('a')];
+const setActive=id=>links.forEach(a=>{const on=a.hash==='#'+id;if(on){a.setAttribute('aria-current','true');navWrap.scrollTo({left:a.offsetLeft-navWrap.clientWidth/2+a.offsetWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else a.removeAttribute('aria-current')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+const edge=()=>navWrap.classList.toggle('end',navWrap.scrollLeft+navWrap.clientWidth>=navWrap.scrollWidth-4);
+navWrap.addEventListener('scroll',edge,{passive:true});edge();
+
+/* back to top */
+const toTopBtn=$('toTop');
+addEventListener('scroll',()=>{toTopBtn.hidden=scrollY<1400},{passive:true});
+toTopBtn.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 }
 </script>
 </body>
