@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friendsmas Brunch Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: warm, cosy, festive, a party among friends
+   IDEA a holiday stationery set: an invitation card, a recipe tin, a market list and a game sheet laid on a pine table
+   PICTURE the invitation itself, a snowy cabin night scene under a plaid edge, with live details
+   COLOUR pine green table, white paper sheets, cranberry red, gold; one fixed palette for the whole page
+   TYPE Yeseva One display + Nunito Sans text
+   LAYOUT laptop: invite card left, its editor right; sheets below. phone: card, editor, sheets stacked */
+:root{color-scheme:light;--pine:#123b2c;--pine2:#0c2c20;--paper:#fffefb;--ink:#1f1b18;--soft:#5c5550;--red:#b3122e;--gold:#e2b64c;--rule:#e9e1d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--pine);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{color:#fff;padding-bottom:0}
+.top h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+.top p{color:#d9e7df;margin:8px 0 0;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--pine2);border-bottom:1px solid #ffffff1f}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:#ffffff1c;outline:none}
+.sheet{background:var(--paper);border-radius:14px;padding:clamp(20px,3vw,36px);box-shadow:0 2px 0 #0000002e}
+.sheet h2{font-size:clamp(30px,3.6vw,42px);color:var(--pine)}
+.lede{color:var(--soft);margin:6px 0 20px}
+section{margin-top:28px}
+/* invitation */
+.inv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+.card{background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #0000002e;text-align:center}
+.plaid{height:16px;background:repeating-linear-gradient(90deg,#b3122e 0 18px,#7d0c20 18px 22px,#b3122e 22px 40px,#123b2c 40px 46px),#b3122e;background-blend-mode:multiply}
+.scene{position:relative;height:clamp(190px,24vw,260px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.cbody{padding:22px 24px 28px}
+.cbody .kick{font-weight:800;color:var(--red);font-size:15px}
+.cbody h3{font-size:clamp(38px,5vw,56px);color:var(--pine);margin:6px 0 4px}
+.cbody .sub{font-size:18px;color:var(--soft);margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;border-block:1px solid var(--rule);padding:16px 0}
+.facts b{display:block;font-size:13px;color:var(--red)}
+.facts span{font-weight:700}
+.cnote{margin:0 auto;max-width:46ch;color:var(--ink)}
+.cnote+.cnote{margin-top:10px}
+.sign{font-family:"Yeseva One",serif;color:var(--red);font-size:22px;margin-top:16px}
+.edit h2{font-size:28px}
+.edit label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+.edit input{width:100%;font:16px "Nunito Sans",sans-serif;padding:10px 12px;border:1.5px solid #cfc6ba;border-radius:8px;margin-top:4px;background:#fff;color:var(--ink)}
+.edit input:focus{outline:3px solid var(--gold);border-color:var(--pine)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff}
+button.alt{background:#efe8de;color:var(--ink)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.small{font-size:13px;color:var(--soft);margin-top:10px}
+/* shopping */
+.shophead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.meter{flex:1 1 220px;max-width:340px}
+.meter div{height:10px;background:#efe8de;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.meter p{margin:0 0 6px;font-weight:700;font-size:14px;text-align:right}
+.cols{columns:3 260px;column-gap:28px;margin-top:18px}
+.grp{break-inside:avoid;margin-bottom:22px}
+.grp h3{font-size:21px;color:var(--red);border-bottom:2px solid var(--rule);padding-bottom:4px;margin-bottom:4px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--rule);cursor:pointer}
+.item input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.item span{flex:1}
+.item em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.item.done span{text-decoration:line-through;color:#9a918a}
+/* recipes */
+.recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rc{border:1.5px solid var(--rule);border-radius:12px;padding:20px 22px;background:#fff}
+.rc h3{font-size:25px;color:var(--pine)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tags span{font-size:13px;font-weight:700;background:#f6ede0;color:#6b4b12;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tags span.mk{background:#fbe3e7;color:var(--red)}
+.rc h4{margin:12px 0 4px;font-size:14px;color:var(--red)}
+.rc ul,.rc ol{margin:0;padding-left:20px}
+.rc li{margin:3px 0}
+.drinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.drinks .rc{background:#f4f8f5;border-color:#d3e3d9}
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;counter-reset:q;margin-top:8px}
+.q{display:grid;grid-template-columns:2em auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.q::before{counter-increment:q;content:counter(q);font-family:"Yeseva One",serif;color:var(--red);font-size:20px}
+.q .e{font-size:30px;white-space:nowrap;letter-spacing:2px}
+.q .a{border-bottom:1.5px solid #bdb3a7;min-height:28px;font-weight:700;color:var(--pine);align-self:end;line-height:1.3}
+.q .a span{visibility:hidden}
+.quiz.show .a span{visibility:visible}
+.namebox{display:flex;gap:8px;font-weight:700;margin-top:18px}
+.namebox i{flex:1;border-bottom:1.5px solid #bdb3a7;max-width:300px}
+/* run of show */
+.ros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.ros h3{font-size:24px;color:var(--red);margin-bottom:6px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.tl b{font-family:"Yeseva One",serif;font-weight:400;font-size:19px;color:var(--pine);white-space:nowrap}
+footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
+@media(max-width:900px){.inv{grid-template-columns:minmax(0,1fr)}.drinks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.recipes,.quiz,.ros{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.q .e{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}.snow{display:none}}
+@media print{
+  body{background:#fff}
+  nav,.edit,.btns,.top,footer,.meter,.noprint{display:none!important}
+  .band{padding:0}
+  .sheet,.card{box-shadow:none;border:1px solid #ddd}
+  section{break-before:page;margin:0}
+  section:first-of-type{break-before:auto}
+  .rc,.grp,.q{break-inside:avoid}
+  .inv{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Your Friendsmas brunch kit</h1>
+  <p>Everything for <em>Flannel &amp; Frost</em>, ready to use: an invitation you can edit, a shopping list for 7, recipe cards, the emoji quiz and the day's schedule.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#invite">Invitation</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Party schedule</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+
+<section id="invite" style="margin-top:0">
+ <div class="inv">
+  <article class="card" aria-label="Invitation">
+   <div class="plaid"></div>
+   <div class="scene">
+    <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+     <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a3f"/><stop offset="1" stop-color="#1f5a63"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e6ee"/></linearGradient>
+      <symbol id="tr" viewBox="0 0 40 70"><path d="M20 0 36 26H28L40 46H30L40 62H0L10 46H0L12 26H4Z" fill="#14503a"/><path d="M20 0 36 26H28L40 46H30L40 62H20Z" fill="#0d3a2a"/><rect x="17" y="62" width="6" height="8" fill="#5a3a22"/></symbol>
+     </defs>
+     <rect width="600" height="260" fill="url(#sky)"/>
+     <circle cx="500" cy="54" r="26" fill="#fdf3c8"/><circle cx="512" cy="48" r="24" fill="#123e4d" opacity=".35"/>
+     <path d="M0 170 Q120 120 260 160 T600 140 V260H0Z" fill="#c7dbe4"/>
+     <use href="#tr" x="30" y="108" width="34" height="60"/><use href="#tr" x="70" y="118" width="26" height="46"/><use href="#tr" x="455" y="98" width="38" height="66"/><use href="#tr" x="500" y="112" width="28" height="50"/><use href="#tr" x="540" y="104" width="34" height="58"/>
+     <path d="M0 205 Q160 165 320 196 T600 188 V260H0Z" fill="url(#hill)"/>
+     <g transform="translate(240 120)">
+      <rect x="0" y="40" width="120" height="66" fill="#7a3b1f"/><rect x="60" y="40" width="60" height="66" fill="#622d16"/>
+      <path d="M-14 44 60 -6 134 44Z" fill="#3d1f12"/><path d="M-16 44 60 -8 60 2 -4 46Z" fill="#fff"/><path d="M60 -8 136 44 124 46 60 2Z" fill="#e7f0f4"/>
+      <rect x="16" y="58" width="26" height="22" fill="#ffd36b"/><rect x="78" y="58" width="26" height="22" fill="#ffc24a"/>
+      <rect x="47" y="72" width="22" height="34" fill="#3d1f12"/><rect x="88" y="6" width="12" height="24" fill="#5b2c17"/>
+      <circle cx="58" cy="22" r="11" fill="none" stroke="#14503a" stroke-width="5"/><circle cx="58" cy="11" r="3" fill="#b3122e"/>
+     </g>
+     <use href="#tr" x="120" y="150" width="46" height="80"/><use href="#tr" x="390" y="146" width="50" height="86"/>
+     <g fill="#e2b64c"><circle cx="134" cy="182" r="2.5"/><circle cx="150" cy="198" r="2.5"/><circle cx="406" cy="180" r="2.5"/><circle cx="424" cy="200" r="2.5"/></g>
+     <g class="snow" fill="#fff" opacity=".85" id="snow"></g>
+    </svg>
+   </div>
+   <div class="cbody">
+    <div class="kick">You're invited to</div>
+    <h3>Flannel &amp; Frost</h3>
+    <p class="sub">A Cozy Cabin Friendsmas Brunch</p>
+    <div class="facts">
+     <div><b>When</b><span id="oDate"></span></div>
+     <div><b>Time</b><span id="oTime"></span></div>
+     <div><b>Where</b><span id="oPlace"></span></div>
+    </div>
+    <p class="cnote">Come in your coziest <strong>holiday pajamas, flannel or ugly sweater</strong>. Bring one wrapped gift around <strong id="oGift"></strong> for the gift swap.</p>
+    <p class="cnote">RSVP by <strong id="oRsvp"></strong> and tell me one fun fact about yourself (it's for a game!) plus any food allergies.</p>
+    <div class="sign" id="oHost"></div>
+   </div>
+   <div class="plaid"></div>
+  </article>
+
+  <div class="sheet edit">
+   <h2>Fill in your details</h2>
+   <p class="lede" style="margin-bottom:0">The card updates as you type. The details shown are examples.</p>
+   <label for="fHost">Host name</label><input id="fHost" placeholder="Your first name">
+   <div class="row2">
+    <div><label for="fDate">Date</label><input id="fDate" value="Saturday, December 19"></div>
+    <div><label for="fTime">Time</label><input id="fTime" value="11:00 AM – 2:30 PM"></div>
+   </div>
+   <label for="fPlace">Address</label><input id="fPlace" value="1225 Evergreen Lane">
+   <div class="row2">
+    <div><label for="fRsvp">RSVP by</label><input id="fRsvp" value="December 12"></div>
+    <div><label for="fGift">Gift limit</label><input id="fGift" value="$25"></div>
+   </div>
+   <div class="btns">
+    <button id="copyInv">Copy invite text</button>
+    <button class="alt" id="resetInv">Reset</button>
+   </div>
+   <p class="small" id="copyMsg" aria-live="polite">Paste the text into a group chat or email, or take a screenshot of the card.</p>
+  </div>
+ </div>
+</section>
+
+<section id="shop" class="sheet">
+ <div class="shophead">
+  <div><h2>Shopping list</h2><p class="lede" style="margin-bottom:0">Amounts are for 7 guests and cover every recipe on this page. Tap an item to tick it off.</p></div>
+  <div class="meter noprint"><p id="mText">0 of 0 in the basket</p><div><i id="mBar"></i></div></div>
+ </div>
+ <div class="cols" id="shopList"></div>
+ <div class="btns noprint"><button class="alt" id="resetShop">Untick everything</button></div>
+</section>
+
+<section id="recipes" class="sheet">
+ <h2>Recipe cards</h2>
+ <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive.</p>
+ <div class="recipes" id="recipeList"></div>
+ <h2 style="margin-top:32px;font-size:32px">Drinks</h2>
+ <div class="drinks" id="drinkList"></div>
+</section>
+
+<section id="quiz" class="sheet">
+ <div class="shophead">
+  <div><h2>Christmas movie emoji quiz</h2><p class="lede" style="margin-bottom:0">Guess the movie from the emoji. Fastest correct sheet wins a prize.</p></div>
+  <button class="noprint" id="ansBtn">Show answers</button>
+ </div>
+ <div class="namebox">Name <i></i></div>
+ <div class="quiz" id="quizList"></div>
+</section>
+
+<section id="schedule" class="sheet">
+ <h2>Party schedule</h2>
+ <p class="lede">Print this page for the fridge so you always know what's next.</p>
+ <div class="ros">
+  <div><h3>Party day</h3><ol class="tl" id="dayList"></ol></div>
+  <div><h3>Getting ready</h3><ol class="tl" id="prepList"></ol></div>
+ </div>
+</section>
+
+</div></main>
+<footer>To print, open this page full-screen and use your browser's Print menu. Each part prints on its own page, and the quiz answers stay hidden unless you show them first.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* snow */
+let sd=7,snow='';
+for(let i=0;i<46;i++){sd=sd*16807%2147483647;const x=sd%600;sd=sd*16807%2147483647;const y=sd%230;snow+=`<circle cx="${x}" cy="${y}" r="${1+(sd%3)*.6}"/>`}
+$('snow').innerHTML=snow;
+
+/* invitation */
+const fields=['Host','Date','Time','Place','Rsvp','Gift'];
+const defs={};fields.forEach(f=>defs[f]=$('f'+f).value);
+const saved=store.get('fm-inv')||{};
+fields.forEach(f=>{if(saved[f]!=null)$('f'+f).value=saved[f]});
+const inv=()=>{
+  const v={};fields.forEach(f=>v[f]=$('f'+f).value.trim());
+  $('oDate').textContent=v.Date||'Date to come';
+  $('oTime').textContent=v.Time||'Brunch time';
+  $('oPlace').textContent=v.Place||'My place';
+  $('oRsvp').textContent=v.Rsvp||'soon';
+  $('oGift').textContent=v.Gift||'$25';
+  $('oHost').textContent=v.Host?'With love, '+v.Host:'With love, your host';
+  store.set('fm-inv',v);return v;
+};
+fields.forEach(f=>$('f'+f).addEventListener('input',inv));
+inv();
+$('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);inv()});
+$('copyInv').addEventListener('click',async()=>{
+  const v=inv();
+  const t=`🎄 You're invited to Flannel & Frost: A Cozy Cabin Friendsmas Brunch!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nDress code: your coziest holiday pajamas, flannel or ugly sweater.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nPlease RSVP by ${v.Rsvp} and send me one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' '+v.Host:''} ❤️`;
+  try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into your group chat or email.'}
+  catch(e){$('copyMsg').textContent='Copying was blocked here. Select the card text and copy it by hand.'}
+});
+
+/* shopping */
+const shop=[
+ ['Produce',[['Fresh cranberries','2 × 12 oz bags'],['Strawberries','1 lb'],['Green grapes','1.5 lb'],['Kiwis','3'],['Pomegranates','2'],['Fresh rosemary','3 packs'],['Fresh mint','1 bunch'],['Baby spinach','5 oz'],['Oranges','3'],['Limes','2']]],
+ ['Dairy & eggs',[['Large eggs','2 dozen'],['Whole milk','½ gallon'],['Eggnog','1 quart'],['Butter','1 lb'],['Heavy cream','1 pint'],['Gruyère','8 oz block'],['Brie','8 oz wheel'],['Sharp cheddar','8 oz block'],['Whipped cream','1 can']]],
+ ['Meat',[['Thick-cut bacon','2 lb'],['Breakfast sausage','1 lb'],['Sliced salami','6 oz']]],
+ ['Bakery & freezer',[['Brioche or challah','1 lb loaf'],['Crusty bread for strata','1 lb loaf'],['Cinnamon roll dough','2 tubes (8 ct)'],['Puff pastry','1 box']]],
+ ['Pantry',[['Brown sugar','2 lb bag'],['Granulated sugar','2 lb bag'],['Maple syrup','1 bottle'],['Whole-berry cranberry sauce','1 can'],['Cinnamon, nutmeg, cayenne','check spice rack'],['Vanilla & peppermint extract','small bottles'],['Dijon mustard','1 jar'],['Flour','¼ cup needed'],['Semisweet chocolate chips','12 oz'],['White chocolate chips','12 oz'],['Candy canes','1 box'],['Gingerbread cookie mix','1 box'],['Hot cocoa mix','1 large tin'],['Mini marshmallows','1 bag'],['Caramel sauce','1 jar'],['Red & green sanding sugar','1 each'],['Coffee','1 bag'],['Peppermint & gingerbread syrup','1 each']]],
+ ['Drinks',[['Prosecco or Champagne','4 bottles'],['Orange liqueur','1 small bottle'],['Baileys','1 bottle'],['Orange juice','52 oz'],['Cranberry juice','64 oz'],['Pomegranate juice','32 oz'],['Pink grapefruit juice','32 oz'],['Sparkling water','2 liters'],['Ice','2 bags']]],
+ ['Decor & party',[['Plaid table runner','1'],['Pine or eucalyptus garland','6 ft'],['Taper & pillar candles','8–10'],['Mini ornaments for place cards','7'],['Gold paint pen','1'],['Twine & cinnamon sticks','1 roll, 1 jar'],['Whole cloves (simmer pot)','1 jar'],['Tinsel curtain backdrop','1'],['Photo props','1 set'],['Award medals or candy canes','5'],['Favor jars or cocoa bombs','7'],['Memory jar & slips of paper','1']]]
+];
+const ticks=store.get('fm-shop')||{};
+const total=shop.reduce((n,g)=>n+g[1].length,0);
+const meter=()=>{const n=Object.values(ticks).filter(Boolean).length;$('mText').textContent=`${n} of ${total} in the basket`;$('mBar').style.width=(n/total*100)+'%'};
+const drawShop=()=>{
+  $('shopList').innerHTML=shop.map(([g,items],gi)=>`<div class="grp"><h3>${esc(g)}</h3>${items.map(([n,q],ii)=>{const id=`s${gi}-${ii}`;return`<label class="item${ticks[id]?' done':''}" for="${id}"><input type="checkbox" id="${id}"${ticks[id]?' checked':''}><span>${esc(n)}</span><em>${esc(q)}</em></label>`}).join('')}</div>`).join('');
+  meter();
+};
+drawShop();
+$('shopList').addEventListener('change',e=>{const c=e.target;ticks[c.id]=c.checked;c.closest('.item').classList.toggle('done',c.checked);store.set('fm-shop',ticks);meter()});
+$('resetShop').addEventListener('click',()=>{for(const k in ticks)delete ticks[k];store.set('fm-shop',ticks);drawShop()});
+
+/* recipes */
+const recipes=[
+ {n:'Eggnog French Toast Bake',t:['Serves 8','Bake 45–50 min'],mk:'Assemble the night before',i:['1 lb brioche or challah, cut in 1-inch cubes','6 large eggs','2 cups eggnog','1 cup whole milk','¼ cup brown sugar','1 tsp cinnamon, ¼ tsp nutmeg, 1 tsp vanilla','Topping: ½ cup brown sugar, ¼ cup flour, 4 tbsp cold butter'],s:['Butter a 9×13 dish and spread the bread cubes in it.','Whisk eggs, eggnog, milk, sugar, spices and vanilla. Pour over the bread and press down so every piece soaks.','Cover and refrigerate overnight.','Morning of: rest 30 minutes on the counter while the oven heats to 350°F. Rub the topping together with your fingers and scatter it over.','Bake 45–50 minutes until puffed, golden and set in the center. Serve with warm maple syrup and sugared cranberries.']},
+ {n:'Sausage, Spinach & Gruyère Strata',t:['Serves 8','Bake 55–60 min'],mk:'Assemble the night before',i:['1 lb breakfast sausage','5 oz baby spinach','8 cups day-old crusty bread cubes','2 cups shredded Gruyère (8 oz)','10 large eggs','2½ cups whole milk','1 tsp Dijon, 1 tsp salt, ½ tsp pepper'],s:['Brown the sausage, breaking it up. Add the spinach and stir until just wilted. Cool slightly.','Butter a 9×13 dish. Layer half the bread, half the sausage mix and half the cheese, then repeat.','Whisk eggs, milk, Dijon, salt and pepper and pour over. Cover and refrigerate overnight.','Morning of: bake covered at 350°F for 30 minutes, then uncovered 25–30 minutes until puffed and set in the middle.','Rest 10 minutes before cutting.']},
+ {n:'Brown-Sugar Christmas Candy Bacon',t:['Serves 7','Bake 25 min'],mk:'Bake morning of',i:['2 lb thick-cut bacon','½ cup packed brown sugar','½ tsp black pepper','¼ tsp cayenne (more for heat)'],s:['Heat the oven to 400°F. Line 2 sheet pans with foil and set a wire rack on each.','Lay the bacon on the racks in a single layer. Bake 10 minutes.','Mix the sugar, pepper and cayenne and sprinkle evenly over the bacon.','Bake 10–15 minutes more until deep amber. Watch closely at the end because sugar burns fast.','Cool on the rack 5 minutes to crisp up.']},
+ {n:'Cranberry-Brie Puff Pastry Bites',t:['Makes 24','Bake 15 min'],mk:'Assemble up to 1 day ahead',i:['1 sheet puff pastry, thawed','8 oz brie, cut into 24 small cubes','½ cup whole-berry cranberry sauce','Fresh rosemary leaves','Optional: chopped pecans'],s:['Grease a 24-cup mini muffin tin. Roll the pastry lightly and cut into 24 squares.','Press a square into each cup, add a brie cube and top with a teaspoon of cranberry sauce.','Cover and refrigerate if making ahead.','Bake at 375°F for 15 minutes (2 more if straight from the fridge) until puffed and golden.','Top each with a rosemary leaf and serve warm.']},
+ {n:'Sugared Cranberries',t:['Makes 2 cups','Dry 1 hour'],mk:'Make 1–2 days ahead',i:['2 cups fresh cranberries','1 cup sugar + 1 cup water for syrup','1 cup granulated sugar for rolling'],s:['Warm the sugar and water until dissolved. Let it cool until just warm, because hot syrup makes the berries pop.','Stir in the cranberries and soak 1 hour, or overnight in the fridge.','Drain, then roll the berries in sugar a handful at a time.','Dry on a sheet pan for 1 hour. Store uncovered in the fridge.','Use them on the French toast, in drinks and around the table.']},
+ {n:'Peppermint Bark',t:['Makes about 30 pieces','Chill 1½ hours'],mk:'Make up to 1 week ahead',i:['12 oz semisweet chocolate chips','12 oz white chocolate chips','½ tsp peppermint extract','6 candy canes, crushed'],s:['Line a 9×13 pan with parchment.','Melt the semisweet chocolate in 30-second bursts in the microwave, stirring between each. Spread it in the pan and chill 20 minutes.','Melt the white chocolate the same way, stir in the extract and spread it over the dark layer.','Scatter the crushed candy canes on top and press them in gently.','Chill 1 hour, then break into pieces. Extra pieces make great take-home favors.']}
+];
+const drinks=[
+ {n:'Mistletoe Mimosa',t:['Signature cocktail'],i:['3 oz Prosecco','1½ oz cranberry juice','½ oz orange liqueur','Rosemary sprig + 3 sugared cranberries'],s:['For 7 glasses, mix 1¼ cups cranberry juice with a scant ½ cup orange liqueur in a carafe and chill.','Pour 2 oz of the mix into each flute and top with Prosecco.','Garnish with rosemary and sugared cranberries.']},
+ {n:'Merry Berry Spritz',t:['Zero-proof'],i:['3 oz cranberry juice','3 oz sparkling water','Squeeze of lime','Rosemary sprig'],s:['Fill a flute or tumbler with ice.','Add cranberry juice and lime, then top with sparkling water.','Garnish with rosemary so it looks just as festive as the cocktails.']},
+ {n:'Hot Cocoa Bar',t:['Slow cooker'],i:['8 cups milk + 1 cup heavy cream','1½ cups hot cocoa mix (or as the tin says)','Toppings: marshmallows, whipped cream, crushed candy canes, caramel, chocolate shavings'],s:['Whisk milk, cream and cocoa mix in a slow cooker.','Heat on low 1½–2 hours, then switch to warm when guests arrive.','Set out mugs, a ladle and the toppings in small bowls.']}
+];
+const card=r=>`<article class="rc"><h3>${esc(r.n)}</h3><div class="tags">${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
+$('recipeList').innerHTML=recipes.map(card).join('');
+$('drinkList').innerHTML=drinks.map(card).join('');
+
+/* quiz */
+const quiz=[['🏠👦😱','Home Alone'],['🧝‍♂️🎄🍝','Elf'],['🚂❄️🎅','The Polar Express'],['💚👹🎁','How the Grinch Stole Christmas'],['🎃🎄💀','The Nightmare Before Christmas'],['🦌🔴👃','Rudolph the Red-Nosed Reindeer'],['⛄🎩✨','Frosty the Snowman'],['👓🐰🦵💡','A Christmas Story'],['❤️🪧🎶','Love Actually'],['🏡💡💡⚡','Christmas Vacation'],['👻👻👻💰','A Christmas Carol'],['🏢💥👮','Die Hard']];
+$('quizList').innerHTML=quiz.map(([e,a])=>`<div class="q"><span class="e">${e}</span><div class="a"><span>${esc(a)}</span></div></div>`).join('');
+$('ansBtn').addEventListener('click',()=>{const on=$('quizList').classList.toggle('show');$('ansBtn').textContent=on?'Hide answers':'Show answers'});
+
+/* schedule */
+const day=[['10:30 AM','Light candles, start the simmer pot, put on the playlist, pour the first mimosas.'],['11:00 AM','Guests arrive. Slippers at the door, drink in hand, mingle by the tree.'],['11:30 AM','Brunch is served. Everyone sits down together.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams. Refill drinks, bring out dessert.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:30 PM','Group photo, hand out favors, hugs goodbye.']];
+const prep=[['3 weeks','Send invites. Collect RSVPs, fun facts and allergies.'],['1 week','Shop for decor, drinks and pantry items. Make the playlist, print the quiz.'],['2–3 days','Make the peppermint bark and cookies. Decorate.'],['1–2 days','Make the sugared cranberries.'],['Night before','Assemble the French toast bake, strata and brie bites. Set the table, chill the bubbly, write the trivia cards.'],['Morning','Bake, build the charcuterie tree and fruit wreath, start the cocoa.'],['30 min to go','Get into your own pajamas.']];
+const tl=a=>a.map(([t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('');
+$('dayList').innerHTML=tl(day);$('prepList').innerHTML=tl(prep);
+}
+</script>
+</body>
+</html>
