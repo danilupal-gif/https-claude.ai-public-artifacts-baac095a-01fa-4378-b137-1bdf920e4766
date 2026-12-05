@@ -124,20 +124,21 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .drinks .rc{background:#f4f8f5;border-color:#d3e3d9}
 /* signs */
 .signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.frame{background:linear-gradient(135deg,#f3d27a,#b98a26);padding:10px;border-radius:6px;display:flex}.frame>.bsign{flex:1}
-.bsign{background:#fffdf8;min-height:100%;padding:40px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px;border:2px solid #e8d8b0;position:relative;overflow:hidden}
-.bsign::before,.bsign::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#123b2c 0 10px,#b3122e 10px 20px)}
-.bsign::before{top:0}.bsign::after{bottom:0}
-.bsign .scr{font-family:"Great Vibes",cursive;color:var(--red);font-size:clamp(40px,4.4vw,56px);line-height:1.15}
-.bsign .bar{font-family:"Yeseva One",serif;color:var(--red);font-size:clamp(26px,3vw,36px);line-height:1}
-.bsign .tag{font-weight:700;color:var(--pine);font-size:15px;margin-bottom:6px}
-.bsign .k{font-weight:800;font-size:14px;color:var(--ink);margin-top:6px}
-.bsign .v{color:var(--red);font-size:14px;line-height:1.35}
-.bsign .end{font-family:"Great Vibes",cursive;font-size:26px;color:var(--pine);margin-top:8px}
+.frame{background:#1b1b1d;padding:10px;border-radius:8px;display:flex;box-shadow:0 0 0 2px #4a4a4e}.frame>.bsign{flex:1}
+.bsign{background:#160406;color:#fff;font-family:Montserrat,system-ui,sans-serif;min-height:100%;padding:44px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px;position:relative;overflow:hidden}
+.bsign>:not(.fab):not(.fold){position:relative}
+.bsign .fab{filter:brightness(.72)}
+.bsign .scr{font:400 clamp(44px,4.8vw,60px)/1.05 "Kaushan Script",cursive;transform:rotate(-4deg);text-shadow:0 0 6px #ffffffb3,0 0 18px #ff4d5a73}
+.bsign .bar{font:900 clamp(30px,3.4vw,42px)/1 "Playfair Display",Georgia,serif;letter-spacing:.08em;text-shadow:0 0 6px #ffffffb3,0 0 18px #ff4d5a73}
+.bsign .tag{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:4px 0 10px}
+.bsign .k{font:700 15px/1.2 "Playfair Display",serif;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.bsign .v{font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;color:#f6dadd}
+.bsign .end{font:400 30px/1.1 Yellowtail,cursive;margin-top:12px;text-shadow:0 0 6px #fff,0 0 16px #ff4d5a}
 .tents{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
-.tent{border:1.5px dashed #cdbfae;border-radius:8px;padding:14px 12px;text-align:center;background:#fff}
-.tent b{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:30px;color:var(--red);line-height:1.05}
-.tent span{font-size:13px;color:var(--soft)}
+.tent{position:relative;overflow:hidden;border-radius:8px;padding:26px 12px 14px;text-align:center;background:#160406;color:#fff}
+.tent::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 8px,#000000a6 8px 15px,transparent 15px 17px,#ffffff99 17px 18px,transparent 18px 26px),#8e1424}
+.tent b{display:block;font:400 26px/1.1 "Kaushan Script",cursive;text-shadow:0 0 6px #ffffff80}
+.tent span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f6dadd}
 /* movies & music */
 .mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 .mm h3{font-size:25px;color:var(--red);margin-bottom:8px}
@@ -186,7 +187,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
   .inv{grid-template-columns:1fr}
   .signs{display:block}
   .bsign{aspect-ratio:4/5}.frame{width:6.5in;margin:0 auto .3in;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .bsign::before,.bsign::after,.plaid{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bsign,.bsign .fab,.bsign .fold,.tent,.tent::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .bsign .scr{font-size:84px}.bsign .bar{font-size:48px}.bsign .k,.bsign .v,.bsign .tag{font-size:20px}.bsign .end{font-size:36px}
 }
 </style>
@@ -299,9 +300,9 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 
 <section id="signs" class="sheet">
  <h2>Signs &amp; labels</h2>
- <p class="lede">Three bar signs sized for 8×10 frames, plus little labels for the food. Each sign prints on its own page.</p>
+ <p class="lede">Three Flannel &amp; Friends bar signs sized for 8×10 frames, plus matching food labels. Each sign prints on its own page, so print in color.</p>
  <div class="signs">
-  <div class="frame"><div class="bsign">
+  <div class="frame"><div class="bsign"><div class="fab"></div><div class="fold"></div>
    <div class="scr">Mimosa</div><div class="bar">BAR</div>
    <div class="tag">Pajamas, Bubbles &amp; Besties</div>
    <div class="k">Choose your sip</div><div class="v">Orange, cranberry or pineapple</div>
@@ -309,7 +310,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
    <div class="k">Top it off</div><div class="v">Berries, orange slices, rosemary</div>
    <div class="end">Good friends &amp; festive sips!</div>
   </div></div>
-  <div class="frame"><div class="bsign">
+  <div class="frame"><div class="bsign"><div class="fab"></div><div class="fold"></div>
    <div class="scr">Hot Chocolate</div><div class="bar">BAR</div>
    <div class="tag">Grab a mug, get cozy</div>
    <div class="k">Ladle it</div><div class="v">Creamy slow-cooker cocoa</div>
@@ -317,7 +318,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
    <div class="k">Pile it high</div><div class="v">Whipped cream, marshmallows, peppermint, sprinkles, chocolate</div>
    <div class="end">Stay warm, stay merry!</div>
   </div></div>
-  <div class="frame"><div class="bsign">
+  <div class="frame"><div class="bsign"><div class="fab"></div><div class="fold"></div>
    <div class="scr">Waffle</div><div class="bar">BAR</div>
    <div class="tag">Pour it, press it, pile it</div>
    <div class="k">Pour</div><div class="v">A half-cup of batter in the iron</div>
