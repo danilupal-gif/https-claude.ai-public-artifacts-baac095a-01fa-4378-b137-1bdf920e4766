@@ -217,7 +217,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
      <div><b>Where</b><span id="oPlace"></span></div>
     </div>
     <p class="cnote">Pajamas, bubbles &amp; besties: come in your coziest <strong>holiday pajamas</strong>. Bring one wrapped gift around <strong id="oGift"></strong> for the gift swap.</p>
-    <p class="cnote">RSVP by <strong id="oRsvp"></strong> and tell me one fun fact about yourself (it's for a game!) plus any food allergies.</p>
+    <p class="cnote">RSVP by <strong id="oRsvp"></strong> and tell us one fun fact about yourself (it's for a game!) plus any food allergies.</p>
     <div class="sign" id="oHost"></div>
    </div>
    <div class="plaid"></div>
@@ -226,7 +226,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
   <div class="sheet edit">
    <h2>Fill in your details</h2>
    <p class="lede" style="margin-bottom:0">The card updates as you type. Your party details are filled in. Edit anything that changes.</p>
-   <label for="fHost">Host name</label><input id="fHost" placeholder="Your first name">
+   <label for="fHost">Hosts</label><input id="fHost" placeholder="Your first names">
    <div class="row2">
     <div><label for="fDate">Date</label><input id="fDate" value="Sunday, December 20"></div>
     <div><label for="fTime">Time</label><input id="fTime" value="11:00 AM – 5:00 PM"></div>
@@ -352,7 +352,7 @@ $('snow').innerHTML=snow;
 /* invitation */
 const fields=['Host','Date','Time','Place','Rsvp','Gift'];
 const defs={};fields.forEach(f=>defs[f]=$('f'+f).value);
-const saved=store.get('fm-inv4')||{};
+const saved=store.get('fm-inv5')||{};
 fields.forEach(f=>{if(saved[f]!=null)$('f'+f).value=saved[f]});
 const inv=()=>{
   const v={};fields.forEach(f=>v[f]=$('f'+f).value.trim());
@@ -361,15 +361,15 @@ const inv=()=>{
   $('oPlace').textContent=v.Place||'My place';
   $('oRsvp').textContent=v.Rsvp||'soon';
   $('oGift').textContent=v.Gift||'$25';
-  $('oHost').textContent=v.Host?'With love, '+v.Host:'With love, your host';
-  store.set('fm-inv4',v);return v;
+  $('oHost').textContent=v.Host?'With love, your '+v.Host:'With love, your host';
+  store.set('fm-inv5',v);return v;
 };
 fields.forEach(f=>$('f'+f).addEventListener('input',inv));
 inv();
 $('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);inv()});
 $('copyInv').addEventListener('click',async()=>{
   const v=inv();
-  const t=`🎄 You're invited to Flannel & Frost: A Cozy Friendsmas Pajama Brunch at my place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send me one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' '+v.Host:''} ❤️`;
+  const t=`🎄 You're invited to Flannel & Frost: A Cozy Friendsmas Pajama Brunch at our place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send us one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' your '+v.Host:''} ❤️`;
   try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into your group chat or email.'}
   catch(e){$('copyMsg').textContent='Copying was blocked here. Select the card text and copy it by hand.'}
 });
