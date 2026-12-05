@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Friendsmas Brunch Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Great+Vibes&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: warm, cosy, festive, a party among friends
-   IDEA a holiday stationery set: an invitation card, a recipe tin, a market list and a game sheet laid on a pine table
+   IDEA a holiday stationery set: an invitation card, station plans, a market list, recipe cards, framed bar signs and a game sheet on a pine table
    PICTURE the invitation itself, a snowy cabin night scene under a plaid edge, with live details
    COLOUR pine green table, white paper sheets, cranberry red, gold; one fixed palette for the whole page
-   TYPE Yeseva One display + Nunito Sans text
+   TYPE Yeseva One display + Nunito Sans text, Great Vibes script only on the printable signs
    LAYOUT laptop: invite card left, its editor right; sheets below. phone: card, editor, sheets stacked */
 :root{color-scheme:light;--pine:#123b2c;--pine2:#0c2c20;--paper:#fffefb;--ink:#1f1b18;--soft:#5c5550;--red:#b3122e;--gold:#e2b64c;--rule:#e9e1d6}
 *{box-sizing:border-box;min-width:0}
@@ -22,19 +22,19 @@ h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08
 .wrap{max-width:1240px;margin:0 auto}
 .top{color:#fff;padding-bottom:0}
 .top h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
-.top p{color:#d9e7df;margin:8px 0 0;max-width:62ch}
+.top p{color:#d9e7df;margin:8px 0 0;max-width:66ch}
 nav{position:sticky;top:0;z-index:5;background:var(--pine2);border-bottom:1px solid #ffffff1f}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
 nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
 nav a:hover,nav a:focus-visible{background:#ffffff1c;outline:none}
 .sheet{background:var(--paper);border-radius:14px;padding:clamp(20px,3vw,36px);box-shadow:0 2px 0 #0000002e}
 .sheet h2{font-size:clamp(30px,3.6vw,42px);color:var(--pine)}
-.lede{color:var(--soft);margin:6px 0 20px}
+.lede{color:var(--soft);margin:6px 0 20px;max-width:72ch}
 section{margin-top:28px}
 /* invitation */
 .inv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
 .card{background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #0000002e;text-align:center}
-.plaid{height:16px;background:repeating-linear-gradient(90deg,#b3122e 0 18px,#7d0c20 18px 22px,#b3122e 22px 40px,#123b2c 40px 46px),#b3122e;background-blend-mode:multiply}
+.plaid{height:16px;background:repeating-linear-gradient(90deg,#b3122e 0 18px,#7d0c20 18px 22px,#b3122e 22px 40px,#123b2c 40px 46px),#b3122e}
 .scene{position:relative;height:clamp(190px,24vw,260px)}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .cbody{padding:22px 24px 28px}
@@ -44,7 +44,7 @@ section{margin-top:28px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;border-block:1px solid var(--rule);padding:16px 0}
 .facts b{display:block;font-size:13px;color:var(--red)}
 .facts span{font-weight:700}
-.cnote{margin:0 auto;max-width:46ch;color:var(--ink)}
+.cnote{margin:0 auto;max-width:46ch}
 .cnote+.cnote{margin-top:10px}
 .sign{font-family:"Yeseva One",serif;color:var(--red);font-size:22px;margin-top:16px}
 .edit h2{font-size:28px}
@@ -58,6 +58,17 @@ button.alt{background:#efe8de;color:var(--ink)}
 button:hover{filter:brightness(1.08)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .small{font-size:13px;color:var(--soft);margin-top:10px}
+/* stations */
+.stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.st{border:1.5px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.st header{background:var(--pine);color:#fff;padding:14px 18px}
+.st header b{display:block;font-size:13px;color:var(--gold)}
+.st header h3{font-size:23px}
+.st .in{padding:14px 18px 18px}
+.st h4{margin:0 0 4px;font-size:14px;color:var(--red)}
+.st ul{margin:0 0 12px;padding-left:18px}
+.st li{margin:3px 0}
+.st .tip{margin-top:auto;font-size:14px;background:#f6ede0;border-radius:8px;padding:8px 12px;color:#5b4310}
 /* shopping */
 .shophead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .meter{flex:1 1 220px;max-width:340px}
@@ -79,11 +90,27 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .tags span{font-size:13px;font-weight:700;background:#f6ede0;color:#6b4b12;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .tags span.mk{background:#fbe3e7;color:var(--red)}
+.tags span.new{background:var(--pine);color:#fff}
 .rc h4{margin:12px 0 4px;font-size:14px;color:var(--red)}
 .rc ul,.rc ol{margin:0;padding-left:20px}
 .rc li{margin:3px 0}
-.drinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
 .drinks .rc{background:#f4f8f5;border-color:#d3e3d9}
+/* signs */
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.frame{background:linear-gradient(135deg,#f3d27a,#b98a26);padding:10px;border-radius:6px;display:flex}.frame>.bsign{flex:1}
+.bsign{background:#fffdf8;min-height:100%;padding:40px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px;border:2px solid #e8d8b0;position:relative;overflow:hidden}
+.bsign::before,.bsign::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#123b2c 0 10px,#b3122e 10px 20px)}
+.bsign::before{top:0}.bsign::after{bottom:0}
+.bsign .scr{font-family:"Great Vibes",cursive;color:var(--red);font-size:clamp(40px,4.4vw,56px);line-height:1.15}
+.bsign .bar{font-family:"Yeseva One",serif;color:var(--red);font-size:clamp(26px,3vw,36px);line-height:1}
+.bsign .tag{font-weight:700;color:var(--pine);font-size:15px;margin-bottom:6px}
+.bsign .k{font-weight:800;font-size:14px;color:var(--ink);margin-top:6px}
+.bsign .v{color:var(--red);font-size:14px;line-height:1.35}
+.bsign .end{font-family:"Great Vibes",cursive;font-size:26px;color:var(--pine);margin-top:8px}
+.tents{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
+.tent{border:1.5px dashed #cdbfae;border-radius:8px;padding:14px 12px;text-align:center;background:#fff}
+.tent b{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:30px;color:var(--red);line-height:1.05}
+.tent span{font-size:13px;color:var(--soft)}
 /* quiz */
 .quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;counter-reset:q;margin-top:8px}
 .q{display:grid;grid-template-columns:2em auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
@@ -94,17 +121,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .quiz.show .a span{visibility:visible}
 .namebox{display:flex;gap:8px;font-weight:700;margin-top:18px}
 .namebox i{flex:1;border-bottom:1.5px solid #bdb3a7;max-width:300px}
-/* run of show */
+/* schedule */
 .ros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .ros h3{font-size:24px;color:var(--red);margin-bottom:6px}
 .tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
 .tl b{font-family:"Yeseva One",serif;font-weight:400;font-size:19px;color:var(--pine);white-space:nowrap}
 footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
-@media(max-width:900px){.inv{grid-template-columns:minmax(0,1fr)}.drinks{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.recipes,.quiz,.ros{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.stations,.signs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.inv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.recipes,.quiz,.ros,.stations,.signs{grid-template-columns:minmax(0,1fr)}.frame{max-width:420px;margin:0 auto;width:100%}}
 @media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.q .e{font-size:26px}}
-@media(prefers-reduced-motion:reduce){.meter i{transition:none}.snow{display:none}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media print{
   body{background:#fff}
   nav,.edit,.btns,.top,footer,.meter,.noprint{display:none!important}
@@ -112,19 +140,23 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
   .sheet,.card{box-shadow:none;border:1px solid #ddd}
   section{break-before:page;margin:0}
   section:first-of-type{break-before:auto}
-  .rc,.grp,.q{break-inside:avoid}
+  .rc,.grp,.q,.st,.tent{break-inside:avoid}
   .inv{grid-template-columns:1fr}
+  .signs{display:block}
+  .bsign{aspect-ratio:4/5}.frame{width:6.5in;margin:0 auto .3in;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bsign::before,.bsign::after,.plaid{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bsign .scr{font-size:84px}.bsign .bar{font-size:48px}.bsign .k,.bsign .v,.bsign .tag{font-size:20px}.bsign .end{font-size:36px}
 }
 </style>
 </head>
 <body>
 <header class="band top"><div class="wrap">
   <h1>Your Friendsmas brunch kit</h1>
-  <p>Everything for <em>Flannel &amp; Frost</em>, ready to use: an invitation you can edit, a shopping list for 7, recipe cards, the emoji quiz and the day's schedule.</p>
+  <p>Everything for <em>Flannel &amp; Frost</em>, now with your Pinterest ideas built in: a waffle bar, Santa hat flutes, a mimosa bar, a hot chocolate bar, a Christmas grazing board and a donut tree.</p>
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#invite">Invitation</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Party schedule</a>
+  <a href="#invite">Invitation</a><a href="#stations">Stations &amp; decor</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#signs">Signs &amp; labels</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Schedule</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -154,7 +186,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
      </g>
      <use href="#tr" x="120" y="150" width="46" height="80"/><use href="#tr" x="390" y="146" width="50" height="86"/>
      <g fill="#e2b64c"><circle cx="134" cy="182" r="2.5"/><circle cx="150" cy="198" r="2.5"/><circle cx="406" cy="180" r="2.5"/><circle cx="424" cy="200" r="2.5"/></g>
-     <g class="snow" fill="#fff" opacity=".85" id="snow"></g>
+     <g fill="#fff" opacity=".85" id="snow"></g>
     </svg>
    </div>
    <div class="cbody">
@@ -166,7 +198,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
      <div><b>Time</b><span id="oTime"></span></div>
      <div><b>Where</b><span id="oPlace"></span></div>
     </div>
-    <p class="cnote">Come in your coziest <strong>holiday pajamas, flannel or ugly sweater</strong>. Bring one wrapped gift around <strong id="oGift"></strong> for the gift swap.</p>
+    <p class="cnote">Pajamas, bubbles &amp; besties: come in your coziest <strong>holiday pajamas, flannel or ugly sweater</strong>. Bring one wrapped gift around <strong id="oGift"></strong> for the gift swap.</p>
     <p class="cnote">RSVP by <strong id="oRsvp"></strong> and tell me one fun fact about yourself (it's for a game!) plus any food allergies.</p>
     <div class="sign" id="oHost"></div>
    </div>
@@ -195,9 +227,15 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
  </div>
 </section>
 
+<section id="stations" class="sheet">
+ <h2>Stations &amp; decor</h2>
+ <p class="lede">Your Pinterest boards turned into six stations. Guests serve themselves at each one, so the party flows without you playing waiter.</p>
+ <div class="stations" id="stationList"></div>
+</section>
+
 <section id="shop" class="sheet">
  <div class="shophead">
-  <div><h2>Shopping list</h2><p class="lede" style="margin-bottom:0">Amounts are for 7 guests and cover every recipe on this page. Tap an item to tick it off.</p></div>
+  <div><h2>Shopping list</h2><p class="lede" style="margin-bottom:0">Amounts are for 7 guests and cover every recipe and station on this page. Tap an item to tick it off.</p></div>
   <div class="meter noprint"><p id="mText">0 of 0 in the basket</p><div><i id="mBar"></i></div></div>
  </div>
  <div class="cols" id="shopList"></div>
@@ -206,10 +244,42 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 
 <section id="recipes" class="sheet">
  <h2>Recipe cards</h2>
- <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive.</p>
+ <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive. Cards marked "From your pins" are the new additions.</p>
  <div class="recipes" id="recipeList"></div>
  <h2 style="margin-top:32px;font-size:32px">Drinks</h2>
- <div class="drinks" id="drinkList"></div>
+ <div class="recipes drinks" id="drinkList" style="margin-top:18px"></div>
+</section>
+
+<section id="signs" class="sheet">
+ <h2>Signs &amp; labels</h2>
+ <p class="lede">Three bar signs sized for 8×10 frames, plus little labels for the food. Each sign prints on its own page.</p>
+ <div class="signs">
+  <div class="frame"><div class="bsign">
+   <div class="scr">Mimosa</div><div class="bar">BAR</div>
+   <div class="tag">Pajamas, Bubbles &amp; Besties</div>
+   <div class="k">Choose your sip</div><div class="v">Orange, cranberry or pineapple</div>
+   <div class="k">Add the bubbles</div><div class="v">Prosecco or sparkling cider</div>
+   <div class="k">Top it off</div><div class="v">Berries, orange slices, rosemary</div>
+   <div class="end">Good friends &amp; festive sips!</div>
+  </div></div>
+  <div class="frame"><div class="bsign">
+   <div class="scr">Hot Chocolate</div><div class="bar">BAR</div>
+   <div class="tag">Grab a mug, get cozy</div>
+   <div class="k">Ladle it</div><div class="v">Creamy slow-cooker cocoa</div>
+   <div class="k">Spike it (optional)</div><div class="v">Baileys or white chocolate mocha</div>
+   <div class="k">Pile it high</div><div class="v">Whipped cream, marshmallows, peppermint, sprinkles, chocolate</div>
+   <div class="end">Stay warm, stay merry!</div>
+  </div></div>
+  <div class="frame"><div class="bsign">
+   <div class="scr">Waffle</div><div class="bar">BAR</div>
+   <div class="tag">Pour it, press it, pile it</div>
+   <div class="k">Pour</div><div class="v">A half-cup of batter in the iron</div>
+   <div class="k">Wait for the light</div><div class="v">About 4 minutes until golden</div>
+   <div class="k">Pile it high</div><div class="v">Berries, kiwi, whipped cream, Nutella, maple syrup, powdered sugar</div>
+   <div class="end">Merry &amp; syrupy!</div>
+  </div></div>
+ </div>
+ <div class="tents" id="tentList"></div>
 </section>
 
 <section id="quiz" class="sheet">
@@ -222,8 +292,8 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 </section>
 
 <section id="schedule" class="sheet">
- <h2>Party schedule</h2>
- <p class="lede">Print this page for the fridge so you always know what's next.</p>
+ <h2>Schedule</h2>
+ <p class="lede">Print this page for the fridge. The oven plan keeps both casseroles, the bacon and the chicken from fighting over one oven.</p>
  <div class="ros">
   <div><h3>Party day</h3><ol class="tl" id="dayList"></ol></div>
   <div><h3>Getting ready</h3><ol class="tl" id="prepList"></ol></div>
@@ -264,22 +334,35 @@ inv();
 $('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);inv()});
 $('copyInv').addEventListener('click',async()=>{
   const v=inv();
-  const t=`🎄 You're invited to Flannel & Frost: A Cozy Cabin Friendsmas Brunch!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nDress code: your coziest holiday pajamas, flannel or ugly sweater.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nPlease RSVP by ${v.Rsvp} and send me one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' '+v.Host:''} ❤️`;
+  const t=`🎄 You're invited to Flannel & Frost: A Cozy Cabin Friendsmas Brunch!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas, flannel or ugly sweater.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar and a hot chocolate bar, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send me one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' '+v.Host:''} ❤️`;
   try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into your group chat or email.'}
   catch(e){$('copyMsg').textContent='Copying was blocked here. Select the card text and copy it by hand.'}
 });
 
+/* stations */
+const stations=[
+ {w:'By the front door',n:'Welcome flutes',on:['Santa Hat Flutes poured and waiting on a tray','A "Merry Christmas" sign between two poinsettias','Basket of fuzzy socks, coat rack'],d:['Red candle in a glass holder','Silver or mirrored tray so the glasses sparkle'],tip:'Add the cotton candy "hat" just as each guest walks in, because it melts once it sits.'},
+ {w:'Living room, by the tree or fireplace',n:'Mimosa bar',on:['Framed Mimosa Bar sign','Glass carafes of orange, cranberry and pineapple juice','Prosecco and sparkling cider on ice','Bowls of orange slices, fresh cranberries and rosemary','Gold-rimmed flutes'],d:['Red-and-white plaid throw as the table runner','Red velvet bow and a pine sprig tied on each carafe','Frosted pine branches and glass votives'],tip:'Use a wooden crate on one end to lift the carafes. Height makes a bar look abundant.'},
+ {w:'Dining table',n:'Brunch table & waffle bar',on:['Waffle iron at one end with the batter pitcher and a Waffle Bar sign','Topping bowls: strawberries, raspberries, blueberries, kiwi, whipped cream, maple, powdered sugar, Nutella','Hot dishes on white risers: French toast bake, strata, candy bacon, chicken & waffle sliders','Tiered stands of croissants and pastries, parfait cups'],d:['White linen tablecloth','Pine garland down the middle with fairy lights, pinecones and red and gold ornaments','Red-and-white striped tea towels as napkins','Stacked Christmas mugs for coffee'],tip:'Keep finished waffles warm on a rack in a 200°F oven so the first ones stay crisp.'},
+ {w:'Kitchen counter',n:'Christmas grazing board',on:['Cheese cubes, crackers, pepperoni, olives, grapes','Grinch skewers fanned out in a row','Gingerbread men, tree sugar cookies, Christmas tree snack cakes','Santa Hat Brownie Bites','The donut tree as the showpiece'],d:['Roll of kraft paper printed with little trees, taped down as the "tablecloth"','Pine garland along the backsplash with red ribbon bows','Gingerbread-man and tree-shaped dishes for olives and dips','A small gingerbread house at one end'],tip:'Build it in rows (cookies, then sweets, then savory) so it reads like one long board.'},
+ {w:'Kitchen corner or side table',n:'Hot chocolate bar',on:['Slow cooker of hot chocolate on "warm" with a ladle','Hot Chocolate Bar sign','Marshmallow dispensers or jars','Toppings tray: peppermints, meringues, mini gingerbread men, holiday M&Ms, chocolate chips, pirouette wafers, chocolate pretzels, candy canes','Baileys, white chocolate mocha creamer, caramel and whipped cream'],d:['Big round wooden tray or lazy Susan to hold it all','Plaid paper cups for refills','Candy canes in a jar tied with a red bow'],tip:'Start the slow cooker 2 hours before guests arrive and whisk it every 30 minutes.'},
+ {w:'Lounge by the couch',n:'Games & photo booth',on:['Green tinsel curtain backdrop','Props: Santa hats, antler headbands, heart glasses, red feather boa','Gift pile for the white elephant swap','Quiz sheets, pens and award medals'],d:['Plaid pillows and a red throw on the couch','Fairy lights draped behind the tinsel'],tip:'Take the group photo here at the end, while everyone is still in pajamas.'}
+];
+$('stationList').innerHTML=stations.map(s=>`<article class="st"><header><b>${esc(s.w)}</b><h3>${esc(s.n)}</h3></header><div class="in" style="display:flex;flex-direction:column;flex:1"><h4>What goes here</h4><ul>${s.on.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Decor</h4><ul>${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="tip">${esc(s.tip)}</p></div></article>`).join('');
+
 /* shopping */
 const shop=[
- ['Produce',[['Fresh cranberries','2 × 12 oz bags'],['Strawberries','1 lb'],['Green grapes','1.5 lb'],['Kiwis','3'],['Pomegranates','2'],['Fresh rosemary','3 packs'],['Fresh mint','1 bunch'],['Baby spinach','5 oz'],['Oranges','3'],['Limes','2']]],
- ['Dairy & eggs',[['Large eggs','2 dozen'],['Whole milk','½ gallon'],['Eggnog','1 quart'],['Butter','1 lb'],['Heavy cream','1 pint'],['Gruyère','8 oz block'],['Brie','8 oz wheel'],['Sharp cheddar','8 oz block'],['Whipped cream','1 can']]],
- ['Meat',[['Thick-cut bacon','2 lb'],['Breakfast sausage','1 lb'],['Sliced salami','6 oz']]],
- ['Bakery & freezer',[['Brioche or challah','1 lb loaf'],['Crusty bread for strata','1 lb loaf'],['Cinnamon roll dough','2 tubes (8 ct)'],['Puff pastry','1 box']]],
- ['Pantry',[['Brown sugar','2 lb bag'],['Granulated sugar','2 lb bag'],['Maple syrup','1 bottle'],['Whole-berry cranberry sauce','1 can'],['Cinnamon, nutmeg, cayenne','check spice rack'],['Vanilla & peppermint extract','small bottles'],['Dijon mustard','1 jar'],['Flour','¼ cup needed'],['Semisweet chocolate chips','12 oz'],['White chocolate chips','12 oz'],['Candy canes','1 box'],['Gingerbread cookie mix','1 box'],['Hot cocoa mix','1 large tin'],['Mini marshmallows','1 bag'],['Caramel sauce','1 jar'],['Red & green sanding sugar','1 each'],['Coffee','1 bag'],['Peppermint & gingerbread syrup','1 each']]],
- ['Drinks',[['Prosecco or Champagne','4 bottles'],['Orange liqueur','1 small bottle'],['Baileys','1 bottle'],['Orange juice','52 oz'],['Cranberry juice','64 oz'],['Pomegranate juice','32 oz'],['Pink grapefruit juice','32 oz'],['Sparkling water','2 liters'],['Ice','2 bags']]],
- ['Decor & party',[['Plaid table runner','1'],['Pine or eucalyptus garland','6 ft'],['Taper & pillar candles','8–10'],['Mini ornaments for place cards','7'],['Gold paint pen','1'],['Twine & cinnamon sticks','1 roll, 1 jar'],['Whole cloves (simmer pot)','1 jar'],['Tinsel curtain backdrop','1'],['Photo props','1 set'],['Award medals or candy canes','5'],['Favor jars or cocoa bombs','7'],['Memory jar & slips of paper','1']]]
+ ['Produce',[['Strawberries','4 lb'],['Raspberries','2 × 6 oz'],['Blueberries','2 pints'],['Kiwis','3'],['Green grapes','2 lb'],['Bananas','3'],['Fresh cranberries','2 × 12 oz bags'],['Oranges','5'],['Lemon','1'],['Fresh rosemary','3 packs'],['Baby spinach','5 oz']]],
+ ['Dairy & eggs',[['Large eggs','2 dozen'],['Whole milk','1 gallon'],['Heavy cream','1 quart'],['Eggnog','1 quart'],['Butter','2 lb'],['Vanilla Greek yogurt','32 oz'],['Gruyère','8 oz block'],['Sharp cheddar','8 oz block'],['Pepper jack','8 oz block'],['Whipped cream','3 cans']]],
+ ['Meat & frozen',[['Thick-cut bacon','2 lb'],['Breakfast sausage','1 lb'],['Pepperoni or salami','6 oz'],['Frozen crispy chicken tenders','1 bag (about 1.5 lb)'],['Frozen mini waffles','1 box (about 24)']]],
+ ['Bakery',[['Brioche or challah','1 lb loaf'],['Crusty bread for strata','1 lb loaf'],['Glazed donuts','2 dozen'],['Croissants & danishes','1 dozen'],['Christmas tree snack cakes','1 box'],['Gingerbread men & tree sugar cookies','2 dozen total']]],
+ ['Pantry & baking',[['All-purpose flour','2 lb bag'],['Baking powder','1 can'],['Brown sugar','2 lb bag'],['Granulated sugar','2 lb bag'],['Powdered sugar','1 lb bag'],['Maple syrup','1 bottle'],['Honey','1 bottle'],['Nutella','1 jar'],['Brownie mix','1 box'],['Vanilla frosting','1 tub'],['Granola','1 bag'],['Crackers','2 boxes'],['Olives','1 jar'],['Sweetened condensed milk','1 can (14 oz)'],['Semisweet chocolate chips','2 × 12 oz'],['White chocolate chips','12 oz'],['Candy canes','2 boxes'],['Cinnamon, nutmeg, cayenne','check spice rack'],['Vanilla & peppermint extract','small bottles'],['Dijon mustard','1 jar'],['Red & green sprinkles','1 jar'],['Cotton candy','1 tub'],['Coffee + peppermint & gingerbread syrups','1 each']]],
+ ['Hot chocolate toppings',[['Mini & large marshmallows','1 bag each'],['Peppermint candies & crushed peppermint','1 bag each'],['Peppermint meringues','1 tub'],['Holiday M&Ms','1 bag'],['Pirouette wafer rolls','1 tin'],['Chocolate-covered pretzels','1 bag'],['Chocolate bar for shavings','1'],['Caramel sauce','1 bottle'],['White chocolate mocha creamer','1 bottle']]],
+ ['Drinks',[['Prosecco or Champagne','5 bottles'],['Sparkling cider','2 bottles'],['Orange liqueur','1 small bottle'],['Baileys','1 bottle'],['Orange juice','64 oz'],['Cranberry juice','64 oz'],['Pineapple juice','46 oz'],['Ice','2 bags']]],
+ ['Tableware & tools',[['White linen tablecloth','1'],['Red-and-white striped tea towels','7'],['Christmas mugs','7'],['Plaid paper cups','1 pack'],['Gold-rimmed champagne flutes','8'],['Glass carafes','3'],['Tiered serving stands','2'],['White risers or sturdy boxes','3'],['Round wooden tray or lazy Susan','1'],['Waffle iron','borrow if needed'],['Slow cooker','1'],['Mini muffin tin (24 cups)','1'],['Bamboo knot picks','1 pack'],['6-inch skewers','1 pack'],['Foam cone, 12 inch','1'],['Toothpicks','1 box'],['8×10 frames for signs','3']]],
+ ['Decor & party',[['Tree-print kraft paper roll','1'],['Pine garland','12 ft'],['Battery fairy lights','2 strands'],['Red velvet ribbon','1 roll'],['Pinecones & red and gold ornaments','1 bag each'],['Poinsettias','3 pots'],['"Merry Christmas" sign','1'],['Glass votives & LED candles','8–10'],['Gold star topper for the donut tree','1'],['Green tinsel curtain','1'],['Photo props','1 set'],['Mini ornaments + gold paint pen (place cards)','7 + 1'],['Award medals','5'],['Favor bags for peppermint bark','7'],['Memory jar & slips of paper','1'],['Cinnamon sticks & whole cloves (simmer pot)','1 jar each']]]
 ];
-const ticks=store.get('fm-shop')||{};
+const ticks=store.get('fm-shop2')||{};
 const total=shop.reduce((n,g)=>n+g[1].length,0);
 const meter=()=>{const n=Object.values(ticks).filter(Boolean).length;$('mText').textContent=`${n} of ${total} in the basket`;$('mBar').style.width=(n/total*100)+'%'};
 const drawShop=()=>{
@@ -287,26 +370,36 @@ const drawShop=()=>{
   meter();
 };
 drawShop();
-$('shopList').addEventListener('change',e=>{const c=e.target;ticks[c.id]=c.checked;c.closest('.item').classList.toggle('done',c.checked);store.set('fm-shop',ticks);meter()});
-$('resetShop').addEventListener('click',()=>{for(const k in ticks)delete ticks[k];store.set('fm-shop',ticks);drawShop()});
+$('shopList').addEventListener('change',e=>{const c=e.target;ticks[c.id]=c.checked;c.closest('.item').classList.toggle('done',c.checked);store.set('fm-shop2',ticks);meter()});
+$('resetShop').addEventListener('click',()=>{for(const k in ticks)delete ticks[k];store.set('fm-shop2',ticks);drawShop()});
 
 /* recipes */
 const recipes=[
- {n:'Eggnog French Toast Bake',t:['Serves 8','Bake 45–50 min'],mk:'Assemble the night before',i:['1 lb brioche or challah, cut in 1-inch cubes','6 large eggs','2 cups eggnog','1 cup whole milk','¼ cup brown sugar','1 tsp cinnamon, ¼ tsp nutmeg, 1 tsp vanilla','Topping: ½ cup brown sugar, ¼ cup flour, 4 tbsp cold butter'],s:['Butter a 9×13 dish and spread the bread cubes in it.','Whisk eggs, eggnog, milk, sugar, spices and vanilla. Pour over the bread and press down so every piece soaks.','Cover and refrigerate overnight.','Morning of: rest 30 minutes on the counter while the oven heats to 350°F. Rub the topping together with your fingers and scatter it over.','Bake 45–50 minutes until puffed, golden and set in the center. Serve with warm maple syrup and sugared cranberries.']},
- {n:'Sausage, Spinach & Gruyère Strata',t:['Serves 8','Bake 55–60 min'],mk:'Assemble the night before',i:['1 lb breakfast sausage','5 oz baby spinach','8 cups day-old crusty bread cubes','2 cups shredded Gruyère (8 oz)','10 large eggs','2½ cups whole milk','1 tsp Dijon, 1 tsp salt, ½ tsp pepper'],s:['Brown the sausage, breaking it up. Add the spinach and stir until just wilted. Cool slightly.','Butter a 9×13 dish. Layer half the bread, half the sausage mix and half the cheese, then repeat.','Whisk eggs, milk, Dijon, salt and pepper and pour over. Cover and refrigerate overnight.','Morning of: bake covered at 350°F for 30 minutes, then uncovered 25–30 minutes until puffed and set in the middle.','Rest 10 minutes before cutting.']},
- {n:'Brown-Sugar Christmas Candy Bacon',t:['Serves 7','Bake 25 min'],mk:'Bake morning of',i:['2 lb thick-cut bacon','½ cup packed brown sugar','½ tsp black pepper','¼ tsp cayenne (more for heat)'],s:['Heat the oven to 400°F. Line 2 sheet pans with foil and set a wire rack on each.','Lay the bacon on the racks in a single layer. Bake 10 minutes.','Mix the sugar, pepper and cayenne and sprinkle evenly over the bacon.','Bake 10–15 minutes more until deep amber. Watch closely at the end because sugar burns fast.','Cool on the rack 5 minutes to crisp up.']},
- {n:'Cranberry-Brie Puff Pastry Bites',t:['Makes 24','Bake 15 min'],mk:'Assemble up to 1 day ahead',i:['1 sheet puff pastry, thawed','8 oz brie, cut into 24 small cubes','½ cup whole-berry cranberry sauce','Fresh rosemary leaves','Optional: chopped pecans'],s:['Grease a 24-cup mini muffin tin. Roll the pastry lightly and cut into 24 squares.','Press a square into each cup, add a brie cube and top with a teaspoon of cranberry sauce.','Cover and refrigerate if making ahead.','Bake at 375°F for 15 minutes (2 more if straight from the fridge) until puffed and golden.','Top each with a rosemary leaf and serve warm.']},
- {n:'Sugared Cranberries',t:['Makes 2 cups','Dry 1 hour'],mk:'Make 1–2 days ahead',i:['2 cups fresh cranberries','1 cup sugar + 1 cup water for syrup','1 cup granulated sugar for rolling'],s:['Warm the sugar and water until dissolved. Let it cool until just warm, because hot syrup makes the berries pop.','Stir in the cranberries and soak 1 hour, or overnight in the fridge.','Drain, then roll the berries in sugar a handful at a time.','Dry on a sheet pan for 1 hour. Store uncovered in the fridge.','Use them on the French toast, in drinks and around the table.']},
- {n:'Peppermint Bark',t:['Makes about 30 pieces','Chill 1½ hours'],mk:'Make up to 1 week ahead',i:['12 oz semisweet chocolate chips','12 oz white chocolate chips','½ tsp peppermint extract','6 candy canes, crushed'],s:['Line a 9×13 pan with parchment.','Melt the semisweet chocolate in 30-second bursts in the microwave, stirring between each. Spread it in the pan and chill 20 minutes.','Melt the white chocolate the same way, stir in the extract and spread it over the dark layer.','Scatter the crushed candy canes on top and press them in gently.','Chill 1 hour, then break into pieces. Extra pieces make great take-home favors.']}
+ {n:'DIY Waffle Bar',nw:1,t:['Makes 10 Belgian waffles','4 min each'],mk:'Mix batter the night before',i:['2 cups flour, 2 tbsp sugar, 1 tbsp baking powder, ½ tsp salt, 1 tsp cinnamon','2 large eggs','1¾ cups whole milk','½ cup melted butter, 1 tsp vanilla','Toppings: strawberries, raspberries, blueberries, sliced kiwi, whipped cream, maple syrup, powdered sugar, Nutella'],s:['Whisk the dry ingredients. In another bowl whisk eggs, milk, butter and vanilla, then stir into the dry mix until just combined.','Pour into a pitcher, cover and refrigerate overnight. Stir before using.','Set the iron at the end of the table with a ½-cup scoop, a plate and the Waffle Bar sign.','Make the first 4 waffles yourself and keep them warm on a rack in a 200°F oven. Guests make the rest.','Fill small white bowls with toppings, each with its own spoon.']},
+ {n:'Mini Chicken & Waffle Sliders',nw:1,t:['Makes 16','Bake 20 min'],mk:'Make honey butter 2 days ahead',i:['24 frozen mini waffles (use 16, the rest are spares)','8 frozen crispy chicken tenders, each cut in half','Honey butter: ½ cup soft butter, 3 tbsp honey, pinch of salt','Maple syrup or hot honey to drizzle','16 bamboo knot picks'],s:['Beat the butter, honey and salt until fluffy. Refrigerate, then soften 30 minutes before using.','Bake the chicken as the package says. Toast the mini waffles on a sheet pan at 400°F for 5–6 minutes.','Spread honey butter on half the waffles, add a piece of chicken and top with a second waffle.','Push a knot pick through each one and drizzle with syrup.','Serve warm on a white platter with a label tent.']},
+ {n:'Eggnog French Toast Bake',t:['Serves 8','Bake 45–50 min'],mk:'Assemble the night before',i:['1 lb brioche or challah, cut in 1-inch cubes','6 large eggs','2 cups eggnog','1 cup whole milk','¼ cup brown sugar','1 tsp cinnamon, ¼ tsp nutmeg, 1 tsp vanilla','Topping: ½ cup brown sugar, ¼ cup flour, 4 tbsp cold butter'],s:['Butter a 9×13 dish and spread the bread cubes in it.','Whisk eggs, eggnog, milk, sugar, spices and vanilla. Pour over the bread and press down so every piece soaks.','Cover and refrigerate overnight.','Morning of: rest 30 minutes on the counter. Rub the topping together with your fingers and scatter it over.','Bake at 350°F for 45–50 minutes until puffed and set in the center. Dust with powdered sugar and add sugared cranberries.']},
+ {n:'Sausage, Spinach & Gruyère Strata',t:['Serves 8','Bake 55–60 min'],mk:'Assemble the night before',i:['1 lb breakfast sausage','5 oz baby spinach','8 cups day-old crusty bread cubes','2 cups shredded Gruyère (8 oz)','10 large eggs','2½ cups whole milk','1 tsp Dijon, 1 tsp salt, ½ tsp pepper'],s:['Brown the sausage, breaking it up. Add the spinach and stir until just wilted. Cool slightly.','Butter a 9×13 dish. Layer half the bread, half the sausage mix and half the cheese, then repeat.','Whisk eggs, milk, Dijon, salt and pepper and pour over. Cover and refrigerate overnight.','Morning of: bake covered at 350°F for 30 minutes, then uncovered 25–30 minutes until set in the middle.','Rest 10 minutes before cutting.']},
+ {n:'Brown-Sugar Christmas Candy Bacon',t:['Serves 7','Bake 25 min'],mk:'Bake morning of',i:['2 lb thick-cut bacon','½ cup packed brown sugar','½ tsp black pepper','¼ tsp cayenne (more for heat)'],s:['Heat the oven to 400°F. Line 2 sheet pans with foil and set a wire rack on each.','Lay the bacon on the racks in a single layer. Bake 10 minutes.','Mix the sugar, pepper and cayenne and sprinkle over the bacon.','Bake 10–15 minutes more until deep amber. Watch closely at the end because sugar burns fast.','Cool on the rack 5 minutes to crisp up.']},
+ {n:'Berry Yogurt Parfait Cups',nw:1,t:['Makes 7','No cooking'],mk:'Layer up to 4 hours ahead',i:['32 oz vanilla Greek yogurt','2 cups mixed berries (raspberries, blueberries, chopped strawberries)','1½ cups granola','Honey to drizzle','7 small clear cups or stemmed dessert glasses'],s:['Spoon a layer of yogurt into each cup, then berries, then more yogurt.','Cover and refrigerate.','Just before guests arrive, top with granola and a few berries so the granola stays crunchy.','Drizzle with honey and set them on a tiered stand.']},
+ {n:'Christmas Grazing Board & Grinch Skewers',nw:1,t:['Serves 7 generously','30 min to build'],mk:'Build morning of',i:['Cheddar and pepper jack cubes, crackers, pepperoni, olives, green grapes','Gingerbread men, tree sugar cookies, Christmas tree snack cakes','Grinch skewers (makes 14): 14 green grapes, 2 bananas, 14 strawberries, 14 mini marshmallows, 14 skewers','Squeeze of lemon'],s:['Tape tree-print kraft paper over the counter and lay pine garland along the back.','For each skewer, thread a grape, a thick banana slice (tossed in lemon so it does not brown), a strawberry with the top cut flat, then a mini marshmallow as the hat pom-pom.','Lay the board out in rows: cookies at one end, then sweets, then fruit and skewers, then cheese and crackers.','Put olives in small tree or gingerbread-shaped dishes.','Leave a space in the middle for the donut tree.']},
+ {n:'Santa Hat Brownie Bites',nw:1,t:['Makes 24','Bake 15–18 min'],mk:'Bake the day before',i:['1 box brownie mix plus what the box asks for','1 tub vanilla frosting','24 small strawberries, tops cut flat','Mini muffin tin'],s:['Grease the mini muffin tin, fill each cup two-thirds full with batter and bake at 350°F for 15–18 minutes.','While warm, press a small dent in each with the back of a teaspoon. Cool completely and store airtight.','Morning of: pipe a ring of frosting on each brownie for the hat brim.','Set a strawberry on top, point up, and pipe a small dot of frosting on the tip for the pom-pom.','Keep cool until serving.']},
+ {n:'Donut Christmas Tree',nw:1,t:['Serves 7+','20 min to build'],mk:'Build within 2 hours of the party',i:['2 dozen glazed donuts (mix regular and mini if you can)','12-inch foam cone wrapped in plastic wrap','Toothpicks','Red, green and white sprinkles','Gold star topper','Cake stand or platter'],s:['Set the wrapped cone on the stand.','Starting at the bottom, push 2 toothpicks halfway into the cone and press a donut onto them. Work all the way around.','Build each ring up, overlapping slightly and using smaller donuts near the top.','Shake sprinkles over the glaze while it is still a little tacky.','Push the gold star into the top and set the tree in the middle of the grazing board.']},
+ {n:'Sugared Cranberries',t:['Makes 2 cups','Dry 1 hour'],mk:'Make 1–2 days ahead',i:['2 cups fresh cranberries','1 cup sugar + 1 cup water for syrup','1 cup granulated sugar for rolling'],s:['Warm the sugar and water until dissolved. Let it cool until just warm, because hot syrup makes the berries pop.','Stir in the cranberries and soak 1 hour, or overnight in the fridge.','Drain, then roll the berries in sugar a handful at a time.','Dry on a sheet pan for 1 hour. Store uncovered in the fridge.','Use them on the French toast, in the mimosas and around the table.']},
+ {n:'Peppermint Bark Favors',t:['About 30 pieces','Chill 1½ hours'],mk:'Make up to 1 week ahead',i:['12 oz semisweet chocolate chips','12 oz white chocolate chips','½ tsp peppermint extract','6 candy canes, crushed'],s:['Line a 9×13 pan with parchment.','Melt the semisweet chocolate in 30-second bursts, stirring between each. Spread it in the pan and chill 20 minutes.','Melt the white chocolate the same way, stir in the extract and spread it over the dark layer.','Scatter the crushed candy canes on top and press in gently. Chill 1 hour, then break into pieces.','Pack 4 pieces per favor bag, tied with red ribbon.']}
 ];
 const drinks=[
+ {n:'Santa Hat Flutes',nw:1,t:['Welcome drink','Makes 7'],i:['1 bottle Prosecco (or sparkling cider for zero-proof)','7 strawberries, tops cut flat','1 tub cotton candy'],s:['Fill each flute about three-quarters full so the cotton candy sits above the bubbles.','Pull off a golf-ball-sized puff of cotton candy and set it on the rim.','Set a strawberry on top, point up, to make the Santa hat.','Add the cotton candy right as guests arrive, because it melts if it touches the drink.']},
+ {n:'Mimosa Bar',nw:1,t:['Self-serve'],i:['Juices: orange, cranberry, pineapple in labeled carafes','Bubbles: Prosecco and sparkling cider on ice','Garnishes: orange slices, fresh and sugared cranberries, berries, rosemary'],s:['Set out the Mimosa Bar sign so guests know the steps.','The best mix is 1 part juice to 2 parts bubbles.','Keep 2 bottles chilling at a time and swap them in as they empty.','Sparkling cider makes a zero-proof version that looks just as festive.']},
  {n:'Mistletoe Mimosa',t:['Signature cocktail'],i:['3 oz Prosecco','1½ oz cranberry juice','½ oz orange liqueur','Rosemary sprig + 3 sugared cranberries'],s:['For 7 glasses, mix 1¼ cups cranberry juice with a scant ½ cup orange liqueur in a carafe and chill.','Pour 2 oz of the mix into each flute and top with Prosecco.','Garnish with rosemary and sugared cranberries.']},
- {n:'Merry Berry Spritz',t:['Zero-proof'],i:['3 oz cranberry juice','3 oz sparkling water','Squeeze of lime','Rosemary sprig'],s:['Fill a flute or tumbler with ice.','Add cranberry juice and lime, then top with sparkling water.','Garnish with rosemary so it looks just as festive as the cocktails.']},
- {n:'Hot Cocoa Bar',t:['Slow cooker'],i:['8 cups milk + 1 cup heavy cream','1½ cups hot cocoa mix (or as the tin says)','Toppings: marshmallows, whipped cream, crushed candy canes, caramel, chocolate shavings'],s:['Whisk milk, cream and cocoa mix in a slow cooker.','Heat on low 1½–2 hours, then switch to warm when guests arrive.','Set out mugs, a ladle and the toppings in small bowls.']}
+ {n:'Crockpot Hot Chocolate',nw:1,t:['About 10 cups','Low 2 hours'],mk:'Start 2 hours before guests',i:['6 cups whole milk','2 cups heavy cream','1 can (14 oz) sweetened condensed milk','2 cups semisweet chocolate chips','1 tsp vanilla extract','Toppings from the Hot Chocolate Bar station'],s:['Add the milk, cream, condensed milk and chocolate chips to the slow cooker.','Cover and cook on low for 2 hours, whisking every 30 minutes, until smooth.','Stir in the vanilla and switch to warm.','Ladle into mugs and let guests add their own toppings.']}
 ];
-const card=r=>`<article class="rc"><h3>${esc(r.n)}</h3><div class="tags">${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
+const card=r=>`<article class="rc"><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
 $('recipeList').innerHTML=recipes.map(card).join('');
 $('drinkList').innerHTML=drinks.map(card).join('');
+
+/* food label tents */
+const tents=[['Waffle Bar','Pile on your favorites'],['Chicken & Waffle Sliders','With honey butter'],['Eggnog French Toast Bake','With maple & sugared cranberries'],['Sausage & Gruyère Strata','Spinach, sausage, melty cheese'],['Christmas Candy Bacon','Brown sugar & a little heat'],['Berry Parfaits','Greek yogurt, granola, berries'],['Grinch Skewers','Grape, banana, strawberry, marshmallow'],['Santa Hat Brownies','Fudgy bites with a strawberry hat'],['Donut Tree','Help yourself to a branch'],['Peppermint Bark','Take some home!']];
+$('tentList').innerHTML=tents.map(([a,b])=>`<div class="tent"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 
 /* quiz */
 const quiz=[['🏠👦😱','Home Alone'],['🧝‍♂️🎄🍝','Elf'],['🚂❄️🎅','The Polar Express'],['💚👹🎁','How the Grinch Stole Christmas'],['🎃🎄💀','The Nightmare Before Christmas'],['🦌🔴👃','Rudolph the Red-Nosed Reindeer'],['⛄🎩✨','Frosty the Snowman'],['👓🐰🦵💡','A Christmas Story'],['❤️🪧🎶','Love Actually'],['🏡💡💡⚡','Christmas Vacation'],['👻👻👻💰','A Christmas Carol'],['🏢💥👮','Die Hard']];
@@ -314,8 +407,9 @@ $('quizList').innerHTML=quiz.map(([e,a])=>`<div class="q"><span class="e">${e}</
 $('ansBtn').addEventListener('click',()=>{const on=$('quizList').classList.toggle('show');$('ansBtn').textContent=on?'Hide answers':'Show answers'});
 
 /* schedule */
-const day=[['10:30 AM','Light candles, start the simmer pot, put on the playlist, pour the first mimosas.'],['11:00 AM','Guests arrive. Slippers at the door, drink in hand, mingle by the tree.'],['11:30 AM','Brunch is served. Everyone sits down together.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams. Refill drinks, bring out dessert.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:30 PM','Group photo, hand out favors, hugs goodbye.']];
-const prep=[['3 weeks','Send invites. Collect RSVPs, fun facts and allergies.'],['1 week','Shop for decor, drinks and pantry items. Make the playlist, print the quiz.'],['2–3 days','Make the peppermint bark and cookies. Decorate.'],['1–2 days','Make the sugared cranberries.'],['Night before','Assemble the French toast bake, strata and brie bites. Set the table, chill the bubbly, write the trivia cards.'],['Morning','Bake, build the charcuterie tree and fruit wreath, start the cocoa.'],['30 min to go','Get into your own pajamas.']];
+const day=[['8:45 AM','Start the crockpot hot chocolate. Take both casseroles out of the fridge.'],['9:15 AM','Build the grazing board and the donut tree. Decorate the brownie bites.'],['9:45 AM','Oven at 350°F: French toast bake and strata go in together.'],['10:45 AM','Casseroles out and covered with foil. Oven up to 400°F: candy bacon.'],['10:30 AM','Light candles, start the simmer pot, playlist on. Top the parfaits with granola.'],['11:00 AM','Guests arrive to Santa Hat Flutes.'],['11:10 AM','Bacon out. Chicken tenders and mini waffles go in at 400°F.'],['11:15 AM','Mimosa bar and hot chocolate bar open. Plug in the waffle iron.'],['11:30 AM','Brunch is served. Assemble the sliders and make the first waffles.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams. Refill cocoa and mimosas.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:30 PM','Group photo at the tinsel booth, peppermint bark favors, hugs goodbye.']];
+day.sort((a,b)=>{const m=t=>{const[h,r]=t.split(':');let x=+h%12*60+parseInt(r);if(t.includes('PM'))x+=720;return x};return m(a[0])-m(b[0])});
+const prep=[['2 weeks','Send invites. Collect RSVPs, fun facts and allergies. Borrow a waffle iron or slow cooker if you need one.'],['1 week','Shop for decor, tableware and pantry items. Print and frame the signs, print the quiz and labels. Make the peppermint bark.'],['2–3 days','Decorate the stations. Make the honey butter and sugared cranberries.'],['Day before','Buy berries, donuts and pastries. Bake the brownie bites. Assemble the French toast bake and strata. Mix the waffle batter. Set the table, chill the bubbly.'],['Morning','Follow the party-day plan on the left.'],['30 min to go','Get into your own pajamas.']];
 const tl=a=>a.map(([t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('');
 $('dayList').innerHTML=tl(day);$('prepList').innerHTML=tl(prep);
 }
