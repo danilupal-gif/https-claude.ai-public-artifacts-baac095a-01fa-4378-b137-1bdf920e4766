@@ -5,30 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Friendsmas Brunch Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Great+Vibes&family=Playfair+Display:wght@700;900&family=Kaushan+Script&family=Yellowtail&family=Montserrat:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Kaushan+Script&family=Yellowtail&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: warm, cosy, festive, a party among friends
-   IDEA a holiday stationery set: an invitation card, station plans, a market list, recipe cards, framed bar signs and a game sheet on a pine table
-   PICTURE the invitation itself, a snowy house night scene under a plaid edge, with live details
-   COLOUR pine green table, white paper sheets, cranberry red, gold; one fixed palette for the whole page
-   TYPE Yeseva One display + Nunito Sans text, Great Vibes script only on the printable signs
-   LAYOUT laptop: invite card left, its editor right; sheets below. phone: card, editor, sheets stacked */
-:root{color-scheme:light;--pine:#123b2c;--pine2:#0c2c20;--paper:#fffefb;--ink:#1f1b18;--soft:#5c5550;--red:#b3122e;--gold:#e2b64c;--rule:#e9e1d6}
+/* VOICE occasion: a cozy pajama Friendsmas among friends
+   IDEA the Flannel & Friends phone invite grown into a whole kit: dark red plaid fabric, glowing white lettering, neon red accents
+   PICTURE the two invitation cards, then plaid-headed cards for stations, recipes and signs
+   COLOUR near-black ground, plaid red #8e1424, signal red #c41a2b, soft neon #ff8088, white; one fixed dark palette
+   TYPE Playfair Display + Kaushan Script + Montserrat
+   LAYOUT laptop: two phone cards and the editor in a row; sheets below. phone: stacked */
+:root{color-scheme:dark;--pine:#ffffff;--pine2:#0a0405;--paper:#140809;--ink:#f1e4e5;--soft:#c7aeb1;--red:#c41a2b;--gold:#ff8088;--acc:#ff8088;--rule:#3a2427}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--pine);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0}
+body{margin:0;background:#0b0405;color:var(--ink);font:15.5px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.top{color:#fff;padding-bottom:0}
-.top h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
-.top p{color:#d9e7df;margin:8px 0 0;max-width:66ch}
-nav{position:sticky;top:0;z-index:5;background:var(--pine2);border-bottom:1px solid #ffffff1f}
+.top{position:relative;overflow:hidden;color:#fff;text-align:center;padding-bottom:clamp(28px,4vw,48px)}
+.top .wrap{position:relative}
+.top h1{font:400 clamp(40px,6vw,68px)/1.05 "Kaushan Script",cursive;text-wrap:balance;text-shadow:0 0 6px #ffffffb3,0 0 20px #ff4d5a80}
+.top .kick{font:900 clamp(15px,1.8vw,20px)/1 "Playfair Display",serif;letter-spacing:.3em;text-transform:uppercase;margin-bottom:8px}
+.top p{color:#f6dadd;margin:12px auto 0;max-width:66ch;font-size:14px;letter-spacing:.06em}
+nav{position:sticky;top:0;z-index:5;background:#0a0405;box-shadow:0 1px 0 #ffffff1a,0 6px 14px #0009}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
-nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
-nav a:hover,nav a:focus-visible{background:#ffffff1c;outline:none}
-.sheet{background:var(--paper);border-radius:14px;padding:clamp(20px,3vw,36px);box-shadow:0 2px 0 #0000002e}
-.sheet h2{font-size:clamp(30px,3.6vw,42px);color:var(--pine)}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:#a3131f;outline:none}
+.sheet{background:var(--paper);border-radius:14px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 2px #2b2b2e}
+.sheet h2{font:400 clamp(34px,4vw,48px)/1.1 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 6px #ffffff99,0 0 18px #ff4d5a66}
 .lede{color:var(--soft);margin:6px 0 20px;max-width:72ch}
 section{margin-top:28px}
 /* invitation: two phone-sized cards in the flannel video-invite style */
@@ -70,12 +72,13 @@ section{margin-top:28px}
 .circ svg{width:100%;height:100%;display:block}
 .edit h2{font-size:28px}
 .edit label{display:block;font-weight:700;font-size:14px;margin-top:12px}
-.edit input{width:100%;font:16px "Nunito Sans",sans-serif;padding:10px 12px;border:1.5px solid #cfc6ba;border-radius:8px;margin-top:4px;background:#fff;color:var(--ink)}
-.edit input:focus{outline:3px solid var(--gold);border-color:var(--pine)}
+.edit label{letter-spacing:.06em}
+.edit input{width:100%;font:16px Montserrat,sans-serif;padding:10px 12px;border:1.5px solid #4a3337;border-radius:8px;margin-top:4px;background:#1f1114;color:var(--ink)}
+.edit input:focus{outline:3px solid var(--acc);border-color:var(--acc)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff}
-button.alt{background:#efe8de;color:var(--ink)}
+button{font:700 13px Montserrat,sans-serif;letter-spacing:.08em;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff}
+button.alt{background:#2a1a1d;color:var(--ink);box-shadow:inset 0 0 0 1px #4a3337}
 button:hover{filter:brightness(1.08)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .small{font-size:13px;color:var(--soft);margin-top:10px}
@@ -99,17 +102,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* shopping */
 .shophead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .meter{flex:1 1 220px;max-width:340px}
-.meter div{height:10px;background:#efe8de;border-radius:9px;overflow:hidden}
+.meter div{height:10px;background:#2a1a1d;border-radius:9px;overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
 .meter p{margin:0 0 6px;font-weight:700;font-size:14px;text-align:right}
 .cols{columns:3 260px;column-gap:28px;margin-top:18px}
 .grp{break-inside:avoid;margin-bottom:22px}
-.grp h3{font-size:21px;color:var(--red);border-bottom:2px solid var(--rule);padding-bottom:4px;margin-bottom:4px}
+.grp h3{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);border-bottom:2px solid var(--rule);padding-bottom:4px;margin-bottom:4px}
 .item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--rule);cursor:pointer}
 .item input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
 .item span{flex:1}
 .item em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
-.item.done span{text-decoration:line-through;color:#9a918a}
+.item.done span{text-decoration:line-through;color:#7d6a6c}
 /* recipes */
 .recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .rc{border-radius:12px;padding:0 22px 22px;background:#150809;color:#f1e4e5;overflow:hidden;box-shadow:0 0 0 2px #2b2b2e;font-family:Montserrat,system-ui,sans-serif;font-size:14.5px;line-height:1.6}
@@ -145,15 +148,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tent span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f6dadd}
 /* movies & music */
 .mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-.mm h3{font-size:25px;color:var(--red);margin-bottom:8px}
+.mm h3{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
 .mv{list-style:none;margin:0;padding:0}
 .mv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--rule)}
 .mv b{font-size:17px}
 .mv .meta{font-size:13px;color:var(--soft);white-space:nowrap;text-align:right}
 .mv .why{grid-column:1/-1;font-size:14px;color:var(--soft)}
-.mv .pick{display:inline-block;font-size:12px;font-weight:800;background:var(--pine);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.mv .pick{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#a3131f;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .plhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.pl h4{margin:14px 0 4px;font-size:14px;color:var(--pine)}
+.pl h4{margin:14px 0 4px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .pl ol{margin:0;padding-left:24px}
 .pl li{padding:4px 0;border-bottom:1px dashed var(--rule)}
 .pl li span{color:var(--soft);font-size:14px}
@@ -161,27 +164,29 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* quiz */
 .quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;counter-reset:q;margin-top:8px}
 .q{display:grid;grid-template-columns:2em auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
-.q::before{counter-increment:q;content:counter(q);font-family:"Yeseva One",serif;color:var(--red);font-size:20px}
+.q::before{counter-increment:q;content:counter(q);font:700 20px "Playfair Display",serif;color:var(--acc)}
 .q .e{font-size:30px;white-space:nowrap;letter-spacing:2px}
-.q .a{border-bottom:1.5px solid #bdb3a7;min-height:28px;font-weight:700;color:var(--pine);align-self:end;line-height:1.3}
+.q .a{border-bottom:1.5px solid #6b5558;min-height:28px;font-weight:700;color:var(--pine);align-self:end;line-height:1.3}
 .q .a span{visibility:hidden}
 .quiz.show .a span{visibility:visible}
 .namebox{display:flex;gap:8px;font-weight:700;margin-top:18px}
-.namebox i{flex:1;border-bottom:1.5px solid #bdb3a7;max-width:300px}
+.namebox i{flex:1;border-bottom:1.5px solid #6b5558;max-width:300px}
 /* schedule */
 .ros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.ros h3{font-size:24px;color:var(--red);margin-bottom:6px}
+.ros h3{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.tl b{font-family:"Yeseva One",serif;font-weight:400;font-size:19px;color:var(--pine);white-space:nowrap}
-footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
+.tl b{font-family:"Playfair Display",serif;font-weight:700;font-size:18px;color:var(--pine);white-space:nowrap}
+footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
 @media(max-width:1000px){.stations,.signs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.inv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.recipes,.quiz,.ros,.stations,.signs{grid-template-columns:minmax(0,1fr)}.frame{max-width:420px;margin:0 auto;width:100%}}
 @media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.q .e{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media print{
-  body{background:#fff}
+  :root{--ink:#1f1b18;--soft:#5c5550;--rule:#ddd;--pine:#1f1b18;--acc:#a3131f;--paper:#fff}
+  body{background:#fff;color:#1f1b18}
+  .sheet h2{color:#1f1b18;text-shadow:none}
   nav,.edit,.btns,.top,footer,.meter,.noprint{display:none!important}
   .band{padding:0}
   .sheet,.card{box-shadow:none;border:1px solid #ddd}
@@ -197,9 +202,10 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
-  <h1>Your Friendsmas brunch kit</h1>
-  <p>Everything for <em>Flannel &amp; Friends</em>, now with your Pinterest ideas built in: a waffle bar, Santa hat flutes, a mimosa bar, a hot chocolate bar, a Christmas grazing board and a donut tree.</p>
+<header class="band top"><div class="fab"></div><div class="fold"></div><div class="wrap">
+  <div class="kick">Your Friendsmas kit</div>
+  <h1>Flannel &amp; Friends</h1>
+  <p>Everything for your pajama brunch, with your Pinterest ideas built in: a waffle bar, Santa hat flutes, a mimosa bar, a hot chocolate bar, a Christmas grazing board and a donut tree.</p>
 </div></header>
 
 <nav><div class="wrap">
