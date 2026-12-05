@@ -109,19 +109,20 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .item.done span{text-decoration:line-through;color:#9a918a}
 /* recipes */
 .recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.rc{border:1.5px solid var(--rule);border-radius:12px;padding:0 22px 20px;background:#fff;overflow:hidden}
-.rc .ph{display:block;width:calc(100% + 44px);margin:0 -22px 16px;height:220px;object-fit:cover;background:#f3ece2}
+.rc{border-radius:12px;padding:0 22px 22px;background:#150809;color:#f1e4e5;overflow:hidden;box-shadow:0 0 0 2px #2b2b2e;font-family:Montserrat,system-ui,sans-serif;font-size:14.5px;line-height:1.6}
+.rc .ph{display:block;width:calc(100% + 44px);margin:0 -22px;height:220px;object-fit:cover;background:#2a1013}
 .rc svg.ph{height:220px}
+.pstrip{height:14px;margin:0 -22px 18px;background:repeating-linear-gradient(90deg,transparent 0 9px,#000000a6 9px 17px,transparent 17px 19px,#ffffff99 19px 20px,transparent 20px 29px),#8e1424;box-shadow:0 2px 8px #0008}
 .credit{font-size:13px;color:var(--soft);margin:-8px 0 18px}
-.rc h3{font-size:25px;color:var(--pine)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.tags span{font-size:13px;font-weight:700;background:#f6ede0;color:#6b4b12;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.tags span.mk{background:#fbe3e7;color:var(--red)}
-.tags span.new{background:var(--pine);color:#fff}
-.rc h4{margin:12px 0 4px;font-size:14px;color:var(--red)}
+.rc h3{font:400 30px/1.12 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 6px #ffffff80,0 0 16px #ff4d5a59;letter-spacing:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tags span{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid #ffffff38;color:#f6dadd;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tags span.mk{background:#a3131f;border-color:#a3131f;color:#fff}
+.tags span.new{background:#fff;border-color:#fff;color:#a3131f}
+.rc h4{margin:14px 0 4px;font:700 13px/1.2 "Playfair Display",serif;letter-spacing:.16em;text-transform:uppercase;color:#ff8088}
 .rc ul,.rc ol{margin:0;padding-left:20px}
-.rc li{margin:3px 0}
-.drinks .rc{background:#f4f8f5;border-color:#d3e3d9}
+.rc li{margin:4px 0}
+.rc li::marker{color:#ff8088}
 /* signs */
 .signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .frame{background:#1b1b1d;padding:10px;border-radius:8px;display:flex;box-shadow:0 0 0 2px #4a4a4e}.frame>.bsign{flex:1}
@@ -187,7 +188,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
   .inv{grid-template-columns:1fr}
   .signs{display:block}
   .bsign{aspect-ratio:4/5}.frame{width:6.5in;margin:0 auto .3in;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .bsign,.bsign .fab,.bsign .fold,.tent,.tent::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rc,.pstrip,.bsign,.bsign .fab,.bsign .fold,.tent,.tent::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .bsign .scr{font-size:84px}.bsign .bar{font-size:48px}.bsign .k,.bsign .v,.bsign .tag{font-size:20px}.bsign .end{font-size:36px}
 }
 </style>
@@ -476,7 +477,7 @@ let wg='';cs=5;
 for(let k=0;k<11;k++){const x=150+(k%6)*58+(k>5?28:0)+rnd()*10,y=(k>5?140:95)+rnd()*12,r=(rnd()*60-30).toFixed(0),hot=k%2;wg+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r})"><ellipse cx="4" cy="6" rx="34" ry="20" fill="#5a2a0e" opacity=".35"/><ellipse rx="34" ry="20" fill="${hot?'#b3541b':'#c98a3a'}"/><path d="M-26 -6q12-10 30-8M-18 6q10 6 26 2M2 -12q12 2 20 10" fill="none" stroke="${hot?'#7f3510':'#9a6224'}" stroke-width="3" stroke-linecap="round"/><ellipse cx="-10" cy="-8" rx="12" ry="5" fill="#fff" opacity="${hot ? 0.35 : 0.2}"/></g>`}
 const D={'Crispy Fried Chicken Wings':`<svg class="ph" viewBox="0 0 580 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="580" height="220" fill="#b3122e"/><ellipse cx="300" cy="128" rx="250" ry="88" fill="#7d0c20"/><ellipse cx="295" cy="120" rx="245" ry="84" fill="#fffdf8"/><ellipse cx="295" cy="120" rx="215" ry="66" fill="#f1e8db"/>${wg}<ellipse cx="500" cy="60" rx="38" ry="22" fill="#e8e1d4"/><ellipse cx="500" cy="56" rx="30" ry="15" fill="#fbfaf5"/><circle cx="492" cy="54" r="2.5" fill="#2f7a4f"/><circle cx="506" cy="58" r="2.5" fill="#2f7a4f"/></svg>`,'Mini Shrimp & Grits':`<svg class="ph" viewBox="0 0 580 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="580" height="220" fill="#123b2c"/><rect y="180" width="580" height="40" fill="#8a5a34"/><rect y="180" width="580" height="6" fill="#a9764a"/>${sg}</svg>`,'Sugared Cranberries':`<svg class="ph" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="sug" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></radialGradient></defs><rect width="600" height="220" fill="#123b2c"/><ellipse cx="300" cy="150" rx="250" ry="60" fill="#0c2c20"/><ellipse cx="300" cy="130" rx="235" ry="62" fill="#fffdf8"/><ellipse cx="300" cy="122" rx="205" ry="48" fill="#ece3d6"/>${berries}<path d="M120 40l14-14M118 26l18 4" stroke="#2f7a4f" stroke-width="5" stroke-linecap="round"/></svg>`};
 const pic=r=>P[r.n]?`<img class="ph" src="img/${P[r.n]}.jpg" alt="${esc(r.n)}" loading="lazy">`:(D[r.n]||'');
-const card=r=>`<article class="rc">${pic(r)}<h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
+const card=r=>`<article class="rc">${pic(r)}<div class="pstrip"></div><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`;
 $('recipeList').innerHTML=recipes.map(card).join('');
 $('drinkList').innerHTML=drinks.map(card).join('');
 
