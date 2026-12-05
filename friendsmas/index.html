@@ -225,11 +225,11 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 
   <div class="sheet edit">
    <h2>Fill in your details</h2>
-   <p class="lede" style="margin-bottom:0">The card updates as you type. The details shown are examples.</p>
+   <p class="lede" style="margin-bottom:0">The card updates as you type. Your party details are filled in. Edit anything that changes.</p>
    <label for="fHost">Host name</label><input id="fHost" placeholder="Your first name">
    <div class="row2">
-    <div><label for="fDate">Date</label><input id="fDate" value="Saturday, December 19"></div>
-    <div><label for="fTime">Time</label><input id="fTime" value="11:00 AM – 2:30 PM"></div>
+    <div><label for="fDate">Date</label><input id="fDate" value="Sunday, December 20"></div>
+    <div><label for="fTime">Time</label><input id="fTime" value="11:00 AM – 3:00 PM"></div>
    </div>
    <label for="fPlace">Address</label><input id="fPlace" value="1225 Evergreen Lane">
    <div class="row2">
@@ -352,7 +352,7 @@ $('snow').innerHTML=snow;
 /* invitation */
 const fields=['Host','Date','Time','Place','Rsvp','Gift'];
 const defs={};fields.forEach(f=>defs[f]=$('f'+f).value);
-const saved=store.get('fm-inv')||{};
+const saved=store.get('fm-inv3')||{};
 fields.forEach(f=>{if(saved[f]!=null)$('f'+f).value=saved[f]});
 const inv=()=>{
   const v={};fields.forEach(f=>v[f]=$('f'+f).value.trim());
@@ -362,7 +362,7 @@ const inv=()=>{
   $('oRsvp').textContent=v.Rsvp||'soon';
   $('oGift').textContent=v.Gift||'$25';
   $('oHost').textContent=v.Host?'With love, '+v.Host:'With love, your host';
-  store.set('fm-inv',v);return v;
+  store.set('fm-inv3',v);return v;
 };
 fields.forEach(f=>$('f'+f).addEventListener('input',inv));
 inv();
@@ -466,7 +466,7 @@ $('movieList').innerHTML=movies.map(([n,y,l,r,w,p])=>`<li><b>${esc(n)}${p?'<span
 /* playlist */
 const playlist=[
  ['Cozy brunch (11:00–12:30)',[['The Christmas Song','Nat King Cole'],['It\'s Beginning to Look a Lot Like Christmas','Michael Bublé'],['Let It Snow! Let It Snow! Let It Snow!','Dean Martin'],['Have Yourself a Merry Little Christmas','Frank Sinatra'],['Winter Wonderland','Ella Fitzgerald'],['Christmas Time Is Here','Vince Guaraldi Trio'],['White Christmas','Bing Crosby'],['Santa Baby','Eartha Kitt'],['Merry Christmas Darling','Carpenters'],['Blue Christmas','Elvis Presley'],['This Christmas','Donny Hathaway'],['Snowman','Sia']]],
- ['Games & gift swap (12:30–2:30)',[['All I Want for Christmas Is You','Mariah Carey'],['Last Christmas','Wham!'],['Santa Tell Me','Ariana Grande'],['Rockin\' Around the Christmas Tree','Brenda Lee'],['Jingle Bell Rock','Bobby Helms'],['Feliz Navidad','José Feliciano'],['Underneath the Tree','Kelly Clarkson'],['It\'s the Most Wonderful Time of the Year','Andy Williams'],['Sleigh Ride','The Ronettes'],['Run Rudolph Run','Chuck Berry'],['Step Into Christmas','Elton John'],['Christmas Tree Farm','Taylor Swift'],['8 Days of Christmas','Destiny\'s Child'],['Mistletoe','Justin Bieber']]]
+ ['Games & gift swap (12:30–3:00)',[['All I Want for Christmas Is You','Mariah Carey'],['Last Christmas','Wham!'],['Santa Tell Me','Ariana Grande'],['Rockin\' Around the Christmas Tree','Brenda Lee'],['Jingle Bell Rock','Bobby Helms'],['Feliz Navidad','José Feliciano'],['Underneath the Tree','Kelly Clarkson'],['It\'s the Most Wonderful Time of the Year','Andy Williams'],['Sleigh Ride','The Ronettes'],['Run Rudolph Run','Chuck Berry'],['Step Into Christmas','Elton John'],['Christmas Tree Farm','Taylor Swift'],['8 Days of Christmas','Destiny\'s Child'],['Mistletoe','Justin Bieber']]]
 ];
 $('playList').innerHTML=playlist.map(([g,songs])=>`<h4>${esc(g)}</h4><ol>${songs.map(([t,a])=>`<li>${esc(t)} <span>${esc(a)}</span></li>`).join('')}</ol>`).join('');
 $('copyPl').addEventListener('click',async()=>{
@@ -481,7 +481,7 @@ $('quizList').innerHTML=quiz.map(([e,a])=>`<div class="q"><span class="e">${e}</
 $('ansBtn').addEventListener('click',()=>{const on=$('quizList').classList.toggle('show');$('ansBtn').textContent=on?'Hide answers':'Show answers'});
 
 /* schedule */
-const day=[['8:45 AM','Start the crockpot hot chocolate. Take both casseroles out of the fridge.'],['9:00 AM','First fry of the wings at 325°F. Cool, then refrigerate on the rack.'],['9:30 AM','Build the grazing board and the donut tree.'],['9:45 AM','Oven at 350°F: French toast bake and strata go in together.'],['10:45 AM','Casseroles out and covered with foil. Oven up to 400°F: candy bacon.'],['10:40 AM','Make the grits on the stove and keep them covered on the lowest heat.'],['10:30 AM','Light candles, start the simmer pot, playlist on. Top the parfaits with granola.'],['11:00 AM','Guests arrive to Santa Hat Flutes. Put a brunch-pick movie on the TV with captions on.'],['11:10 AM','Bacon out. Oven up to 425°F: hash browns go in. Heat the oil to 375°F.'],['11:30 AM','Hash browns out. Turn the oven down to 200°F to keep dishes warm.'],['11:15 AM','Second fry of the wings, 3–4 minutes a batch. Toss half in hot honey.'],['11:15 AM','Mimosa bar and hot chocolate bar open. Plug in the waffle iron.'],['11:20 AM','Sear the shrimp and fill the shrimp & grits cups.'],['11:30 AM','Brunch is served. Make the first waffles.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams, using songs from the playlist. Refill cocoa and mimosas.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:30 PM','Group photo at the tinsel booth, hand out the gingerbread favors, hugs goodbye.']];
+const day=[['8:45 AM','Start the crockpot hot chocolate. Take both casseroles out of the fridge.'],['9:00 AM','First fry of the wings at 325°F. Cool, then refrigerate on the rack.'],['9:30 AM','Build the grazing board and the donut tree.'],['9:45 AM','Oven at 350°F: French toast bake and strata go in together.'],['10:45 AM','Casseroles out and covered with foil. Oven up to 400°F: candy bacon.'],['10:40 AM','Make the grits on the stove and keep them covered on the lowest heat.'],['10:30 AM','Light candles, start the simmer pot, playlist on. Top the parfaits with granola.'],['11:00 AM','Guests arrive to Santa Hat Flutes. Put a brunch-pick movie on the TV with captions on.'],['11:10 AM','Bacon out. Oven up to 425°F: hash browns go in. Heat the oil to 375°F.'],['11:30 AM','Hash browns out. Turn the oven down to 200°F to keep dishes warm.'],['11:15 AM','Second fry of the wings, 3–4 minutes a batch. Toss half in hot honey.'],['11:15 AM','Mimosa bar and hot chocolate bar open. Plug in the waffle iron.'],['11:20 AM','Sear the shrimp and fill the shrimp & grits cups.'],['11:30 AM','Brunch is served. Make the first waffles.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams, using songs from the playlist. Refill cocoa and mimosas.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:25 PM','Wind down with the 26-minute cartoon Grinch, more cocoa and leftovers.'],['2:50 PM','Group photo at the tinsel booth, hand out the gingerbread favors, hugs goodbye.']];
 day.sort((a,b)=>{const m=t=>{const[h,r]=t.split(':');let x=+h%12*60+parseInt(r);if(t.includes('PM'))x+=720;return x};return m(a[0])-m(b[0])});
 const prep=[['2 weeks','Send invites. Collect RSVPs, fun facts and allergies. Borrow a waffle iron or slow cooker if you need one.'],['1 week','Shop for decor, tableware and pantry items. Print and frame the signs, print the quiz and labels.'],['2–3 days','Decorate the stations. Make the sugared cranberries.'],['Day before','Buy berries, donuts and pastries. Assemble the French toast bake and strata. Bag the favors: 2 gingerbread men per bag, tied with red ribbon and a tag that says "Thanks for being my Friendsmas family." Mix the waffle batter. Set the table, chill the bubbly.'],['Morning','Follow the party-day plan on the left.'],['30 min to go','Get into your own pajamas.']];
 const tl=a=>a.map(([t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('');
