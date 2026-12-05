@@ -44,7 +44,7 @@ section{margin-top:28px}
 .p1{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7cqw;gap:1.2cqw}
 .p1 .t1{font:900 18cqw/0.9 "Playfair Display",Georgia,serif;letter-spacing:-.01em;text-transform:uppercase}
 .p1 .and{font:700 5.2cqw/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.p1 .t2{font:400 21cqw/1 "Kaushan Script",cursive;margin:-1cqw 0 3cqw;transform:rotate(-4deg)}
+.p1 .t2{font:400 18cqw/1 "Kaushan Script",cursive;margin:-1cqw 0 3cqw;transform:rotate(-4deg)}
 .p1 .sm{font-size:3.4cqw;letter-spacing:.24em;text-transform:uppercase;line-height:1.55}
 .p1 .when{font-size:3.9cqw;letter-spacing:.18em;text-transform:uppercase;margin-top:5cqw;line-height:1.6}
 .p1 .host{font:400 8.4cqw/1.1 "Kaushan Script",cursive;margin:3cqw 0 1cqw}
@@ -194,7 +194,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 <body>
 <header class="band top"><div class="wrap">
   <h1>Your Friendsmas brunch kit</h1>
-  <p>Everything for <em>Flannel &amp; Frost</em>, now with your Pinterest ideas built in: a waffle bar, Santa hat flutes, a mimosa bar, a hot chocolate bar, a Christmas grazing board and a donut tree.</p>
+  <p>Everything for <em>Flannel &amp; Friends</em>, now with your Pinterest ideas built in: a waffle bar, Santa hat flutes, a mimosa bar, a hot chocolate bar, a Christmas grazing board and a donut tree.</p>
 </div></header>
 
 <nav><div class="wrap">
@@ -210,7 +210,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
    <div class="p1 glow">
     <div class="t1">Flannel</div>
     <div class="and">and</div>
-    <div class="t2">Frost</div>
+    <div class="t2">Friends</div>
     <div class="sm">Please join us for a<br>Friendsmas pajama brunch at</div>
     <div class="when"><span id="aDate"></span><br><span id="aTime"></span></div>
     <div class="host" id="aHost"></div>
@@ -404,7 +404,7 @@ inv();
 $('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);inv()});
 $('copyInv').addEventListener('click',async()=>{
   const v=inv();
-  const t=`🎄 You're invited to Flannel & Frost: A Cozy Friendsmas Pajama Brunch at our place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send us one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' your '+v.Host:''} ❤️`;
+  const t=`🎄 You're invited to Flannel & Friends: A Cozy Friendsmas Pajama Brunch at our place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send us one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' your '+v.Host:''} ❤️`;
   try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into your group chat or email.'}
   catch(e){$('copyMsg').textContent='Copying was blocked here. Select the card text and copy it by hand.'}
 });
