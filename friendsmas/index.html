@@ -261,7 +261,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
    </div>
    <label for="fPlace">Address</label><input id="fPlace" value="1225 Evergreen Lane">
    <div class="row2">
-    <div><label for="fRsvp">RSVP by</label><input id="fRsvp" value="December 12"></div>
+    <div><label for="fRsvp">RSVP by</label><input id="fRsvp" value="December 15"></div>
     <div><label for="fGift">Gift limit</label><input id="fGift" value="$25"></div>
    </div>
    <div class="btns">
@@ -380,7 +380,7 @@ $('snowfall').innerHTML=snow;
 /* invitation */
 const fields=['Host','Date','Time','Place','Rsvp','Gift'];
 const defs={};fields.forEach(f=>defs[f]=$('f'+f).value);
-const saved=store.get('fm-inv6')||{};
+const saved=store.get('fm-inv7')||{};
 fields.forEach(f=>{if(saved[f]!=null)$('f'+f).value=saved[f]});
 const inv=()=>{
   const v={};fields.forEach(f=>v[f]=$('f'+f).value.trim());
@@ -397,7 +397,7 @@ const inv=()=>{
   $('bTime').textContent=v.Time||'Brunch time';
   $('bGift').textContent=v.Gift||'$25';
   $('bRsvp').textContent=v.Rsvp||'soon';
-  store.set('fm-inv6',v);return v;
+  store.set('fm-inv7',v);return v;
 };
 fields.forEach(f=>$('f'+f).addEventListener('input',inv));
 inv();
