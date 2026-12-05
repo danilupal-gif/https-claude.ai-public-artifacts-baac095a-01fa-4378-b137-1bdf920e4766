@@ -9,7 +9,7 @@
 <style>
 /* VOICE occasion: warm, cosy, festive, a party among friends
    IDEA a holiday stationery set: an invitation card, station plans, a market list, recipe cards, framed bar signs and a game sheet on a pine table
-   PICTURE the invitation itself, a snowy cabin night scene under a plaid edge, with live details
+   PICTURE the invitation itself, a snowy house night scene under a plaid edge, with live details
    COLOUR pine green table, white paper sheets, cranberry red, gold; one fixed palette for the whole page
    TYPE Yeseva One display + Nunito Sans text, Great Vibes script only on the printable signs
    LAYOUT laptop: invite card left, its editor right; sheets below. phone: card, editor, sheets stacked */
@@ -114,6 +114,21 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tent{border:1.5px dashed #cdbfae;border-radius:8px;padding:14px 12px;text-align:center;background:#fff}
 .tent b{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:30px;color:var(--red);line-height:1.05}
 .tent span{font-size:13px;color:var(--soft)}
+/* movies & music */
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.mm h3{font-size:25px;color:var(--red);margin-bottom:8px}
+.mv{list-style:none;margin:0;padding:0}
+.mv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.mv b{font-size:17px}
+.mv .meta{font-size:13px;color:var(--soft);white-space:nowrap;text-align:right}
+.mv .why{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.mv .pick{display:inline-block;font-size:12px;font-weight:800;background:var(--pine);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.plhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pl h4{margin:14px 0 4px;font-size:14px;color:var(--pine)}
+.pl ol{margin:0;padding-left:24px}
+.pl li{padding:4px 0;border-bottom:1px dashed var(--rule)}
+.pl li span{color:var(--soft);font-size:14px}
+@media(max-width:800px){.mm{grid-template-columns:minmax(0,1fr)}}
 /* quiz */
 .quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;counter-reset:q;margin-top:8px}
 .q{display:grid;grid-template-columns:2em auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
@@ -159,7 +174,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#invite">Invitation</a><a href="#stations">Stations &amp; decor</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#signs">Signs &amp; labels</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Schedule</a>
+  <a href="#invite">Invitation</a><a href="#stations">Stations &amp; decor</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#signs">Signs &amp; labels</a><a href="#watch">Movies &amp; music</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Schedule</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -195,13 +210,13 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
    <div class="cbody">
     <div class="kick">You're invited to</div>
     <h3>Flannel &amp; Frost</h3>
-    <p class="sub">A Cozy Cabin Friendsmas Brunch</p>
+    <p class="sub">A Cozy Friendsmas Pajama Brunch</p>
     <div class="facts">
      <div><b>When</b><span id="oDate"></span></div>
      <div><b>Time</b><span id="oTime"></span></div>
      <div><b>Where</b><span id="oPlace"></span></div>
     </div>
-    <p class="cnote">Pajamas, bubbles &amp; besties: come in your coziest <strong>holiday pajamas, flannel or ugly sweater</strong>. Bring one wrapped gift around <strong id="oGift"></strong> for the gift swap.</p>
+    <p class="cnote">Pajamas, bubbles &amp; besties: come in your coziest <strong>holiday pajamas</strong>. Bring one wrapped gift around <strong id="oGift"></strong> for the gift swap.</p>
     <p class="cnote">RSVP by <strong id="oRsvp"></strong> and tell me one fun fact about yourself (it's for a game!) plus any food allergies.</p>
     <div class="sign" id="oHost"></div>
    </div>
@@ -286,6 +301,22 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
  <div class="tents" id="tentList"></div>
 </section>
 
+<section id="watch" class="sheet">
+ <h2>Movies &amp; music</h2>
+ <p class="lede">Put a movie on the TV with the sound off and captions on during brunch, and let the playlist carry the room. If friends stay after the gift swap, have them vote on a movie to finish the day.</p>
+ <div class="mm">
+  <div>
+   <h3>Christmas movies</h3>
+   <ul class="mv" id="movieList"></ul>
+  </div>
+  <div>
+   <div class="plhead"><h3>Friendsmas playlist</h3><button class="alt noprint" id="copyPl">Copy song list</button></div>
+   <p class="small" id="plMsg" aria-live="polite" style="margin-top:0">About 1½ hours of music. Copy the list, then add each song to a playlist in Spotify or Apple Music and set it to repeat.</p>
+   <div class="pl" id="playList"></div>
+  </div>
+ </div>
+</section>
+
 <section id="quiz" class="sheet">
  <div class="shophead">
   <div><h2>Christmas movie emoji quiz</h2><p class="lede" style="margin-bottom:0">Guess the movie from the emoji. Fastest correct sheet wins a prize.</p></div>
@@ -338,19 +369,19 @@ inv();
 $('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);inv()});
 $('copyInv').addEventListener('click',async()=>{
   const v=inv();
-  const t=`🎄 You're invited to Flannel & Frost: A Cozy Cabin Friendsmas Brunch!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas, flannel or ugly sweater.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar and a hot chocolate bar, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send me one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' '+v.Host:''} ❤️`;
+  const t=`🎄 You're invited to Flannel & Frost: A Cozy Friendsmas Pajama Brunch at my place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send me one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' '+v.Host:''} ❤️`;
   try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into your group chat or email.'}
   catch(e){$('copyMsg').textContent='Copying was blocked here. Select the card text and copy it by hand.'}
 });
 
 /* stations */
 const stations=[
- {w:'By the front door',n:'Welcome flutes',on:['Santa Hat Flutes poured and waiting on a tray','A "Merry Christmas" sign between two poinsettias','Basket of fuzzy socks, coat rack'],d:['Red candle in a glass holder','Silver or mirrored tray so the glasses sparkle'],tip:'Add the cotton candy "hat" just as each guest walks in, because it melts once it sits.'},
+ {w:'By the front door',n:'Welcome flutes',on:['Santa Hat Flutes poured and waiting on a tray','A "Merry Christmas" sign between two poinsettias','Basket of fuzzy socks, coat rack','At goodbye time: a basket of gingerbread favor bags'],d:['Red candle in a glass holder','Silver or mirrored tray so the glasses sparkle'],tip:'Add the cotton candy "hat" just as each guest walks in, because it melts once it sits.'},
  {w:'Living room, by the tree or fireplace',n:'Mimosa bar',on:['Framed Mimosa Bar sign','Glass carafes of orange, cranberry and pineapple juice','Prosecco and sparkling cider on ice','Bowls of orange slices, fresh cranberries and rosemary','Gold-rimmed flutes'],d:['Red-and-white plaid throw as the table runner','Red velvet bow and a pine sprig tied on each carafe','Frosted pine branches and glass votives'],tip:'Use a wooden crate on one end to lift the carafes. Height makes a bar look abundant.'},
  {w:'Dining table',n:'Brunch table & waffle bar',on:['Waffle iron at one end with the batter pitcher and a Waffle Bar sign','Topping bowls: strawberries, raspberries, blueberries, kiwi, whipped cream, maple, powdered sugar, Nutella','Hot dishes on white risers: French toast bake, strata, candy bacon, crispy hash browns, fried chicken wings, mini shrimp & grits','Tiered stands of croissants and pastries, parfait cups'],d:['White linen tablecloth','Pine garland down the middle with fairy lights, pinecones and red and gold ornaments','Red-and-white striped tea towels as napkins','Stacked Christmas mugs for coffee'],tip:'Keep finished waffles warm on a rack in a 200°F oven so the first ones stay crisp.'},
  {w:'Kitchen counter',n:'Christmas grazing board',on:['Cheese cubes, crackers, pepperoni, olives, grapes','Grinch skewers fanned out in a row','Gingerbread men, tree sugar cookies, Christmas tree snack cakes','The donut tree as the showpiece'],d:['Roll of kraft paper printed with little trees, taped down as the "tablecloth"','Pine garland along the backsplash with red ribbon bows','Gingerbread-man and tree-shaped dishes for olives and dips','A small gingerbread house at one end'],tip:'Build it in rows (cookies, then sweets, then savory) so it reads like one long board.'},
  {w:'Kitchen corner or side table',n:'Hot chocolate bar',on:['Slow cooker of hot chocolate on "warm" with a ladle','Hot Chocolate Bar sign','Marshmallow dispensers or jars','Toppings tray: peppermints, meringues, mini gingerbread men, holiday M&Ms, chocolate chips, pirouette wafers, chocolate pretzels, candy canes','Baileys, white chocolate mocha creamer, caramel and whipped cream'],d:['Big round wooden tray or lazy Susan to hold it all','Plaid paper cups for refills','Candy canes in a jar tied with a red bow'],tip:'Start the slow cooker 2 hours before guests arrive and whisk it every 30 minutes.'},
- {w:'Lounge by the couch',n:'Games & photo booth',on:['Green tinsel curtain backdrop','Props: Santa hats, antler headbands, heart glasses, red feather boa','Gift pile for the white elephant swap','Quiz sheets, pens and award medals'],d:['Plaid pillows and a red throw on the couch','Fairy lights draped behind the tinsel'],tip:'Take the group photo here at the end, while everyone is still in pajamas.'}
+ {w:'Lounge by the couch',n:'Games & photo booth',on:['Green tinsel curtain backdrop','Props: Santa hats, antler headbands, heart glasses, red feather boa','Gift pile for the white elephant swap','Quiz sheets, pens and award medals','TV ready with the movie list and the playlist on a speaker'],d:['Plaid pillows and a red throw on the couch','Fairy lights draped behind the tinsel'],tip:'Take the group photo here at the end, while everyone is still in pajamas.'}
 ];
 $('stationList').innerHTML=stations.map(s=>`<article class="st"><header><b>${esc(s.w)}</b><h3>${esc(s.n)}</h3></header><div class="in" style="display:flex;flex-direction:column;flex:1"><h4>What goes here</h4><ul>${s.on.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Decor</h4><ul>${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="tip">${esc(s.tip)}</p></div></article>`).join('');
 
@@ -364,7 +395,7 @@ const shop=[
  ['Hot chocolate toppings',[['Mini & large marshmallows','1 bag each'],['Peppermint candies & crushed peppermint','1 bag each'],['Peppermint meringues','1 tub'],['Holiday M&Ms','1 bag'],['Pirouette wafer rolls','1 tin'],['Chocolate-covered pretzels','1 bag'],['Chocolate bar for shavings','1'],['Caramel sauce','1 bottle'],['White chocolate mocha creamer','1 bottle']]],
  ['Drinks',[['Prosecco or Champagne','5 bottles'],['Sparkling cider','2 bottles'],['Orange liqueur','1 small bottle'],['Baileys','1 bottle'],['Orange juice','64 oz'],['Cranberry juice','64 oz'],['Pineapple juice','46 oz'],['Ice','2 bags']]],
  ['Tableware & tools',[['White linen tablecloth','1'],['Red-and-white striped tea towels','7'],['Christmas mugs','7'],['Plaid paper cups','1 pack'],['Gold-rimmed champagne flutes','8'],['Glass carafes','3'],['Tiered serving stands','2'],['White risers or sturdy boxes','3'],['Round wooden tray or lazy Susan','1'],['Waffle iron','borrow if needed'],['Slow cooker','1'],['Mini muffin tin (24 cups)','1'],['Dutch oven or deep pot','1'],['Deep-fry thermometer','1'],['Wire racks','2'],['6-inch skewers','1 pack'],['Foam cone, 12 inch','1'],['Toothpicks','1 box'],['Small cups or 4 oz jars','14'],['Mini forks or spoons','14'],['8×10 frames for signs','3']]],
- ['Decor & party',[['Tree-print kraft paper roll','1'],['Pine garland','12 ft'],['Battery fairy lights','2 strands'],['Red velvet ribbon','1 roll'],['Pinecones & red and gold ornaments','1 bag each'],['Poinsettias','3 pots'],['"Merry Christmas" sign','1'],['Glass votives & LED candles','8–10'],['Gold star topper for the donut tree','1'],['Green tinsel curtain','1'],['Photo props','1 set'],['Mini ornaments + gold paint pen (place cards)','7 + 1'],['Award medals','5'],['Memory jar & slips of paper','1'],['Cinnamon sticks & whole cloves (simmer pot)','1 jar each']]]
+ ['Decor & party',[['Tree-print kraft paper roll','1'],['Pine garland','12 ft'],['Battery fairy lights','2 strands'],['Red velvet ribbon','1 roll'],['Pinecones & red and gold ornaments','1 bag each'],['Poinsettias','3 pots'],['"Merry Christmas" sign','1'],['Glass votives & LED candles','8–10'],['Gold star topper for the donut tree','1'],['Green tinsel curtain','1'],['Photo props','1 set'],['Mini ornaments + gold paint pen (place cards)','7 + 1'],['Award medals','5'],['Store-bought gingerbread men (favors)','14'],['Clear treat bags','7'],['Gift tags','7'],['Memory jar & slips of paper','1'],['Cinnamon sticks & whole cloves (simmer pot)','1 jar each']]]
 ];
 const ticks=store.get('fm-shop2')||{};
 const total=shop.reduce((n,g)=>n+g[1].length,0);
@@ -417,15 +448,42 @@ $('drinkList').innerHTML=drinks.map(card).join('');
 const tents=[['Waffle Bar','Pile on your favorites'],['Fried Chicken Wings','Hot honey or plain, with ranch'],['Eggnog French Toast Bake','With maple & sugared cranberries'],['Sausage & Gruyère Strata','Spinach, sausage, melty cheese'],['Christmas Candy Bacon','Brown sugar & a little heat'],['Berry Parfaits','Greek yogurt, granola, berries'],['Grinch Skewers','Grape, banana, strawberry, marshmallow'],['Crispy Hash Browns','With ketchup & hot sauce'],['Donut Tree','Help yourself to a branch'],['Mini Shrimp & Grits','Cheesy grits, Cajun shrimp']];
 $('tentList').innerHTML=tents.map(([a,b])=>`<div class="tent"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 
+/* movies */
+const movies=[
+ ['Elf',2003,'1h 37m','PG','Funny even on mute. Perfect background during brunch.',1],
+ ['Home Alone',1990,'1h 43m','PG','Everyone knows it by heart, so captions are plenty.',1],
+ ['National Lampoon\'s Christmas Vacation',1989,'1h 37m','PG-13','The house-lights scene plays great in the background.',1],
+ ['The Holiday',2006,'2h 16m','PG-13','A friends favorite if people stay after the gift swap.',0],
+ ['Love Actually',2003,'2h 15m','R','Big group-watch energy for an after-party pick.',0],
+ ['How the Grinch Stole Christmas',2000,'1h 44m','PG','Ties in with the Grinch skewers.',0],
+ ['How the Grinch Stole Christmas! (cartoon)',1966,'26m','Not rated','Short enough to watch while everyone opens gifts.',0],
+ ['The Muppet Christmas Carol',1992,'1h 25m','G','Cozy, musical and easy to dip in and out of.',0],
+ ['Klaus',2019,'1h 36m','PG','Gorgeous animation that looks beautiful on mute.',0],
+ ['Last Christmas',2019,'1h 43m','PG-13','Rom-com with a Wham! soundtrack to match the playlist.',0]
+];
+$('movieList').innerHTML=movies.map(([n,y,l,r,w,p])=>`<li><b>${esc(n)}${p?'<span class="pick">Brunch pick</span>':''}</b><span class="meta">${y} · ${esc(l)} · ${esc(r)}</span><span class="why">${esc(w)}</span></li>`).join('');
+
+/* playlist */
+const playlist=[
+ ['Cozy brunch (11:00–12:30)',[['The Christmas Song','Nat King Cole'],['It\'s Beginning to Look a Lot Like Christmas','Michael Bublé'],['Let It Snow! Let It Snow! Let It Snow!','Dean Martin'],['Have Yourself a Merry Little Christmas','Frank Sinatra'],['Winter Wonderland','Ella Fitzgerald'],['Christmas Time Is Here','Vince Guaraldi Trio'],['White Christmas','Bing Crosby'],['Santa Baby','Eartha Kitt'],['Merry Christmas Darling','Carpenters'],['Blue Christmas','Elvis Presley'],['This Christmas','Donny Hathaway'],['Snowman','Sia']]],
+ ['Games & gift swap (12:30–2:30)',[['All I Want for Christmas Is You','Mariah Carey'],['Last Christmas','Wham!'],['Santa Tell Me','Ariana Grande'],['Rockin\' Around the Christmas Tree','Brenda Lee'],['Jingle Bell Rock','Bobby Helms'],['Feliz Navidad','José Feliciano'],['Underneath the Tree','Kelly Clarkson'],['It\'s the Most Wonderful Time of the Year','Andy Williams'],['Sleigh Ride','The Ronettes'],['Run Rudolph Run','Chuck Berry'],['Step Into Christmas','Elton John'],['Christmas Tree Farm','Taylor Swift'],['8 Days of Christmas','Destiny\'s Child'],['Mistletoe','Justin Bieber']]]
+];
+$('playList').innerHTML=playlist.map(([g,songs])=>`<h4>${esc(g)}</h4><ol>${songs.map(([t,a])=>`<li>${esc(t)} <span>${esc(a)}</span></li>`).join('')}</ol>`).join('');
+$('copyPl').addEventListener('click',async()=>{
+  const t=playlist.map(([g,songs])=>g+'\n'+songs.map(([a,b])=>`${a} – ${b}`).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('plMsg').textContent='Copied. Paste it into your notes, then search each song in your music app.'}
+  catch(e){$('plMsg').textContent='Copying was blocked here. Select the list and copy it by hand.'}
+});
+
 /* quiz */
 const quiz=[['🏠👦😱','Home Alone'],['🧝‍♂️🎄🍝','Elf'],['🚂❄️🎅','The Polar Express'],['💚👹🎁','How the Grinch Stole Christmas'],['🎃🎄💀','The Nightmare Before Christmas'],['🦌🔴👃','Rudolph the Red-Nosed Reindeer'],['⛄🎩✨','Frosty the Snowman'],['👓🐰🦵💡','A Christmas Story'],['❤️🪧🎶','Love Actually'],['🏡💡💡⚡','Christmas Vacation'],['👻👻👻💰','A Christmas Carol'],['🏢💥👮','Die Hard']];
 $('quizList').innerHTML=quiz.map(([e,a])=>`<div class="q"><span class="e">${e}</span><div class="a"><span>${esc(a)}</span></div></div>`).join('');
 $('ansBtn').addEventListener('click',()=>{const on=$('quizList').classList.toggle('show');$('ansBtn').textContent=on?'Hide answers':'Show answers'});
 
 /* schedule */
-const day=[['8:45 AM','Start the crockpot hot chocolate. Take both casseroles out of the fridge.'],['9:00 AM','First fry of the wings at 325°F. Cool, then refrigerate on the rack.'],['9:30 AM','Build the grazing board and the donut tree.'],['9:45 AM','Oven at 350°F: French toast bake and strata go in together.'],['10:45 AM','Casseroles out and covered with foil. Oven up to 400°F: candy bacon.'],['10:40 AM','Make the grits on the stove and keep them covered on the lowest heat.'],['10:30 AM','Light candles, start the simmer pot, playlist on. Top the parfaits with granola.'],['11:00 AM','Guests arrive to Santa Hat Flutes.'],['11:10 AM','Bacon out. Oven up to 425°F: hash browns go in. Heat the oil to 375°F.'],['11:30 AM','Hash browns out. Turn the oven down to 200°F to keep dishes warm.'],['11:15 AM','Second fry of the wings, 3–4 minutes a batch. Toss half in hot honey.'],['11:15 AM','Mimosa bar and hot chocolate bar open. Plug in the waffle iron.'],['11:20 AM','Sear the shrimp and fill the shrimp & grits cups.'],['11:30 AM','Brunch is served. Make the first waffles.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams. Refill cocoa and mimosas.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:30 PM','Group photo at the tinsel booth, hugs goodbye.']];
+const day=[['8:45 AM','Start the crockpot hot chocolate. Take both casseroles out of the fridge.'],['9:00 AM','First fry of the wings at 325°F. Cool, then refrigerate on the rack.'],['9:30 AM','Build the grazing board and the donut tree.'],['9:45 AM','Oven at 350°F: French toast bake and strata go in together.'],['10:45 AM','Casseroles out and covered with foil. Oven up to 400°F: candy bacon.'],['10:40 AM','Make the grits on the stove and keep them covered on the lowest heat.'],['10:30 AM','Light candles, start the simmer pot, playlist on. Top the parfaits with granola.'],['11:00 AM','Guests arrive to Santa Hat Flutes. Put a brunch-pick movie on the TV with captions on.'],['11:10 AM','Bacon out. Oven up to 425°F: hash browns go in. Heat the oil to 375°F.'],['11:30 AM','Hash browns out. Turn the oven down to 200°F to keep dishes warm.'],['11:15 AM','Second fry of the wings, 3–4 minutes a batch. Toss half in hot honey.'],['11:15 AM','Mimosa bar and hot chocolate bar open. Plug in the waffle iron.'],['11:20 AM','Sear the shrimp and fill the shrimp & grits cups.'],['11:30 AM','Brunch is served. Make the first waffles.'],['12:30 PM','Who Said It? friend trivia, then the emoji quiz.'],['1:00 PM','Name That Christmas Tune in two teams, using songs from the playlist. Refill cocoa and mimosas.'],['1:30 PM','White elephant gift swap.'],['2:10 PM','Friendsmas awards and reading the memory jar.'],['2:30 PM','Group photo at the tinsel booth, hand out the gingerbread favors, hugs goodbye.']];
 day.sort((a,b)=>{const m=t=>{const[h,r]=t.split(':');let x=+h%12*60+parseInt(r);if(t.includes('PM'))x+=720;return x};return m(a[0])-m(b[0])});
-const prep=[['2 weeks','Send invites. Collect RSVPs, fun facts and allergies. Borrow a waffle iron or slow cooker if you need one.'],['1 week','Shop for decor, tableware and pantry items. Print and frame the signs, print the quiz and labels.'],['2–3 days','Decorate the stations. Make the sugared cranberries.'],['Day before','Buy berries, donuts and pastries. Assemble the French toast bake and strata. Mix the waffle batter. Set the table, chill the bubbly.'],['Morning','Follow the party-day plan on the left.'],['30 min to go','Get into your own pajamas.']];
+const prep=[['2 weeks','Send invites. Collect RSVPs, fun facts and allergies. Borrow a waffle iron or slow cooker if you need one.'],['1 week','Shop for decor, tableware and pantry items. Print and frame the signs, print the quiz and labels.'],['2–3 days','Decorate the stations. Make the sugared cranberries.'],['Day before','Buy berries, donuts and pastries. Assemble the French toast bake and strata. Bag the favors: 2 gingerbread men per bag, tied with red ribbon and a tag that says "Thanks for being my Friendsmas family." Mix the waffle batter. Set the table, chill the bubbly.'],['Morning','Follow the party-day plan on the left.'],['30 min to go','Get into your own pajamas.']];
 const tl=a=>a.map(([t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('');
 $('dayList').innerHTML=tl(day);$('prepList').innerHTML=tl(prep);
 }
