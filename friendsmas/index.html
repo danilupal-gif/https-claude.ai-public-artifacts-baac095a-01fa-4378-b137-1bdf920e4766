@@ -7,24 +7,52 @@
 <meta name="description" content="Flannel & Friends: invitation, stations, shopping list, recipes, signs, playlist, quiz and schedule for a cozy Friendsmas pajama brunch.">
 <title>Friendsmas Brunch Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/garland.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Kaushan+Script&family=Yellowtail&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a cozy pajama Friendsmas among friends
-   IDEA the Flannel & Friends phone invite grown into a whole kit: dark red plaid fabric, glowing white lettering, neon red accents
-   PICTURE the two invitation cards, then plaid-headed cards for stations, recipes and signs
-   COLOUR near-black ground, plaid red #8e1424, signal red #c41a2b, soft neon #ff8088, white; one fixed dark palette
+   IDEA the Flannel & Friends phone invite grown into a whole kit: red-green-gold Christmas tartan, pine garland, fairy lights, glowing white lettering
+   PICTURE the two invitation cards, then tartan-headed cards for stations, recipes and signs
+   COLOUR near-black ground, holly red #9e1b25, pine green #0d3b25, signal red #c41a2b, gold #e9c46a, white; one fixed dark palette
    TYPE Playfair Display + Kaushan Script + Montserrat
    LAYOUT laptop: two phone cards and the editor in a row; sheets below. phone: stacked */
-:root{color-scheme:dark;--pine:#ffffff;--pine2:#0a0405;--paper:#140809;--ink:#f1e4e5;--soft:#c7aeb1;--red:#c41a2b;--gold:#ff8088;--acc:#ff8088;--rule:#3a2427}
+:root{color-scheme:dark;--pine:#ffffff;--pine2:#0a0405;--paper:#140809;--ink:#f1e4e5;--soft:#c7aeb1;--red:#c41a2b;--gold:#e9c46a;--acc:#e9c46a;--rule:#3a2427}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
 body{margin:0;background:#0b0405;color:var(--ink);font:15.5px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.top{position:relative;overflow:hidden;color:#fff;text-align:center;padding-bottom:clamp(28px,4vw,48px)}
+.top{position:relative;overflow:hidden;color:#fff;text-align:center;padding-top:0;padding-bottom:clamp(28px,4vw,48px)}
 .top .wrap{position:relative}
-.top h1{font:400 clamp(40px,6vw,68px)/1.05 "Kaushan Script",cursive;text-wrap:balance;text-shadow:0 0 6px #ffffffb3,0 0 20px #ff4d5a80}
+.top h1{display:flex;flex-direction:column;align-items:center;margin:4px 0 0}
+.top h1 .w1{font:900 clamp(56px,15vw,112px)/.9 "Playfair Display",Georgia,serif;letter-spacing:.02em;text-transform:uppercase}
+.top h1 .w2{font:400 clamp(44px,11vw,84px)/1 "Kaushan Script",cursive;margin-top:-.08em}
+/* garland + fairy lights */
+.garland{display:block;width:min(100%,620px);height:auto;margin:0 auto -6px;position:relative;filter:drop-shadow(0 6px 10px #000a)}
+.string{position:absolute;left:0;right:0;top:0;width:100%;height:90px;pointer-events:none;z-index:2}
+.string svg{position:absolute;inset:0;width:100%;height:100%}
+.string path{fill:none;stroke:#3b2a1c;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.bulb{position:absolute;width:7px;height:10px;margin:-1px 0 0 -3.5px;border-radius:50% 50% 45% 45%;background:#fff1c4;box-shadow:0 0 6px 2px #ffd27a,0 0 18px 5px #ffb84d73;animation:twinkle 2.4s ease-in-out infinite}
+.phone .garland{position:absolute;top:-2cqw;left:-6cqw;width:112cqw;max-width:none;margin:0;z-index:1}
+.phone .p1{padding-top:20cqw}
+#topSnow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flake.tf{width:5px;height:5px;opacity:.55}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.sf{width:18px;height:18px;color:#e9c46a;vertical-align:-3px;filter:drop-shadow(0 0 4px #e9c46a99)}
+.kick .sf{margin:0 10px}
+/* animated title letters */
+.ch{display:inline-block;white-space:pre;opacity:0;animation:drop .9s cubic-bezier(.2,.9,.25,1.25) forwards,shine 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*65ms),calc(1.1s + var(--i)*140ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-.6em) rotate(-10deg) scale(.7);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shine{0%,100%{text-shadow:0 0 4px #ffffffa6,0 0 14px #f3b94d59}50%{text-shadow:0 0 6px #fff,0 0 22px #f3b94dd9,0 0 44px #f3b94d80}}
+.sway{display:inline-block;animation:sway 5s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1deg) translateY(-3px)}}
+.top h1 .sway{animation-name:sway0}
+@keyframes sway0{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1deg) translateY(-3px)}}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:#fff;color:#0a0405;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none}
+.skip:focus{top:12px}
+@media(prefers-reduced-motion:reduce){.ch{animation:none;opacity:1;text-shadow:0 0 6px #ffffffb3,0 0 18px #f3b94d80}.sway,.bulb{animation:none}}
 .top .kick{font:900 clamp(15px,1.8vw,20px)/1 "Playfair Display",serif;letter-spacing:.3em;text-transform:uppercase;margin-bottom:8px}
 .top p{color:#f6dadd;margin:12px auto 0;max-width:66ch;font-size:14px;letter-spacing:.06em}
 nav{position:sticky;top:0;z-index:5;background:#0a0405;box-shadow:0 1px 0 #ffffff1a,0 6px 14px #0009}
@@ -32,19 +60,24 @@ nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
 nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;border-radius:999px}
 nav a:hover,nav a:focus-visible{background:#a3131f;outline:none}
 .sheet{background:var(--paper);border-radius:14px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 2px #2b2b2e}
-.sheet h2{font:400 clamp(34px,4vw,48px)/1.1 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 6px #ffffff99,0 0 18px #ff4d5a66}
+.sheet h2{font:400 clamp(34px,4vw,48px)/1.1 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 6px #ffffff99,0 0 18px #f3b94d66}
 .lede{color:var(--soft);margin:6px 0 20px;max-width:72ch}
 section{margin-top:28px}
 /* invitation: two phone-sized cards in the flannel video-invite style */
 .inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .phone{position:relative;aspect-ratio:9/16;border-radius:34px;overflow:hidden;border:8px solid #1b1b1d;box-shadow:0 0 0 2px #4a4a4e,0 18px 40px #0007;color:#fff;font-family:Montserrat,system-ui,sans-serif;text-align:center;container-type:inline-size;background:#160406}
-.fab{position:absolute;inset:-30%;transform:rotate(-14deg);background:
- repeating-linear-gradient(45deg,#0000001f 0 1px,transparent 1px 3px),
- repeating-linear-gradient(0deg,transparent 0 26px,#000000a6 26px 50px,transparent 50px 56px,#ffffff8c 56px 59px,transparent 59px 64px,#000000a6 64px 70px,transparent 70px 96px),
- repeating-linear-gradient(90deg,transparent 0 26px,#000000a6 26px 50px,transparent 50px 56px,#ffffff8c 56px 59px,transparent 59px 64px,#000000a6 64px 70px,transparent 70px 96px),
- #8e1424}
-.fold{position:absolute;inset:0;background:linear-gradient(118deg,#000c 0 12%,#ffffff12 26%,#0009 38%,#ffffff10 52%,#000a 64%,#ffffff0d 78%,#000c 92%),radial-gradient(ellipse at 50% 52%,#0000 0 30%,#000c 80%)}
-.glow{text-shadow:0 0 6px #ffffffb3,0 0 18px #ff4d5a73}
+/* Christmas tartan: holly red ground, wide pine-green bands, a thin gold overcheck and a fine black line */
+:root{
+ --tartan:
+  repeating-linear-gradient(45deg,#00000024 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(0deg,transparent 0 22px,#0d3b25c9 22px 48px,transparent 48px 53px,#e9c46ad9 53px 55px,transparent 55px 60px,#0d3b25c9 60px 66px,transparent 66px 84px,#0000008c 84px 87px,transparent 87px 96px),
+  repeating-linear-gradient(90deg,transparent 0 22px,#0d3b25c9 22px 48px,transparent 48px 53px,#e9c46ad9 53px 55px,transparent 55px 60px,#0d3b25c9 60px 66px,transparent 66px 84px,#0000008c 84px 87px,transparent 87px 96px),
+  #9e1b25;
+ --tartan-strip:repeating-linear-gradient(90deg,transparent 0 8px,#0d3b25 8px 18px,transparent 18px 20px,#e9c46a 20px 21px,transparent 21px 23px,#0d3b25 23px 26px,transparent 26px 32px),#9e1b25;
+}
+.fab{position:absolute;inset:-30%;transform:rotate(-14deg);background:var(--tartan)}
+.fold{position:absolute;inset:0;background:linear-gradient(118deg,#000a 0 10%,#ffffff14 26%,#0007 38%,#ffffff12 52%,#0008 64%,#ffffff0f 78%,#000a 94%),radial-gradient(ellipse at 50% 50%,#0000 0 34%,#000b 82%)}
+.glow{text-shadow:0 0 6px #ffffffb3,0 0 18px #f3b94d73}
 .p1{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7cqw;gap:1.2cqw}
 .p1 .t1{font:900 18cqw/0.9 "Playfair Display",Georgia,serif;letter-spacing:-.01em;text-transform:uppercase}
 .p1 .and{font:700 5.2cqw/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
@@ -94,12 +127,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .st header .fab{filter:brightness(.8)}
 .st header>b,.st header>h3{position:relative}
 .st header b{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f6dadd}
-.st header h3{font:400 30px/1.1 "Kaushan Script",cursive;margin-top:4px;text-shadow:0 0 6px #ffffffb3,0 0 16px #ff4d5a73}
+.st header h3{font:400 30px/1.1 "Kaushan Script",cursive;margin-top:4px;text-shadow:0 0 6px #ffffffb3,0 0 16px #f3b94d73}
 .st .in{padding:16px 18px 18px}
-.st h4{margin:0 0 4px;font:700 13px/1.2 "Playfair Display",serif;letter-spacing:.16em;text-transform:uppercase;color:#ff8088}
+.st h4{margin:0 0 4px;font:700 13px/1.2 "Playfair Display",serif;letter-spacing:.16em;text-transform:uppercase;color:#e9c46a}
 .st ul{margin:0 0 14px;padding-left:18px}
 .st li{margin:3px 0}
-.st li::marker{color:#ff8088}
+.st li::marker{color:#e9c46a}
 .st .tip{margin-top:auto;font-size:13.5px;background:#a3131f;border-radius:8px;padding:10px 12px;color:#fff}
 /* shopping */
 .shophead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
@@ -120,32 +153,32 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .rc{border-radius:12px;padding:0 22px 22px;background:#150809;color:#f1e4e5;overflow:hidden;box-shadow:0 0 0 2px #2b2b2e;font-family:Montserrat,system-ui,sans-serif;font-size:14.5px;line-height:1.6}
 .rc .ph{display:block;width:calc(100% + 44px);margin:0 -22px;height:220px;object-fit:cover;background:#2a1013}
 .rc svg.ph{height:220px}
-.pstrip{height:14px;margin:0 -22px 18px;background:repeating-linear-gradient(90deg,transparent 0 9px,#000000a6 9px 17px,transparent 17px 19px,#ffffff99 19px 20px,transparent 20px 29px),#8e1424;box-shadow:0 2px 8px #0008}
+.pstrip{height:14px;margin:0 -22px 18px;background:var(--tartan-strip);box-shadow:0 2px 8px #0008}
 .credit{font-size:13px;color:var(--soft);margin:-8px 0 18px}
-.rc h3{font:400 30px/1.12 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 6px #ffffff80,0 0 16px #ff4d5a59;letter-spacing:0}
+.rc h3{font:400 30px/1.12 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 6px #ffffff80,0 0 16px #f3b94d59;letter-spacing:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .tags span{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid #ffffff38;color:#f6dadd;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .tags span.mk{background:#a3131f;border-color:#a3131f;color:#fff}
 .tags span.new{background:#fff;border-color:#fff;color:#a3131f}
-.rc h4{margin:14px 0 4px;font:700 13px/1.2 "Playfair Display",serif;letter-spacing:.16em;text-transform:uppercase;color:#ff8088}
+.rc h4{margin:14px 0 4px;font:700 13px/1.2 "Playfair Display",serif;letter-spacing:.16em;text-transform:uppercase;color:#e9c46a}
 .rc ul,.rc ol{margin:0;padding-left:20px}
 .rc li{margin:4px 0}
-.rc li::marker{color:#ff8088}
+.rc li::marker{color:#e9c46a}
 /* signs */
 .signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .frame{background:#1b1b1d;padding:10px;border-radius:8px;display:flex;box-shadow:0 0 0 2px #4a4a4e}.frame>.bsign{flex:1}
 .bsign{background:#160406;color:#fff;font-family:Montserrat,system-ui,sans-serif;min-height:100%;padding:44px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px;position:relative;overflow:hidden}
 .bsign>:not(.fab):not(.fold){position:relative}
 .bsign .fab{filter:brightness(.72)}
-.bsign .scr{font:400 clamp(44px,4.8vw,60px)/1.05 "Kaushan Script",cursive;transform:rotate(-4deg);text-shadow:0 0 6px #ffffffb3,0 0 18px #ff4d5a73}
-.bsign .bar{font:900 clamp(30px,3.4vw,42px)/1 "Playfair Display",Georgia,serif;letter-spacing:.08em;text-shadow:0 0 6px #ffffffb3,0 0 18px #ff4d5a73}
+.bsign .scr{font:400 clamp(44px,4.8vw,60px)/1.05 "Kaushan Script",cursive;transform:rotate(-4deg);text-shadow:0 0 6px #ffffffb3,0 0 18px #f3b94d73}
+.bsign .bar{font:900 clamp(30px,3.4vw,42px)/1 "Playfair Display",Georgia,serif;letter-spacing:.08em;text-shadow:0 0 6px #ffffffb3,0 0 18px #f3b94d73}
 .bsign .tag{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:4px 0 10px}
 .bsign .k{font:700 15px/1.2 "Playfair Display",serif;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
 .bsign .v{font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;color:#f6dadd}
-.bsign .end{font:400 30px/1.1 Yellowtail,cursive;margin-top:12px;text-shadow:0 0 6px #fff,0 0 16px #ff4d5a}
+.bsign .end{font:400 30px/1.1 Yellowtail,cursive;margin-top:12px;text-shadow:0 0 6px #fff,0 0 16px #f3b94d}
 .tents{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
 .tent{position:relative;overflow:hidden;border-radius:8px;padding:26px 12px 14px;text-align:center;background:#160406;color:#fff}
-.tent::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 8px,#000000a6 8px 15px,transparent 15px 17px,#ffffff99 17px 18px,transparent 18px 26px),#8e1424}
+.tent::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--tartan-strip)}
 .tent b{display:block;font:400 26px/1.1 "Kaushan Script",cursive;text-shadow:0 0 6px #ffffff80}
 .tent span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f6dadd}
 /* movies & music */
@@ -187,7 +220,7 @@ footer{color:#c7aeb1;font-size:14px;text-align:center;padding:28px 16px 40px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 /* countdown */
 .count{display:inline-flex;align-items:center;gap:10px;margin:18px auto 0;padding:8px 18px;border-radius:999px;background:#0a0405b3;box-shadow:inset 0 0 0 1px #ffffff2e;font:700 12.5px/1.2 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff}
-.count b{font:400 26px/1 "Kaushan Script",cursive;letter-spacing:0;text-transform:none;color:#ff8088;text-shadow:0 0 10px #ff4d5a99}
+.count b{font:400 26px/1 "Kaushan Script",cursive;letter-spacing:0;text-transform:none;color:#e9c46a;text-shadow:0 0 10px #f3b94d99}
 .count[hidden]{display:none}
 /* nav: active section + edge fade */
 nav .wrap{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
@@ -199,7 +232,7 @@ nav a[aria-current="true"]{background:#c41a2b}
 .rc{padding:0}
 .rc summary{display:block;list-style:none;cursor:pointer;padding:0 22px 18px;border-radius:12px}
 .rc summary::-webkit-details-marker{display:none}
-.rc summary:focus-visible{outline:3px solid #ff8088;outline-offset:-3px}
+.rc summary:focus-visible{outline:3px solid #e9c46a;outline-offset:-3px}
 .rc .body{padding:0 22px 22px}
 .rc .tags{margin-bottom:12px}
 .more{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;border-radius:999px;background:#2a1a1d;box-shadow:inset 0 0 0 1px #4a3337;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
@@ -212,16 +245,16 @@ nav a[aria-current="true"]{background:#c41a2b}
 /* shopping extras */
 .grp h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .grp h3 small{font:700 12px Montserrat,sans-serif;letter-spacing:.08em;color:var(--soft)}
-.grp.alldone h3 small{color:#ff8088}
+.grp.alldone h3 small{color:#e9c46a}
 .cols.hide .item.done,.cols.hide .grp.alldone{display:none}
-.alldonemsg{display:none;text-align:center;font:400 30px/1.2 "Kaushan Script",cursive;color:#fff;padding:24px 0;text-shadow:0 0 10px #ff4d5a99}
+.alldonemsg{display:none;text-align:center;font:400 30px/1.2 "Kaushan Script",cursive;color:#fff;padding:24px 0;text-shadow:0 0 10px #f3b94d99}
 .cols.hide.complete+.alldonemsg{display:block}
 /* schedule check-off */
 .tl li{display:block;padding:0}
 .tl label{display:grid;grid-template-columns:22px 5.4em minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;cursor:pointer}
 .tl input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--red)}
 .tl li.done b,.tl li.done span{color:#7d6a6c;text-decoration:line-through}
-.tl li.next{box-shadow:inset 3px 0 0 #ff8088;background:linear-gradient(90deg,#ff808817,transparent 70%);padding-left:10px;margin-left:-10px;border-radius:4px}
+.tl li.next{box-shadow:inset 3px 0 0 #e9c46a;background:linear-gradient(90deg,#e9c46a17,transparent 70%);padding-left:10px;margin-left:-10px;border-radius:4px}
 .tl li.next span::after{content:"Next up";display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#fff;color:#a3131f;font:800 10.5px/1.6 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px;text-decoration:none}
 /* back to top */
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;padding:0;display:grid;place-items:center;box-shadow:0 6px 18px #000a,0 0 0 1px #ffffff2e}
@@ -232,7 +265,8 @@ nav a[aria-current="true"]{background:#c41a2b}
   :root{--ink:#1f1b18;--soft:#5c5550;--rule:#ddd;--pine:#1f1b18;--acc:#a3131f;--paper:#fff}
   body{background:#fff;color:#1f1b18}
   .sheet h2{color:#1f1b18;text-shadow:none}
-  nav,.edit,.btns,.top,footer,.meter,.noprint,.more,.totop,.tl input{display:none!important}
+  nav,.edit,.btns,.top,footer,.meter,.noprint,.more,.totop,.tl input,.skip{display:none!important}
+  .ch{opacity:1!important;animation:none!important}
   .cols.hide .item.done{display:flex!important}.cols.hide .grp.alldone{display:block!important}.alldonemsg{display:none!important}
   .tl label{grid-template-columns:6.4em minmax(0,1fr)}.tl li.next{box-shadow:none;background:none}.tl li.next span::after{display:none}
   .band{padding:0}
@@ -249,9 +283,12 @@ nav a[aria-current="true"]{background:#c41a2b}
 </style>
 </head>
 <body>
-<header class="band top"><div class="fab"></div><div class="fold"></div><div class="wrap">
-  <div class="kick">Your Friendsmas kit</div>
-  <h1>Flannel &amp; Friends</h1>
+<a class="skip" href="#main">Skip to the kit</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2M4 10.2l3.1-.6-1-3M20 13.8l-3.1.6 1 3M4 13.8l3.1.6-1 3M20 10.2l-3.1-.6 1-3"/></g></symbol></svg>
+<header class="band top"><div class="fab"></div><div class="fold"></div><div class="string" id="lights" aria-hidden="true"></div><div id="topSnow" aria-hidden="true"></div><div class="wrap">
+  <img class="garland" src="img/garland.webp" alt="" width="1148" height="343" fetchpriority="high" decoding="async">
+  <div class="kick"><svg class="sf" aria-hidden="true"><use href="#flake"/></svg>Your Friendsmas kit<svg class="sf" aria-hidden="true"><use href="#flake"/></svg></div>
+  <h1 aria-label="Flannel and Friends"><span class="w1 glow anim" aria-hidden="true">Flannel</span><span class="w2 sway" aria-hidden="true"><span class="anim">&amp; Friends</span></span></h1>
   <p>Everything for your pajama brunch, with your Pinterest ideas built in: a waffle bar, Santa hat flutes, a mimosa bar, a hot chocolate bar, a Christmas grazing board and a donut tree.</p>
   <p class="count" id="count" hidden></p>
 </div></header>
@@ -260,16 +297,17 @@ nav a[aria-current="true"]{background:#c41a2b}
   <a href="#invite">Invitation</a><a href="#stations">Stations &amp; decor</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#signs">Signs &amp; labels</a><a href="#watch">Movies &amp; music</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Schedule</a>
 </div></nav>
 
-<main class="band"><div class="wrap">
+<main class="band" id="main" tabindex="-1"><div class="wrap">
 
 <section id="invite" style="margin-top:0">
  <div class="inv">
   <article class="phone" aria-label="Invitation, front">
    <div class="fab"></div><div class="fold"></div><div id="snowfall"></div>
+   <img class="garland" src="img/garland.webp" alt="" width="1148" height="343" loading="lazy" decoding="async">
    <div class="p1 glow">
-    <div class="t1">Flannel</div>
+    <div class="t1 anim">Flannel</div>
     <div class="and">and</div>
-    <div class="t2">Friends</div>
+    <div class="t2 sway"><span class="anim">Friends</span></div>
     <div class="sm">Please join us for a<br>Friendsmas pajama brunch at</div>
     <div class="when"><span id="aDate"></span><br><span id="aTime"></span></div>
     <div class="host" id="aHost"></div>
@@ -325,6 +363,7 @@ nav a[aria-current="true"]{background:#c41a2b}
    </div>
    <div class="btns">
     <button id="copyInv" type="button">Copy invite text</button>
+    <button class="alt" id="calInv" type="button">Add to calendar</button>
     <button class="alt" id="resetInv">Reset</button>
    </div>
    <p class="small" id="copyMsg" aria-live="polite">Send the two card screenshots, then paste the text underneath so links and the address are tappable.</p>
@@ -441,6 +480,27 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 let sd=7,snow='';
 for(let i=0;i<28;i++){sd=sd*16807%2147483647;const x=sd%100;sd=sd*16807%2147483647;snow+=`<i class="flake" style="left:${x}%;animation-duration:${6+sd%7}s;animation-delay:-${sd%9}s;transform:scale(${(.5+(sd%5)/6).toFixed(2)})"></i>`}
 $('snowfall').innerHTML=snow;
+$('topSnow').innerHTML=snow.replace(/class="flake"/g,'class="flake tf"');
+
+/* animated, glowing title letters */
+document.querySelectorAll('.anim').forEach((el,w)=>{
+  const start=w%2?7:0;
+  el.innerHTML=[...el.textContent].map((c,i)=>`<span class="ch" style="--i:${start+i}">${esc(c)}</span>`).join('');
+});
+
+/* fairy-light swags across the header */
+{
+  const swags=3,per=7,sag=34;let d='',bulbs='';
+  for(let s=0;s<swags;s++){
+    const x0=s/swags*100,x1=(s+1)/swags*100;
+    d+=`M${x0} 6 Q${(x0+x1)/2} ${6+sag*2} ${x1} 6 `;
+    for(let k=1;k<per;k++){
+      const t=k/per,x=x0+(x1-x0)*t,y=6+sag*4*t*(1-t);
+      bulbs+=`<span class="bulb" style="left:${x.toFixed(2)}%;top:${y.toFixed(1)}px;animation-delay:-${((s*per+k)*0.37%2.4).toFixed(2)}s"></span>`;
+    }
+  }
+  $('lights').innerHTML=`<svg viewBox="0 0 100 90" preserveAspectRatio="none"><path d="${d}"/></svg>${bulbs}`;
+}
 
 /* invitation */
 const fields=['Host','Date','Time','Place','Rsvp','Gift'];
@@ -465,15 +525,21 @@ const inv=()=>{
   countdown(v.Date);
   store.set('fm-inv7',v);return v;
 };
-function countdown(text){
-  const el=$('count');
+function partyDay(text){
   const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
   const m=/([a-z]{3})[a-z]*\.?\s+(\d{1,2})/i.exec(text||'');
   const mi=m?months.indexOf(m[1].toLowerCase()):-1;
-  if(mi<0){el.hidden=true;return}
+  if(mi<0)return null;
   const today=new Date();today.setHours(0,0,0,0);
   let party=new Date(today.getFullYear(),mi,+m[2]);
   if(party<today-864e5*2)party=new Date(today.getFullYear()+1,mi,+m[2]);
+  return party;
+}
+function countdown(text){
+  const el=$('count');
+  const party=partyDay(text);
+  if(!party){el.hidden=true;return}
+  const today=new Date();today.setHours(0,0,0,0);
   const days=Math.round((party-today)/864e5);
   el.hidden=false;
   el.innerHTML=days>1?`<b>${days}</b> sleeps until Friendsmas`:days===1?`<b>1</b> more sleep until Friendsmas`:days===0?`It&apos;s Friendsmas <b>today!</b>`:`Hope Friendsmas was <b>merry!</b>`;
@@ -490,6 +556,20 @@ $('copyInv').addEventListener('click',async()=>{
   }
   try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied. Paste it into your group chat or email.'}
   catch(e){$('copyMsg').textContent='Copying was blocked here. Select the card text and copy it by hand.'}
+});
+$('calInv').addEventListener('click',()=>{
+  const v=inv(),day=partyDay(v.Date);
+  if(!day){$('copyMsg').textContent='Add a date like "Sunday, December 20" first.';return}
+  const times=[...(v.Time||'').matchAll(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m/gi)].map(([,h,mm,ap])=>(+h%12+(/p/i.test(ap)?12:0))*60+(+mm||0));
+  const startMin=times[0]??660,endMin=times[1]??startMin+360;
+  const pad=n=>String(n).padStart(2,'0');
+  const stamp=mins=>`${day.getFullYear()}${pad(day.getMonth()+1)}${pad(day.getDate())}T${pad(Math.floor(mins/60))}${pad(mins%60)}00`;
+  const icsText=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Friendsmas//Brunch Kit//EN','BEGIN:VEVENT',`UID:friendsmas-${stamp(startMin)}@flannel-and-friends`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART:${stamp(startMin)}`,`DTEND:${stamp(endMin)}`,'SUMMARY:Flannel & Friends: Friendsmas Pajama Brunch',`LOCATION:${icsText(v.Place)}`,`DESCRIPTION:${icsText(`Holiday pajamas + comfy slippers. Bring one wrapped gift about ${v.Gift||'$25'}. RSVP by ${v.Rsvp}.`)}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='friendsmas.ics';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $('copyMsg').textContent='Calendar file downloaded. Open it to add the brunch to your calendar.';
 });
 const canShare=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
 if(canShare)$('copyInv').textContent='Share invite text';
@@ -576,7 +656,7 @@ for(let k=0;k<30;k++){pot+=`<circle cx="${(110+rnd()*380).toFixed(0)}" cy="${(90
 let wg='';cs=5;
 for(let k=0;k<11;k++){const x=150+(k%6)*58+(k>5?28:0)+rnd()*10,y=(k>5?140:95)+rnd()*12,r=(rnd()*60-30).toFixed(0),hot=k%2;wg+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r})"><ellipse cx="4" cy="6" rx="34" ry="20" fill="#5a2a0e" opacity=".35"/><ellipse rx="34" ry="20" fill="${hot?'#b3541b':'#c98a3a'}"/><path d="M-26 -6q12-10 30-8M-18 6q10 6 26 2M2 -12q12 2 20 10" fill="none" stroke="${hot?'#7f3510':'#9a6224'}" stroke-width="3" stroke-linecap="round"/><ellipse cx="-10" cy="-8" rx="12" ry="5" fill="#fff" opacity="${hot ? 0.35 : 0.2}"/></g>`}
 const D={'Roasted Breakfast Potatoes':`<svg class="ph" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="220" fill="#1d1416"/><ellipse cx="300" cy="150" rx="260" ry="62" fill="#0e0809"/><ellipse cx="300" cy="136" rx="250" ry="66" fill="#2b2b2e"/><ellipse cx="300" cy="130" rx="232" ry="58" fill="#3a3a3e"/>${pot}</svg>`,'Crispy Fried Chicken Wings':`<svg class="ph" viewBox="0 0 580 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="580" height="220" fill="#b3122e"/><ellipse cx="300" cy="128" rx="250" ry="88" fill="#7d0c20"/><ellipse cx="295" cy="120" rx="245" ry="84" fill="#fffdf8"/><ellipse cx="295" cy="120" rx="215" ry="66" fill="#f1e8db"/>${wg}<ellipse cx="500" cy="60" rx="38" ry="22" fill="#e8e1d4"/><ellipse cx="500" cy="56" rx="30" ry="15" fill="#fbfaf5"/><circle cx="492" cy="54" r="2.5" fill="#2f7a4f"/><circle cx="506" cy="58" r="2.5" fill="#2f7a4f"/></svg>`,'Shrimp & Grits':`<svg class="ph" viewBox="0 0 580 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="580" height="220" fill="#123b2c"/><rect y="180" width="580" height="40" fill="#8a5a34"/><rect y="180" width="580" height="6" fill="#a9764a"/>${sg}</svg>`,'Warm Butter Croissants':`<svg class="ph" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="220" fill="#5a1018"/><path d="M0 0h600v220H0z" fill="none"/><ellipse cx="300" cy="160" rx="260" ry="56" fill="#3a0a10"/><ellipse cx="300" cy="148" rx="250" ry="58" fill="#a5784a"/><ellipse cx="300" cy="140" rx="228" ry="46" fill="#c89a63"/><path d="M90 128q60 18 120 6M150 168q70 8 140-2M330 170q70 4 130-10M400 124q50 10 100 0" stroke="#8a5f35" stroke-width="3" fill="none"/>${cro}<rect x="500" y="58" width="62" height="40" rx="8" fill="#fffdf8"/><ellipse cx="531" cy="62" rx="24" ry="7" fill="#f3d27a"/></svg>`};
-const pic=r=>P[r.n]?`<img class="ph" src="img/${P[r.n]}.jpg" alt="${esc(r.n)}" loading="lazy">`:(D[r.n]||'');
+const pic=r=>P[r.n]?`<img class="ph" src="img/${P[r.n]}.webp" alt="${esc(r.n)}" loading="lazy" decoding="async" width="600" height="220">`:(D[r.n]||'');
 const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const card=r=>`<article class="rc"><details><summary>${pic(r)}<div class="pstrip"></div><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="more"><span><span class="o">Show recipe</span><span class="c">Hide recipe</span></span>${plus}</span></summary><div class="body"><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></details></article>`;
 $('recipeList').innerHTML=recipes.map(card).join('');
