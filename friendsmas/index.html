@@ -89,22 +89,22 @@ section{margin-top:28px}
 .p1 .rsvp{font-size:3.3cqw;letter-spacing:.2em;text-transform:uppercase;margin-top:5cqw;line-height:1.55}
 .flake{position:absolute;top:-4%;width:1.4cqw;height:1.4cqw;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(4cqw,112cqh)}}
-.p2{background:radial-gradient(circle at 50% 30%,#1c2433,#07080c 75%);display:flex;flex-direction:column}
-.p2foot{margin-top:auto;padding:0 7cqw 8cqw}
-.p2foot .menu{font-size:2.9cqw;letter-spacing:.2em;text-transform:uppercase;line-height:1.7;color:#f3d6d9}
-.p2foot .bye{font:400 9cqw/1.1 Yellowtail,cursive;color:#ff6b6b;text-shadow:0 0 6px #ff3b3b,0 0 16px #ff3b3b88;margin-top:2cqw}
-.lights{position:absolute;left:0;right:0;top:44%;height:10cqw;background:radial-gradient(circle,#ffd98a 0 .7cqw,#ffd98a40 1.1cqw,transparent 1.6cqw) 0 0/9cqw 6cqw repeat-x;opacity:.7}
-.vibes{position:relative;padding:9cqw 7cqw 0;text-align:right}
-.vibes .the{position:absolute;left:8cqw;top:5cqw;font:400 17cqw/1 Yellowtail,cursive;color:#ff5a5a;text-shadow:0 0 6px #ff3b3b,0 0 18px #ff3b3b99;transform:rotate(-10deg)}
-.vibes .v{font:700 16cqw/1 "Playfair Display",serif;letter-spacing:.02em;padding-right:4cqw}
-.vb{position:relative;margin:5cqw 0 0;min-height:44cqw}
-.vb h4{margin:0 6cqw 1.5cqw 0;font:700 6cqw/1 "Playfair Display",serif;letter-spacing:.06em;text-transform:uppercase;text-align:right}
-.vb .bar{margin-left:18cqw;background:#a3131f;padding:3cqw 4.5cqw 3cqw 24cqw;text-align:right;min-height:34cqw;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw}
-.vb .k{font:700 4cqw/1.1 "Playfair Display",serif;letter-spacing:.06em;text-transform:uppercase}
+.p2{display:flex;flex-direction:column}
+.p2>.vibes,.p2>.vb,.p2>.p2foot{position:relative;z-index:2}
+.p2foot{margin-top:auto;padding:0 7cqw 7cqw}
+.p2foot .menu{font-size:2.9cqw;letter-spacing:.2em;text-transform:uppercase;line-height:1.7}
+.p2foot .bye{font:400 8.6cqw/1.1 "Kaushan Script",cursive;margin-top:2cqw;text-shadow:0 0 6px #ffffffb3,0 0 18px #f3b94d73}
+.vibes{padding:19cqw 7cqw 0;text-align:center}
+.vibes .the{display:block;font:400 10cqw/1 "Kaushan Script",cursive;transform:rotate(-6deg);margin-bottom:-2cqw}
+.vibes .v{font:900 16cqw/.95 "Playfair Display",Georgia,serif;letter-spacing:-.01em;text-transform:uppercase}
+.vb{margin:3cqw 0 0;min-height:42cqw}
+.vb h4{margin:0 7cqw 1.5cqw 0;font:700 5.4cqw/1 "Playfair Display",serif;letter-spacing:.14em;text-transform:uppercase;text-align:right;text-shadow:0 0 6px #ffffffb3,0 0 18px #f3b94d73}
+.vb .bar{margin:0 5cqw 0 20cqw;background:#0b0405c7;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:.35cqw solid #e9c46a8c;border-radius:4cqw;padding:3cqw 4.5cqw 3cqw 22cqw;text-align:right;min-height:32cqw;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;box-shadow:0 2cqw 5cqw #0008}
+.vb .k{font:700 3.8cqw/1.1 "Playfair Display",serif;letter-spacing:.08em;text-transform:uppercase;color:#e9c46a}
 .vb .x{display:flex;justify-content:flex-end;align-items:center;gap:2cqw;font-size:2.8cqw;letter-spacing:.07em;text-transform:uppercase;line-height:1.4;white-space:pre-line}
 .vb .x svg{width:4.6cqw;height:4.6cqw;flex:none}
-.circ{position:absolute;left:4cqw;top:10cqw;width:34cqw;height:34cqw;border-radius:50%;border:1.6cqw solid #a3131f;overflow:hidden;background:#dfe9f0}
-.circ svg{width:100%;height:100%;display:block}
+.circ{position:absolute;z-index:3;left:5cqw;top:8cqw;width:34cqw;height:34cqw;border-radius:50%;border:1.2cqw solid #f6ead2;overflow:hidden;background:#1b0d10;box-shadow:0 0 0 .6cqw #a3131f,0 2.4cqw 5cqw #000b}
+.circ img{width:100%;height:100%;object-fit:cover;display:block}
 .edit h2{font-size:28px}
 .edit label{display:block;font-weight:700;font-size:14px;margin-top:12px}
 .edit label{letter-spacing:.06em}
@@ -408,11 +408,12 @@ select{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border:1.5
   </article>
 
   <article class="phone p2" aria-label="Invitation, details">
-   <div class="lights"></div>
-   <div class="vibes"><span class="the">the</span><div class="v">VIBES</div></div>
+   <div class="fab"></div><div class="fold"></div>
+   <img class="garland" src="img/garland.webp" alt="" width="1148" height="343" loading="lazy" decoding="async">
+   <div class="vibes glow"><span class="the">the</span><div class="v">Vibes</div></div>
    <div class="vb">
     <h4>Location</h4>
-    <div class="circ"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#14233a"/><circle cx="78" cy="20" r="7" fill="#fdf3c8"/><path d="M0 78h100v22H0z" fill="#eef4f7"/><path d="M18 50h64v32H18z" fill="#f2e6d0"/><path d="M50 50h32v32H50z" fill="#e2d2b6"/><path d="M12 52 50 26l38 26z" fill="#7a2a20"/><path d="M10 53 50 25l40 28-4 2-36-25-36 25z" fill="#fff"/><rect x="25" y="58" width="12" height="10" fill="#ffd36b"/><rect x="63" y="58" width="12" height="10" fill="#ffc24a"/><rect x="44" y="62" width="12" height="20" fill="#a3131f"/><circle cx="50" cy="40" r="5" fill="none" stroke="#1e5b3c" stroke-width="2.4"/><g fill="#ffd98a"><circle cx="20" cy="51" r="1.2"/><circle cx="30" cy="45" r="1.2"/><circle cx="40" cy="38" r="1.2"/><circle cx="60" cy="38" r="1.2"/><circle cx="70" cy="45" r="1.2"/><circle cx="80" cy="51" r="1.2"/></g><path d="M4 82 8 66 12 82z M88 82l4-18 4 18z" fill="#1e5b3c"/></svg></div>
+    <div class="circ"><img src="img/vibe-house.webp" alt="A brick house decorated with wreaths and warm Christmas lights" width="420" height="420" loading="lazy" decoding="async"></div>
     <div class="bar">
      <div class="k" id="bHost"></div>
      <div class="x"><span id="bPlace"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
@@ -424,7 +425,7 @@ select{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border:1.5
    </div>
    <div class="vb">
     <h4>Attire</h4>
-    <div class="circ"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="pj" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#b3122e"/><rect width="10" height="3" y="3" fill="#000" opacity=".45"/><rect width="3" height="10" x="3" fill="#000" opacity=".45"/><rect width="10" height=".8" y="8" fill="#fff" opacity=".6"/><rect width=".8" height="10" x="8" fill="#fff" opacity=".6"/></pattern></defs><rect width="100" height="100" fill="#f4ede3"/><path d="M30 18 42 14h16l12 4 12 18-9 6-6-8v26H33V34l-6 8-9-6z" fill="url(#pj)"/><path d="M42 14 50 26 58 14" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M50 26v34" stroke="#fff" stroke-width="1.4" stroke-dasharray="1 5"/><path d="M34 60h32l2 22H54l-4-14-4 14H32z" fill="url(#pj)"/><ellipse cx="30" cy="90" rx="10" ry="4.5" fill="#fff"/><ellipse cx="70" cy="90" rx="10" ry="4.5" fill="#fff"/><ellipse cx="30" cy="88" rx="9" ry="3.4" fill="#e9e1d6"/><ellipse cx="70" cy="88" rx="9" ry="3.4" fill="#e9e1d6"/></svg></div>
+    <div class="circ"><img src="img/vibe-pajamas.webp" alt="Folded tartan pajamas, fuzzy slippers and a mug of cocoa" width="420" height="420" loading="lazy" decoding="async"></div>
     <div class="bar">
      <div class="k">Dress code</div>
      <div class="x">Holiday pajamas<br>+ comfy slippers</div>
@@ -442,12 +443,12 @@ select{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border:1.5
   <div class="sheet edit">
    <h2>Fill in your details</h2>
    <p class="lede" style="margin-bottom:0">Both cards update as you type. Screenshot each card and text them like a video invite.</p>
-   <label for="fHost">Hosts</label><input id="fHost" placeholder="Your first names">
+   <label for="fHost">Hosts</label><input id="fHost" placeholder="Your first names" value="Danielle and Devin">
    <div class="row2">
     <div><label for="fDate">Date</label><input id="fDate" value="Sunday, December 20"></div>
     <div><label for="fTime">Time</label><input id="fTime" value="11:00 AM – 5:00 PM"></div>
    </div>
-   <label for="fPlace">Address</label><input id="fPlace" value="1225 Evergreen Lane">
+   <label for="fPlace">Address</label><input id="fPlace" value="3411 Durden Dr NE, Atlanta, GA 30319">
    <div class="row2">
     <div><label for="fRsvp">RSVP by</label><input id="fRsvp" value="December 15"></div>
     <div><label for="fGift">Gift limit</label><input id="fGift" value="$25"></div>
@@ -509,7 +510,7 @@ select{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border:1.5
   <button class="chip" type="button" aria-pressed="false" data-f="v">Vegetarian</button><button class="chip" type="button" aria-pressed="false" data-f="gf">Gluten-free</button><button class="chip" type="button" aria-pressed="false" data-f="df">Dairy-free</button><button class="chip" type="button" aria-pressed="false" data-f="nf">Nut-free</button><button class="chip" type="button" aria-pressed="false" data-f="sf">No shellfish</button>
  </div>
  <p class="small" id="fMsg" aria-live="polite" style="margin-bottom:18px">Diet tags are a guide. Check labels on store-bought items, since brands vary.</p>
- <p class="credit">Photos are from the Pinterest screenshots you shared and belong to their creators. The wings, breakfast potatoes, croissants and shrimp &amp; grits photos are styled to match.</p>
+ <p class="credit">Recipes are inspired by the Pinterest pins you shared. Every photo was styled for this party, so the whole menu matches your table.</p>
  <div class="recipes" id="recipeList"></div>
  <h2 style="margin-top:32px;font-size:32px">Drinks</h2>
  <div class="recipes drinks" id="drinkList" style="margin-top:18px"></div>
@@ -676,7 +677,7 @@ document.querySelectorAll('.anim').forEach((el,w)=>{
 const fields=['Host','Date','Time','Place','Rsvp','Gift'];
 const defs={};fields.forEach(f=>defs[f]=$('f'+f).value);
 const LIVE=window.FM_LIVE||null;
-const saved=(LIVE&&LIVE.event)||store.get('fm-inv7')||{};
+const saved=(LIVE&&LIVE.event)||store.get('fm-inv8')||{};
 fields.forEach(f=>{if(saved[f]!=null)$('f'+f).value=saved[f]});
 let saveTimer=0;
 const saveLive=v=>{
@@ -691,7 +692,7 @@ const saveLive=v=>{
 };
 const inv=()=>{
   const v={};fields.forEach(f=>v[f]=$('f'+f).value.trim());
-  const house=v.Host?v.Host+(/s$/i.test(v.Host)?"' House":"'s House"):'Our House';
+  const house=!v.Host?'Our House':/\s(and|&)\s/i.test(v.Host)?v.Host:v.Host+(/s$/i.test(v.Host)?"' House":"'s House");
   $('aDate').textContent=v.Date||'Date to come';
   $('aTime').textContent=v.Time||'Brunch time';
   $('aHost').textContent=house;
@@ -705,7 +706,7 @@ const inv=()=>{
   $('bGift').textContent=v.Gift||'$25';
   $('bRsvp').textContent=v.Rsvp||'soon';
   countdown(v.Date);
-  store.set('fm-inv7',v);return v;
+  store.set('fm-inv8',v);return v;
 };
 function partyDay(text){
   const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
