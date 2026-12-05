@@ -261,6 +261,22 @@ nav a[aria-current="true"]{background:#c41a2b}
 .totop svg{width:20px;height:20px}
 @media(max-width:480px){.rc summary{padding:0 18px 16px}.rc .body{padding:0 18px 20px}.rc .ph{width:calc(100% + 36px);margin:0 -18px}.pstrip{margin:0 -18px 16px}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* live RSVP panel */
+#rsvpPanel{margin:14px 0 24px;padding:18px;border-radius:12px;background:#0d2a1c;box-shadow:inset 0 0 0 1px #2f6b4a}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.rhead h3{font:400 30px/1.1 "Kaushan Script",cursive;color:#fff}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.08em;text-decoration:none;box-shadow:inset 0 0 0 1px #4a3337}
+.rsum{margin:10px 0 6px;color:#d9f0e1}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{padding:12px 0;border-bottom:1px dashed #2f6b4a}
+.rtop{display:flex;align-items:center;gap:10px}
+.rtop b{flex:1;font-size:16px;color:#fff}
+.rb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#ffffff14}
+.rb.yes{background:#e9c46a;color:#1a0d0f}.rb.no{color:var(--soft)}
+.rtop .x{width:40px;min-height:40px;padding:0;font-size:18px;background:#ffffff14}
+.rlist p{margin:4px 0 0;font-size:14px;color:#d7e6dc}
+.rlist p span{display:inline-block;min-width:7em;margin-right:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8fc0a3}
+button[disabled]{opacity:.5;cursor:not-allowed}
 /* party size stepper */
 .step{display:inline-flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:#1f1114;box-shadow:inset 0 0 0 1px #4a3337}
 .step .sq{width:44px;padding:0;font-size:22px;line-height:1}
@@ -448,6 +464,7 @@ select{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border:1.5
 
 <section id="guests" class="sheet">
  <h2>Guest list</h2>
+ <div id="rsvpPanel" hidden></div>
  <p class="lede">Add everyone who&apos;s coming, one name per line. The names fill in the place cards and the gift swap. Party size sets the amounts in every recipe and on the shopping list.</p>
  <div class="gwrap">
   <div>
@@ -658,8 +675,20 @@ document.querySelectorAll('.anim').forEach((el,w)=>{
 /* invitation */
 const fields=['Host','Date','Time','Place','Rsvp','Gift'];
 const defs={};fields.forEach(f=>defs[f]=$('f'+f).value);
-const saved=store.get('fm-inv7')||{};
+const LIVE=window.FM_LIVE||null;
+const saved=(LIVE&&LIVE.event)||store.get('fm-inv7')||{};
 fields.forEach(f=>{if(saved[f]!=null)$('f'+f).value=saved[f]});
+let saveTimer=0;
+const saveLive=v=>{
+  if(!LIVE)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{
+      const r=await fetch(LIVE.eventUrl,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(v)});
+      $('copyMsg').textContent=r.ok?'Saved. Your guest page now shows these details.':r.status===401?'Your host session ended. Reload and sign in again.':'Couldn’t save just now. Check your details and try again.';
+    }catch(e){$('copyMsg').textContent='You look offline, so the guest page wasn’t updated yet.'}
+  },800);
+};
 const inv=()=>{
   const v={};fields.forEach(f=>v[f]=$('f'+f).value.trim());
   const house=v.Host?v.Host+(/s$/i.test(v.Host)?"' House":"'s House"):'Our House';
@@ -697,12 +726,13 @@ function countdown(text){
   el.hidden=false;
   el.innerHTML=days>1?`<b>${days}</b> sleeps until Friendsmas`:days===1?`<b>1</b> more sleep until Friendsmas`:days===0?`It&apos;s Friendsmas <b>today!</b>`:`Hope Friendsmas was <b>merry!</b>`;
 }
-fields.forEach(f=>$('f'+f).addEventListener('input',inv));
+fields.forEach(f=>$('f'+f).addEventListener('input',()=>saveLive(inv())));
 inv();
-$('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);inv()});
+if(LIVE)$('copyMsg').textContent='Changes here save to your guest page automatically.';
+$('resetInv').addEventListener('click',()=>{fields.forEach(f=>$('f'+f).value=defs[f]);saveLive(inv())});
 $('copyInv').addEventListener('click',async()=>{
   const v=inv();
-  const t=`🎄 You're invited to Flannel & Friends: A Cozy Friendsmas Pajama Brunch at our place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send us one fun fact about yourself (it's for a game!) plus any food allergies.\n\nWith love,${v.Host?' your '+v.Host:''} ❤️`;
+  const t=`🎄 You're invited to Flannel & Friends: A Cozy Friendsmas Pajama Brunch at our place!\n\nWhen: ${v.Date}, ${v.Time}\nWhere: ${v.Place}\n\nPajamas, bubbles & besties: come in your coziest holiday pajamas.\nBring: one wrapped gift around ${v.Gift||'$25'} for the gift swap.\n\nThere will be a waffle bar, a mimosa bar, a hot chocolate bar and Christmas movies, so come hungry!\n\nPlease RSVP by ${v.Rsvp} and send us one fun fact about yourself (it's for a game!) plus any food allergies.${LIVE?`\n\nRSVP here: ${location.origin}/`:''}\n\nWith love,${v.Host?' your '+v.Host:''} ❤️`;
   if(canShare){
     try{await navigator.share({title:'Flannel & Friends',text:t});$('copyMsg').textContent='Shared. Send the two card screenshots in the same chat.';return}
     catch(e){if(e.name==='AbortError')return}
@@ -1049,6 +1079,49 @@ $('printCards').addEventListener('click',()=>{
   document.body.classList.add('pcprint');window.print();
 });
 addEventListener('afterprint',()=>document.body.classList.remove('pcprint'));
+
+/* live RSVPs (only when served from the host page) */
+if(LIVE){
+  const panel=$('rsvpPanel');panel.hidden=false;
+  let list=[];
+  const label={yes:'Coming',maybe:'Maybe',no:'Can’t make it'};
+  const draw=(msg)=>{
+    const yes=list.filter(r=>r.attending==='yes'),maybe=list.filter(r=>r.attending==='maybe'),no=list.filter(r=>r.attending==='no');
+    const people=yes.reduce((n,r)=>n+r.partySize,0);
+    panel.innerHTML=`<div class="rhead"><h3>RSVPs</h3><div class="btns" style="margin:0"><button type="button" class="alt" id="rsvpRefresh">Refresh</button><button type="button" class="alt" id="copyLink">Copy guest link</button><a class="btnlink" href="/host/logout">Sign out</a></div></div>
+    <p class="rsum" aria-live="polite">${msg?esc(msg):list.length?`<b>${yes.length}</b> coming (${people} ${people===1?'person':'people'}) · <b>${maybe.length}</b> maybe · <b>${no.length}</b> can’t make it`:'No RSVPs yet. Share your guest link and answers will show up here.'}</p>
+    ${list.length?`<ul class="rlist">${list.map(r=>`<li><div class="rtop"><b>${esc(r.name)}</b><span class="rb ${r.attending}">${label[r.attending]}${r.attending!=='no'&&r.partySize>1?` · party of ${r.partySize}`:''}</span><button type="button" class="x" data-del="${r.id}" aria-label="Remove ${esc(r.name)}’s RSVP">×</button></div>${r.diet?`<p><span>Food needs</span>${esc(r.diet)}</p>`:''}${r.funFact?`<p><span>Fun fact</span>${esc(r.funFact)}</p>`:''}${r.note?`<p><span>Note</span>${esc(r.note)}</p>`:''}</li>`).join('')}</ul>
+    <div class="btns"><button type="button" id="fillFromRsvp"${yes.length?'':' disabled'}>Fill guest list from RSVPs</button></div>`:''}`;
+  };
+  const load=async()=>{
+    try{
+      const r=await fetch(LIVE.rsvpUrl,{cache:'no-store'});
+      if(r.status===401){draw('Your host session ended. Reload the page to sign in again.');return}
+      list=(await r.json()).rsvps||[];draw();
+    }catch(e){draw('Couldn’t load RSVPs. Check your connection and tap Refresh.')}
+  };
+  panel.addEventListener('click',async e=>{
+    const t=e.target.closest('button');if(!t)return;
+    if(t.id==='rsvpRefresh')load();
+    else if(t.id==='copyLink'){
+      const url=location.origin+'/';
+      try{await navigator.clipboard.writeText(url);t.textContent='Link copied'}catch(err){prompt('Copy your guest link:',url)}
+      setTimeout(()=>{t.textContent='Copy guest link'},2000);
+    }else if(t.dataset.del){
+      const r=list.find(x=>String(x.id)===t.dataset.del);
+      if(!r||!confirm(`Remove ${r.name}’s RSVP?`))return;
+      const res=await fetch(`${LIVE.rsvpUrl}?id=${encodeURIComponent(r.id)}`,{method:'DELETE'});
+      if(res.ok){list=list.filter(x=>x!==r);draw()}
+    }else if(t.id==='fillFromRsvp'){
+      const yes=list.filter(r=>r.attending==='yes');
+      const names=yes.flatMap(r=>[r.name,...Array.from({length:r.partySize-1},(_,i)=>`${r.name}’s guest${r.partySize>2?' '+(i+1):''}`)]);
+      gNames.value=names.join('\n');gNames.dispatchEvent(new Event('input'));
+      setGuests(names.length);
+      $('gCount').textContent=`${names.length} names added from RSVPs. Party size set to ${Math.min(40,Math.max(2,names.length))}.`;
+    }
+  });
+  draw('Loading RSVPs…');load();
+}
 
 onNames();applyScale();
 }
