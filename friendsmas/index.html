@@ -84,15 +84,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.flake{animation:none;display:none}}
 /* stations */
 .stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.st{border:1.5px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.st header{background:var(--pine);color:#fff;padding:14px 18px}
-.st header b{display:block;font-size:13px;color:var(--gold)}
-.st header h3{font-size:23px}
-.st .in{padding:14px 18px 18px}
-.st h4{margin:0 0 4px;font-size:14px;color:var(--red)}
-.st ul{margin:0 0 12px;padding-left:18px}
+.st{border-radius:12px;overflow:hidden;background:#150809;color:#f1e4e5;display:flex;flex-direction:column;box-shadow:0 0 0 2px #2b2b2e;font-family:Montserrat,system-ui,sans-serif;font-size:14.5px;line-height:1.6}
+.st header{position:relative;overflow:hidden;color:#fff;padding:20px 18px 16px;text-align:center}
+.st header .fab{filter:brightness(.8)}
+.st header>b,.st header>h3{position:relative}
+.st header b{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f6dadd}
+.st header h3{font:400 30px/1.1 "Kaushan Script",cursive;margin-top:4px;text-shadow:0 0 6px #ffffffb3,0 0 16px #ff4d5a73}
+.st .in{padding:16px 18px 18px}
+.st h4{margin:0 0 4px;font:700 13px/1.2 "Playfair Display",serif;letter-spacing:.16em;text-transform:uppercase;color:#ff8088}
+.st ul{margin:0 0 14px;padding-left:18px}
 .st li{margin:3px 0}
-.st .tip{margin-top:auto;font-size:14px;background:#f6ede0;border-radius:8px;padding:8px 12px;color:#5b4310}
+.st li::marker{color:#ff8088}
+.st .tip{margin-top:auto;font-size:13.5px;background:#a3131f;border-radius:8px;padding:10px 12px;color:#fff}
 /* shopping */
 .shophead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .meter{flex:1 1 220px;max-width:340px}
@@ -188,7 +191,7 @@ footer{color:#b9d0c3;font-size:14px;text-align:center;padding:28px 16px 40px}
   .inv{grid-template-columns:1fr}
   .signs{display:block}
   .bsign{aspect-ratio:4/5}.frame{width:6.5in;margin:0 auto .3in;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .rc,.pstrip,.bsign,.bsign .fab,.bsign .fold,.tent,.tent::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .st,.st header .fab,.st header .fold,.st .tip,.rc,.pstrip,.bsign,.bsign .fab,.bsign .fold,.tent,.tent::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .bsign .scr{font-size:84px}.bsign .bar{font-size:48px}.bsign .k,.bsign .v,.bsign .tag{font-size:20px}.bsign .end{font-size:36px}
 }
 </style>
@@ -414,13 +417,13 @@ $('copyInv').addEventListener('click',async()=>{
 /* stations */
 const stations=[
  {w:'By the front door',n:'Welcome flutes',on:['Santa Hat Flutes poured and waiting on a tray','A "Merry Christmas" sign between two poinsettias','Basket of fuzzy socks, coat rack','At goodbye time: a basket of gingerbread favor bags'],d:['Red candle in a glass holder','Silver or mirrored tray so the glasses sparkle'],tip:'Add the cotton candy "hat" just as each guest walks in, because it melts once it sits.'},
- {w:'Living room, by the tree or fireplace',n:'Mimosa bar',on:['Framed Mimosa Bar sign','Glass carafes of orange, cranberry and pineapple juice','Prosecco and sparkling cider on ice','Bowls of orange slices, fresh cranberries and rosemary','Gold-rimmed flutes'],d:['Red-and-white plaid throw as the table runner','Red velvet bow and a pine sprig tied on each carafe','Frosted pine branches and glass votives'],tip:'Use a wooden crate on one end to lift the carafes. Height makes a bar look abundant.'},
+ {w:'By the tree or fireplace',n:'Mimosa bar',on:['Framed Mimosa Bar sign','Glass carafes of orange, cranberry and pineapple juice','Prosecco and sparkling cider on ice','Bowls of orange slices, fresh cranberries and rosemary','Gold-rimmed flutes'],d:['Red-and-white plaid throw as the table runner','Red velvet bow and a pine sprig tied on each carafe','Frosted pine branches and glass votives'],tip:'Use a wooden crate on one end to lift the carafes. Height makes a bar look abundant.'},
  {w:'Dining table',n:'Brunch table & waffle bar',on:['Waffle iron at one end with the batter pitcher and a Waffle Bar sign','Topping bowls: strawberries, raspberries, blueberries, kiwi, whipped cream, maple, powdered sugar, Nutella','Hot dishes on white risers: French toast bake, strata, candy bacon, crispy hash browns, fried chicken wings, mini shrimp & grits','Tiered stands of croissants and pastries, parfait cups'],d:['White linen tablecloth','Pine garland down the middle with fairy lights, pinecones and red and gold ornaments','Red-and-white striped tea towels as napkins','Stacked Christmas mugs for coffee'],tip:'Keep finished waffles warm on a rack in a 200°F oven so the first ones stay crisp.'},
  {w:'Kitchen counter',n:'Christmas grazing board',on:['Cheese cubes, crackers, pepperoni, olives, grapes','Grinch skewers fanned out in a row','Gingerbread men, tree sugar cookies, Christmas tree snack cakes','The donut tree as the showpiece'],d:['Roll of kraft paper printed with little trees, taped down as the "tablecloth"','Pine garland along the backsplash with red ribbon bows','Gingerbread-man and tree-shaped dishes for olives and dips','A small gingerbread house at one end'],tip:'Build it in rows (cookies, then sweets, then savory) so it reads like one long board.'},
  {w:'Kitchen corner or side table',n:'Hot chocolate bar',on:['Slow cooker of hot chocolate on "warm" with a ladle','Hot Chocolate Bar sign','Marshmallow dispensers or jars','Toppings tray: peppermints, meringues, mini gingerbread men, holiday M&Ms, chocolate chips, pirouette wafers, chocolate pretzels, candy canes','Baileys, white chocolate mocha creamer, caramel and whipped cream'],d:['Big round wooden tray or lazy Susan to hold it all','Plaid paper cups for refills','Candy canes in a jar tied with a red bow'],tip:'Start the slow cooker 2 hours before guests arrive and whisk it every 30 minutes.'},
  {w:'Lounge by the couch',n:'Games & photo booth',on:['Green tinsel curtain backdrop','Props: Santa hats, antler headbands, heart glasses, red feather boa','Gift pile for the white elephant swap','Quiz sheets, pens and award medals','TV ready with the movie list and the playlist on a speaker'],d:['Plaid pillows and a red throw on the couch','Popcorn bowls and extra blankets for the afternoon movie','Fairy lights draped behind the tinsel'],tip:'Take the group photo here at the end, while everyone is still in pajamas.'}
 ];
-$('stationList').innerHTML=stations.map(s=>`<article class="st"><header><b>${esc(s.w)}</b><h3>${esc(s.n)}</h3></header><div class="in" style="display:flex;flex-direction:column;flex:1"><h4>What goes here</h4><ul>${s.on.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Decor</h4><ul>${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="tip">${esc(s.tip)}</p></div></article>`).join('');
+$('stationList').innerHTML=stations.map(s=>`<article class="st"><header><div class="fab"></div><div class="fold"></div><b>${esc(s.w)}</b><h3>${esc(s.n)}</h3></header><div class="in" style="display:flex;flex-direction:column;flex:1"><h4>What goes here</h4><ul>${s.on.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Decor</h4><ul>${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="tip">${esc(s.tip)}</p></div></article>`).join('');
 
 /* shopping */
 const shop=[
