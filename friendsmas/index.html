@@ -260,6 +260,72 @@ nav a[aria-current="true"]{background:#c41a2b}
 .totop[hidden]{display:none}
 .totop svg{width:20px;height:20px}
 @media(max-width:480px){.rc summary{padding:0 18px 16px}.rc .body{padding:0 18px 20px}.rc .ph{width:calc(100% + 36px);margin:0 -18px}.pstrip{margin:0 -18px 16px}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* party size stepper */
+.step{display:inline-flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:#1f1114;box-shadow:inset 0 0 0 1px #4a3337}
+.step .sq{width:44px;padding:0;font-size:22px;line-height:1}
+.step output{min-width:2ch;text-align:center;font:400 28px/1 "Kaushan Script",cursive;color:#fff}
+.step span{padding-right:12px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.headtools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}
+/* guest list */
+.gwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.lbl{display:block;font-weight:700;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+textarea{width:100%;font:16px/1.5 Montserrat,sans-serif;padding:10px 12px;border:1.5px solid #4a3337;border-radius:8px;background:#1f1114;color:var(--ink);resize:vertical}
+textarea:focus,select:focus{outline:3px solid var(--acc);border-color:var(--acc)}
+select{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border:1.5px solid #4a3337;border-radius:8px;background:#1f1114;color:var(--ink)}
+@media(max-width:700px){.gwrap{grid-template-columns:minmax(0,1fr)}}
+/* diet tags + filters */
+.diet{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 14px;font-size:12.5px;color:var(--soft)}
+.diet i{font-style:normal;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#0d3b25;color:#d9f0e1;box-shadow:inset 0 0 0 1px #2f6b4a}
+.diet .alg{flex-basis:100%;line-height:1.45}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;background:#2a1a1d;color:var(--ink);box-shadow:inset 0 0 0 1px #4a3337;font-size:12px}
+.chip[aria-pressed="true"]{background:#0d3b25;box-shadow:inset 0 0 0 1px #4f9a70;color:#fff}
+.chip[aria-pressed="true"]::before{content:"\2713\00a0"}
+.rc.hid{display:none}
+/* kitchen timers */
+.tmr{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;margin:2px 0;border-radius:999px;background:#0d3b25;color:#fff;box-shadow:inset 0 0 0 1px #4f9a70;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.02em;vertical-align:baseline}
+.tmr svg{width:14px;height:14px;flex:none}
+.tray{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:7;width:min(360px,calc(100% - 88px));display:flex;flex-direction:column;gap:8px}
+.tray[hidden]{display:none}
+.tm{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:14px;background:#0d2a1c;color:#fff;box-shadow:0 8px 22px #000b,inset 0 0 0 1px #2f6b4a}
+.tm .lb{flex:1;min-width:0;font-size:12.5px;line-height:1.3}
+.tm .lb b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .lb span{color:#a9cdb8}
+.tm time{font:700 20px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.tm button{min-height:40px;padding:0 10px;font-size:12px;background:#ffffff1a;box-shadow:none}
+.tm button.x{width:40px;padding:0;font-size:18px}
+.tm.ring{background:#c41a2b;box-shadow:0 8px 22px #000b,0 0 0 3px #e9c46a;animation:ring .8s ease-in-out infinite alternate}
+.tm.ring .lb span{color:#fff}
+@keyframes ring{to{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.tm.ring{animation:none}}
+/* white elephant */
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.sw{grid-template-columns:minmax(0,1fr)}}
+.upnow{border-radius:12px;padding:18px;background:#150809;box-shadow:0 0 0 2px #2b2b2e}
+.upnow .who{font:400 34px/1.1 "Kaushan Script",cursive;color:#fff;text-shadow:0 0 10px #f3b94d80;margin:2px 0 12px}
+.upnow .k2{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.openrow{display:flex;gap:8px}
+.openrow input{flex:1;min-width:0;font:16px Montserrat,sans-serif;padding:10px 12px;border:1.5px solid #4a3337;border-radius:8px;background:#1f1114;color:var(--ink)}
+.steals{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.steals button{text-align:left;letter-spacing:.02em;font-size:13.5px;padding:10px 16px;border-radius:12px;line-height:1.35}
+.order{margin:0;padding:0;list-style:none;counter-reset:o}
+.order li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.order li b{font-family:"Playfair Display",serif;color:var(--acc);margin-right:8px}
+.order li.now{color:#fff;font-weight:700}
+.order li em{font-style:normal;font-size:13px;color:var(--soft);text-align:right}
+.lock{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#e9c46a;color:#1a0d0f;font:800 10px/1.6 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.swlog{margin:12px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft)}
+/* place cards */
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:8px}
+.pc{display:flex;flex-direction:column;aspect-ratio:7/8;border-radius:6px;overflow:hidden;background:#fbf6ea;color:#9e1b25;box-shadow:0 6px 16px #0008}
+.pc .half{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;padding:12px 10px;text-align:center}
+.pc .half::before{content:"";position:absolute;left:0;right:0;height:9px;background:var(--tartan-strip)}
+.pc .half:first-child{transform:rotate(180deg);border-top:1px dashed #b5a173}
+.pc .half::before{bottom:0}
+.pc b{font:400 clamp(24px,6.5vw,32px)/1.05 "Kaushan Script",cursive;overflow-wrap:anywhere}
+.pc span{font:700 10px/1.3 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5b4a1e}
+.empty{padding:18px;border-radius:12px;border:1.5px dashed #4a3337;color:var(--soft)}
 @media print{
   :root{--ink:#1f1b18;--soft:#5c5550;--rule:#ddd;--pine:#1f1b18;--acc:#a3131f;--paper:#fff}
   body{background:#fff;color:#1f1b18}
@@ -278,6 +344,16 @@ nav a[aria-current="true"]{background:#c41a2b}
   .bsign{aspect-ratio:4/5}.frame{width:6.5in;margin:0 auto .3in;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .st,.st header .fab,.st header .fold,.st .tip,.rc,.pstrip,.bsign,.bsign .fab,.bsign .fold,.tent,.tent::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .bsign .scr{font-size:84px}.bsign .bar{font-size:48px}.bsign .k,.bsign .v,.bsign .tag{font-size:20px}.bsign .end{font-size:36px}
+  .tray,.filters,.headtools,#guests,#swap{display:none!important}
+  .tmr{all:unset}.tmr svg{display:none}
+  .diet i{background:none;color:#1f1b18;box-shadow:inset 0 0 0 1px #999}
+  .pcards{display:grid;grid-template-columns:repeat(2,3.5in);gap:.25in;justify-content:center}
+  .pc{width:3.5in;height:4in;aspect-ratio:auto;box-shadow:none;border:1px solid #bbb;border-radius:0;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pc .half::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pc b{font-size:34px}
+  body.pcprint main section:not(#cards){display:none!important}
+  body.pcprint #cards{border:0;padding:0}
+  body.pcprint #cards .shophead{display:none}
 }
 </style>
 </head>
@@ -293,7 +369,7 @@ nav a[aria-current="true"]{background:#c41a2b}
 </div></header>
 
 <nav aria-label="Kit sections"><div class="wrap" id="navWrap">
-  <a href="#invite">Invitation</a><a href="#stations">Stations &amp; decor</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#signs">Signs &amp; labels</a><a href="#watch">Movies &amp; music</a><a href="#quiz">Emoji quiz</a><a href="#schedule">Schedule</a>
+  <a href="#invite">Invitation</a><a href="#guests">Guest list</a><a href="#stations">Stations &amp; decor</a><a href="#shop">Shopping list</a><a href="#recipes">Recipes</a><a href="#signs">Signs &amp; labels</a><a href="#cards">Place cards</a><a href="#watch">Movies &amp; music</a><a href="#quiz">Emoji quiz</a><a href="#swap">Gift swap</a><a href="#schedule">Schedule</a>
 </div></nav>
 
 <main class="band" id="main" tabindex="-1"><div class="wrap">
@@ -370,6 +446,24 @@ nav a[aria-current="true"]{background:#c41a2b}
  </div>
 </section>
 
+<section id="guests" class="sheet">
+ <h2>Guest list</h2>
+ <p class="lede">Add everyone who&apos;s coming, one name per line. The names fill in the place cards and the gift swap. Party size sets the amounts in every recipe and on the shopping list.</p>
+ <div class="gwrap">
+  <div>
+   <label class="lbl" for="gNames">Names</label>
+   <textarea id="gNames" rows="7" placeholder="Ashley&#10;Marcus&#10;Jade" autocomplete="off" aria-describedby="gCount"></textarea>
+   <p class="small" id="gCount" aria-live="polite"></p>
+  </div>
+  <div>
+   <span class="lbl">Party size</span>
+   <div class="gstep"></div>
+   <p class="small">The recipes were written for 7. Changing this rescales the ingredients and the shopping list, rounded to easy amounts. Cooking times stay the same, so for bigger batches use an extra pan instead of crowding one.</p>
+   <div class="btns"><button class="alt" id="syncSize" type="button">Match party size to names</button></div>
+  </div>
+ </div>
+</section>
+
 <section id="stations" class="sheet">
  <h2>Stations &amp; decor</h2>
  <p class="lede">Your Pinterest boards turned into six stations. Guests serve themselves at each one, so the party flows without you playing waiter.</p>
@@ -378,7 +472,8 @@ nav a[aria-current="true"]{background:#c41a2b}
 
 <section id="shop" class="sheet">
  <div class="shophead">
-  <div><h2>Shopping list</h2><p class="lede" style="margin-bottom:0">Amounts are for 7 guests and cover every recipe and station on this page. Tap an item to tick it off.</p></div>
+  <div><h2>Shopping list</h2><p class="lede" style="margin-bottom:0">Amounts are for <b class="gvt">7</b> guests and cover every recipe and station on this page. Tap an item to tick it off.</p></div>
+  <div class="gstep noprint"></div>
   <div class="meter noprint"><p id="mText">0 of 0 in the basket</p><div><i id="mBar"></i></div></div>
  </div>
  <div class="cols" id="shopList"></div>
@@ -389,9 +484,14 @@ nav a[aria-current="true"]{background:#c41a2b}
 <section id="recipes" class="sheet">
  <div class="rhead">
   <div><h2>Recipe cards</h2>
-  <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive. Cards marked "From your pins" are the new additions. Tap a card to open it.</p></div>
+  <p class="lede">Each card says what you can make ahead, so you're out of the kitchen when friends arrive. Cards marked "From your pins" are the new additions. Tap a card to open it, then tap a green time like <b>10 minutes</b> to start a kitchen timer.</p></div>
   <button class="alt noprint" id="openAll" type="button" style="margin-bottom:20px">Open all recipes</button>
  </div>
+ <div class="headtools noprint"><div class="gstep"></div></div>
+ <div class="filters noprint" role="group" aria-label="Show only recipes that are">
+  <button class="chip" type="button" aria-pressed="false" data-f="v">Vegetarian</button><button class="chip" type="button" aria-pressed="false" data-f="gf">Gluten-free</button><button class="chip" type="button" aria-pressed="false" data-f="df">Dairy-free</button><button class="chip" type="button" aria-pressed="false" data-f="nf">Nut-free</button><button class="chip" type="button" aria-pressed="false" data-f="sf">No shellfish</button>
+ </div>
+ <p class="small" id="fMsg" aria-live="polite" style="margin-bottom:18px">Diet tags are a guide. Check labels on store-bought items, since brands vary.</p>
  <p class="credit">Photos are from the Pinterest screenshots you shared and belong to their creators. The wings, breakfast potatoes, croissants and shrimp &amp; grits photos are styled to match.</p>
  <div class="recipes" id="recipeList"></div>
  <h2 style="margin-top:32px;font-size:32px">Drinks</h2>
@@ -430,6 +530,14 @@ nav a[aria-current="true"]{background:#c41a2b}
  <div class="tents" id="tentList"></div>
 </section>
 
+<section id="cards" class="sheet">
+ <div class="shophead" style="margin-bottom:18px">
+  <div><h2>Place cards</h2><p class="lede" style="margin-bottom:0">One card for each name on the guest list. Print on card stock, cut along the outer edge and fold on the dotted line so the name shows from both sides.</p></div>
+  <button class="noprint" id="printCards" type="button">Print place cards</button>
+ </div>
+ <div class="pcards" id="pcList"></div>
+</section>
+
 <section id="watch" class="sheet">
  <h2>Movies &amp; music</h2>
  <p class="lede">Put a movie on the TV with the sound off and captions on during brunch, and let the playlist carry the room. After the gift swap, everyone votes on an afternoon movie. Anything under 1 hour 45 minutes ends in time for karaoke.</p>
@@ -455,6 +563,12 @@ nav a[aria-current="true"]{background:#c41a2b}
  <div class="quiz" id="quizList"></div>
 </section>
 
+<section id="swap" class="sheet">
+ <h2>White elephant swap</h2>
+ <p class="lede">Draw numbers, then tap through each turn. It keeps track of who has which gift, counts the steals and locks a gift once it hits the limit.</p>
+ <div id="swapApp"></div>
+</section>
+
 <section id="schedule" class="sheet">
  <h2>Schedule</h2>
  <p class="lede">Print this page for the fridge. The plan keeps the casseroles, bacon, wings and grits from fighting over the oven and stove. On the day, tick off each step on your phone and the next one lights up.</p>
@@ -466,6 +580,8 @@ nav a[aria-current="true"]{background:#c41a2b}
 </section>
 
 </div></main>
+<div class="tray noprint" id="tray" role="region" aria-label="Kitchen timers" hidden></div>
+<p class="sr-only" id="tmrLive" aria-live="assertive"></p>
 <button class="totop noprint" id="toTop" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer>To print, open this page full-screen and use your browser's Print menu. Each part prints on its own page, and the quiz answers stay hidden unless you show them first.</footer>
 
@@ -474,6 +590,44 @@ nav a[aria-current="true"]{background:#c41a2b}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* party size: every amount is written for 7 and rescaled from that original text */
+const BASE=7;
+const gState=Object.assign({n:BASE,names:''},store.get('fm-guests')||{});
+const guestNames=()=>gState.names.split('\n').map(s=>s.trim()).filter(Boolean);
+const MEAS=/^\s*(cups?|tbsp|tsp|lbs?|oz|ounces?|quarts?|pints?|gallons?|dozen)\b/i;
+const FR={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125};
+const NUM='(?:\\d+\\s?[½¼¾⅓⅔⅛]|\\d+\\.\\d+|\\d+|[½¼¾⅓⅔⅛])';
+const numRe=new RegExp(`${NUM}(?:\\s*–\\s*${NUM})?`,'g');
+const numVal=s=>{const m=/^(\d+(?:\.\d+)?)?([½¼¾⅓⅔⅛])?$/.exec(s.replace(/\s/g,''));return m?(+(m[1]||0))+(m[2]?FR[m[2]]:0):NaN};
+function fmtAmount(v,mode,thirds){
+  if(mode==='count')return String(Math.max(1,Math.ceil(v-.05)));
+  if(v>=10)return String(mode==='shop'?Math.ceil(v-.05):Math.round(v));
+  const step=thirds?3:4;
+  let q=(mode==='shop'?Math.ceil(v*step-.01):Math.round(v*step))/step;
+  if(q<=0)q=1/step;
+  const whole=Math.floor(q+1e-9),part={0:'',3:'¼',4:'⅓',6:'½',8:'⅔',9:'¾'}[Math.round((q-whole)*12)]??'';
+  return (whole?String(whole):'')+part||'1';
+}
+function scaleText(s,mode){
+  const k=gState.n/BASE;
+  if(Math.abs(k-1)<1e-9)return s;
+  return s.replace(numRe,(m,off)=>{
+    const before=s.slice(Math.max(0,off-5),off),after=s.slice(off+m.length);
+    if(/×\s*$|can \($|-$/.test(before)||/^\s*(-|inch|×|°|%|count\b|oz (jars|bag|can)|ounce)/i.test(after))return m;
+    const unit=MEAS.test(after)?(mode==='shop'?'shop':'meas'):'count';
+    const thirds=/[⅓⅔]/.test(m);
+    return m.split(/\s*–\s*/).map(p=>fmtAmount(numVal(p)*k,unit,thirds)).join('–');
+  });
+}
+const applyScale=()=>{
+  document.querySelectorAll('[data-o]').forEach(el=>{el.textContent=scaleText(el.dataset.o,el.dataset.m||'meas')});
+  document.querySelectorAll('.gvt').forEach(el=>{el.textContent=gState.n});
+  document.querySelectorAll('.step output').forEach(el=>{el.value=gState.n;el.textContent=gState.n});
+};
+const setGuests=n=>{gState.n=Math.min(40,Math.max(2,n));store.set('fm-guests',gState);applyScale()};
+document.querySelectorAll('.gstep').forEach(d=>{d.innerHTML=`<div class="step" role="group" aria-label="Party size"><button type="button" class="alt sq" data-gd="-1" aria-label="One fewer guest">−</button><output aria-live="polite">${gState.n}</output><button type="button" class="alt sq" data-gd="1" aria-label="One more guest">+</button><span>guests</span></div>`});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(b)setGuests(gState.n+ +b.dataset.gd)});
 
 /* snow */
 let sd=7,snow='';
@@ -610,7 +764,7 @@ const meter=()=>{
   $('shopList').classList.toggle('complete',n===total);
 };
 const drawShop=()=>{
-  $('shopList').innerHTML=shop.map(([g,items],gi)=>`<div class="grp"><h3>${esc(g)}<small></small></h3>${items.map(([n,q],ii)=>{const id=`s${gi}-${ii}`;return`<label class="item${ticks[id]?' done':''}" for="${id}"><input type="checkbox" id="${id}"${ticks[id]?' checked':''}><span>${esc(n)}</span><em>${esc(q)}</em></label>`}).join('')}</div>`).join('');
+  $('shopList').innerHTML=shop.map(([g,items],gi)=>`<div class="grp"><h3>${esc(g)}<small></small></h3>${items.map(([n,q],ii)=>{const id=`s${gi}-${ii}`;return`<label class="item${ticks[id]?' done':''}" for="${id}"><input type="checkbox" id="${id}"${ticks[id]?' checked':''}><span>${esc(n)}</span><em data-o="${esc(q)}" data-m="shop">${esc(scaleText(q,'shop'))}</em></label>`}).join('')}</div>`).join('');
   meter();
 };
 drawShop();
@@ -642,7 +796,32 @@ const drinks=[
 const P={'DIY Waffle Bar':'waffle-bar','Eggnog French Toast Bake':'french-toast','Sausage, Spinach & Gruyère Strata':'strata','Candy Bacon & Sausage Platter':'bacon','Berry Yogurt Parfait Cups':'parfaits','Christmas Grazing Board & Grinch Skewers':'grazing','Donut Christmas Tree':'donut-tree','Santa Hat Flutes':'santa-flutes','Mimosa Bar':'mimosa-bar','Crockpot Hot Chocolate':'hot-chocolate','Crispy Fried Chicken Wings':'wings','Roasted Breakfast Potatoes':'potatoes','Warm Butter Croissants':'croissants','Shrimp & Grits':'shrimp-grits'};
 const pic=r=>P[r.n]?`<img class="ph" src="img/${P[r.n]}.webp" alt="${esc(r.n)}" loading="lazy" decoding="async" width="600" height="220">`:'';
 const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-const card=r=>`<article class="rc"><details><summary>${pic(r)}<div class="pstrip"></div><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="more"><span><span class="o">Show recipe</span><span class="c">Hide recipe</span></span>${plus}</span></summary><div class="body"><h4>Ingredients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></details></article>`;
+/* diet: v vegetarian, vg vegan, gf gluten-free, df dairy-free; a = what it contains */
+const diet={
+ 'DIY Waffle Bar':{d:['v'],a:['dairy','eggs','wheat','hazelnuts (Nutella)']},
+ 'Crispy Fried Chicken Wings':{d:[],a:['dairy','wheat','peanuts if fried in peanut oil']},
+ 'Eggnog French Toast Bake':{d:['v'],a:['dairy','eggs','wheat']},
+ 'Sausage, Spinach & Gruyère Strata':{d:[],a:['dairy','eggs','wheat','pork']},
+ 'Candy Bacon & Sausage Platter':{d:['gf','df'],a:['pork','check sausage labels for gluten']},
+ 'Berry Yogurt Parfait Cups':{d:['v'],a:['dairy','granola may contain nuts and gluten']},
+ 'Christmas Grazing Board & Grinch Skewers':{d:[],a:['dairy','wheat','pork (pepperoni)','Grinch skewers are gluten- and dairy-free']},
+ 'Roasted Breakfast Potatoes':{d:['v','gf'],a:['dairy (butter)']},
+ 'Donut Christmas Tree':{d:['v'],a:['dairy','eggs','wheat']},
+ 'Warm Butter Croissants':{d:['v'],a:['dairy','eggs','wheat']},
+ 'Shrimp & Grits':{d:['gf'],a:['shellfish','dairy']},
+ 'Santa Hat Flutes':{d:['vg','v','gf','df'],a:['alcohol (sparkling cider for zero-proof)']},
+ 'Mimosa Bar':{d:['vg','v','gf','df'],a:['alcohol (sparkling cider for zero-proof)']},
+ 'Crockpot Hot Chocolate':{d:['v','gf'],a:['dairy']}
+};
+const dietName={vg:'Vegan',v:'Vegetarian',gf:'Gluten-free',df:'Dairy-free'};
+const dietRow=dt=>{const chips=dt.d.filter(k=>!(k==='v'&&dt.d.includes('vg'))).map(k=>`<i>${dietName[k]}</i>`).join('');return chips||dt.a.length?`<p class="diet">${chips}${dt.a.length?`<span class="alg">Contains: ${esc(dt.a.join(', '))}</span>`:''}</p>`:''};
+const clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
+const timerize=(step,name)=>esc(step).replace(/(\d+)(?:–(\d+))?\s*(minutes?|min|hours?)\b/g,(m,a,b,u)=>{
+  const secs=+a*(/^h/.test(u)?3600:60);
+  return `<button type="button" class="tmr" data-sec="${secs}" data-name="${esc(name)}" data-what="${m}" aria-label="Start a ${m} timer for ${esc(name)}">${clock}${m}</button>`;
+});
+const isScaledTag=x=>/^(serves|makes|about \d)/i.test(x)&&!/\b(min|minutes?|hours?)\b/i.test(x);
+const card=r=>{const dt=diet[r.n]||{d:[],a:[]};return `<article class="rc" data-d="${dt.d.join(' ')}" data-a="${esc(dt.a.join(' '))}"><details><summary>${pic(r)}<div class="pstrip"></div><h3>${esc(r.n)}</h3><div class="tags">${r.nw?'<span class="new">From your pins</span>':''}${r.mk?`<span class="mk">${esc(r.mk)}</span>`:''}${r.t.map(x=>isScaledTag(x)?`<span data-o="${esc(x)}" data-m="count">${esc(scaleText(x,'count'))}</span>`:`<span>${esc(x)}</span>`).join('')}</div>${dietRow(dt)}<span class="more"><span><span class="o">Show recipe</span><span class="c">Hide recipe</span></span>${plus}</span></summary><div class="body"><h4>Ingredients</h4><ul>${r.i.map(x=>`<li data-o="${esc(x)}">${esc(scaleText(x,'meas'))}</li>`).join('')}</ul><h4>Method</h4><ol>${r.s.map(x=>`<li>${timerize(x,r.n)}</li>`).join('')}</ol></div></details></article>`};
 $('recipeList').innerHTML=recipes.map(card).join('');
 $('drinkList').innerHTML=drinks.map(card).join('');
 const cards=()=>[...document.querySelectorAll('#recipes details')];
@@ -713,6 +892,165 @@ navWrap.addEventListener('scroll',edge,{passive:true});edge();
 const toTopBtn=$('toTop');
 addEventListener('scroll',()=>{toTopBtn.hidden=scrollY<1400},{passive:true});
 toTopBtn.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+/* guest list */
+const gNames=$('gNames');
+gNames.value=gState.names;
+const onNames=()=>{
+  const n=guestNames().length;
+  $('gCount').textContent=n?`${n} ${n===1?'name':'names'} on the list.`:'No names yet.';
+  drawCards();drawSwap();
+};
+gNames.addEventListener('input',()=>{gState.names=gNames.value;store.set('fm-guests',gState);onNames()});
+$('syncSize').addEventListener('click',()=>{const n=guestNames().length;if(n>=2)setGuests(n);else $('gCount').textContent='Add at least 2 names first.'});
+
+/* diet filters */
+const active=new Set();
+const fitsDiet=el=>[...active].every(f=>f==='nf'?!/nut/i.test(el.dataset.a):f==='sf'?!/shellfish/i.test(el.dataset.a):el.dataset.d.split(' ').includes(f));
+document.querySelector('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  const f=b.dataset.f,on=!active.has(f);
+  on?active.add(f):active.delete(f);b.setAttribute('aria-pressed',on);
+  const all=[...document.querySelectorAll('#recipes .rc')];
+  all.forEach(el=>el.classList.toggle('hid',!fitsDiet(el)));
+  const shown=all.filter(el=>!el.classList.contains('hid')).length;
+  $('fMsg').textContent=active.size?`Showing ${shown} of ${all.length} recipes. Check labels on store-bought items, since brands vary.`:'Diet tags are a guide. Check labels on store-bought items, since brands vary.';
+});
+
+/* kitchen timers: stored as end times so they stay right if the phone sleeps */
+let timers=(store.get('fm-timers')||[]).filter(t=>!t.done||Date.now()-t.end<6e5);
+let audio=null,wake=null,tickId=0;
+const motionOK=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const beep=()=>{
+  if(!audio)return;
+  const t0=audio.currentTime;
+  [0,.28,.56].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);o.connect(g).connect(audio.destination);o.start(t0+d);o.stop(t0+d+.24)});
+  navigator.vibrate?.([300,150,300]);
+};
+const keepAwake=async()=>{
+  const need=timers.some(t=>!t.done);
+  try{
+    if(need&&!wake&&'wakeLock'in navigator&&document.visibilityState==='visible'){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}
+    if(!need&&wake){await wake.release();wake=null}
+  }catch(e){}
+};
+document.addEventListener('visibilitychange',keepAwake);
+const mmss=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const saveTimers=()=>store.set('fm-timers',timers);
+const drawTray=()=>{
+  const tray=$('tray');tray.hidden=!timers.length;
+  tray.innerHTML=timers.map(t=>`<div class="tm${t.done?' ring':''}" data-id="${t.id}"><div class="lb"><b>${esc(t.name)}</b><span>${t.done?'Time&apos;s up!':esc(t.what)}</span></div><time>${t.done?'0:00':mmss((t.end-Date.now())/1000)}</time>${t.done?'':'<button type="button" data-act="add" aria-label="Add 1 minute">+1</button>'}<button type="button" class="x" data-act="stop" aria-label="${t.done?'Dismiss':'Cancel'} the ${esc(t.name)} timer">×</button></div>`).join('');
+};
+const tick=()=>{
+  const now=Date.now();let changed=false;
+  timers.forEach(t=>{if(!t.done&&now>=t.end){t.done=true;changed=true;$('tmrLive').textContent=`Time's up: ${t.name}, ${t.what}.`}});
+  if(timers.some(t=>t.done)&&now%4000<1000)beep();
+  if(changed){saveTimers();keepAwake()}
+  drawTray();
+  if(!timers.length){clearInterval(tickId);tickId=0}
+};
+const runTicker=()=>{if(!tickId)tickId=setInterval(tick,1000);tick()};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.tmr');if(!b)return;
+  if(!audio){try{audio=new(window.AudioContext||window.webkitAudioContext)()}catch(err){}}
+  audio?.resume?.();
+  timers.push({id:Date.now(),name:b.dataset.name,what:b.dataset.what,end:Date.now()+b.dataset.sec*1000,done:false});
+  $('tmrLive').textContent=`${b.dataset.what} timer started for ${b.dataset.name}.`;
+  saveTimers();keepAwake();runTicker();
+});
+$('tray').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const id=+b.closest('.tm').dataset.id,t=timers.find(x=>x.id===id);if(!t)return;
+  if(b.dataset.act==='add')t.end+=60000;else timers=timers.filter(x=>x.id!==id);
+  saveTimers();keepAwake();drawTray();
+});
+if(timers.length)runTicker();
+
+/* white elephant */
+let sw=store.get('fm-swap')||null,swHist=[];
+const saveSw=()=>store.set('fm-swap',sw);
+const push=()=>{swHist.push(JSON.stringify(sw));if(swHist.length>60)swHist.shift()};
+const giftOf=p=>sw.gifts.find(g=>g.holder===p);
+const startSwap=()=>{
+  const names=guestNames();if(names.length<2)return;
+  const order=[...names];
+  for(let i=order.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[order[i],order[j]]=[order[j],order[i]]}
+  sw={order,turn:0,actor:order[0],blocked:null,gifts:[],max:+($('swMax')?.value||3),phase:'play',log:[]};
+  swHist=[];saveSw();drawSwap();
+};
+const nextTurn=()=>{
+  sw.blocked=null;sw.turn++;
+  if(sw.turn<sw.order.length){sw.actor=sw.order[sw.turn]}
+  else if(sw.order.length>1&&sw.gifts.some(g=>g.holder!==sw.order[0]&&!g.frozen)){sw.phase='final';sw.actor=sw.order[0]}
+  else sw.phase='done';
+};
+const openGift=desc=>{
+  push();
+  sw.gifts.push({id:sw.gifts.length,desc:desc||`Gift ${sw.gifts.length+1}`,holder:sw.actor,steals:0,frozen:false});
+  sw.log.unshift(`${sw.actor} opened ${desc||'a gift'}.`);
+  nextTurn();saveSw();drawSwap();
+};
+const stealGift=id=>{
+  push();
+  const g=sw.gifts[id],victim=g.holder;
+  g.steals++;if(sw.max&&g.steals>=sw.max)g.frozen=true;
+  if(sw.phase==='final'){
+    const mine=giftOf(sw.actor);if(mine)mine.holder=victim;
+    g.holder=sw.actor;
+    sw.log.unshift(`${sw.actor} swapped for ${g.desc} with ${victim}.`);
+    sw.phase='done';
+  }else{
+    g.holder=sw.actor;
+    sw.log.unshift(`${sw.actor} stole ${g.desc} from ${victim}.${g.frozen?' It’s locked now.':''}`);
+    sw.actor=victim;sw.blocked=id;
+  }
+  saveSw();drawSwap();
+};
+function drawSwap(){
+  const app=$('swapApp'),names=guestNames();
+  if(!sw){
+    app.innerHTML=names.length<2
+      ?`<p class="empty">Add at least 2 names to the <a href="#guests">guest list</a> to start the swap.</p>`
+      :`<div class="headtools"><label class="lbl" for="swMax" style="margin:0">Steals before a gift locks</label><select id="swMax"><option value="2">2</option><option value="3" selected>3</option><option value="0">No limit</option></select></div><p class="small" style="margin-bottom:12px">${names.length} players from the guest list. Number 1 gets a final chance to swap at the end.</p><div class="btns"><button type="button" id="swStart">Draw numbers</button></div>`;
+    $('swStart')?.addEventListener('click',startSwap);
+    return;
+  }
+  const stealable=sw.gifts.filter(g=>g.holder!==sw.actor&&!g.frozen&&g.id!==sw.blocked);
+  let panel;
+  if(sw.phase==='done'){
+    panel=`<div class="upnow"><div class="k2">Swap complete</div><div class="who">Merry Friendsmas!</div><p class="small" style="margin:0">Everyone keeps the gift listed next to their name.</p></div>`;
+  }else{
+    const isVictim=sw.phase==='play'&&sw.actor!==sw.order[sw.turn];
+    panel=`<div class="upnow"><div class="k2">${sw.phase==='final'?'Final turn':isVictim?'Just got robbed':`Turn ${sw.turn+1} of ${sw.order.length}`}</div><div class="who">${esc(sw.actor)}</div>
+    ${sw.phase==='final'?`<p class="small" style="margin:0 0 10px">Swap your gift for any unlocked one, or keep what you have.</p><div class="btns" style="margin-top:0"><button type="button" class="alt" id="swKeep">Keep my gift</button></div>`
+      :`<label class="lbl" for="swDesc">Open a new gift</label><div class="openrow"><input id="swDesc" placeholder="What&apos;s inside?" autocomplete="off" maxlength="60"><button type="button" id="swOpen">Open</button></div>`}
+    ${stealable.length?`<p class="lbl" style="margin:14px 0 0">${sw.phase==='final'?'Or swap for':'Or steal'}</p><div class="steals">${stealable.map(g=>`<button type="button" class="alt" data-steal="${g.id}">${esc(g.desc)} <span style="color:var(--soft)">from ${esc(g.holder)}${sw.max?` · ${sw.max-g.steals} steal${sw.max-g.steals===1?'':'s'} left`:''}</span></button>`).join('')}</div>`:''}
+    </div>`;
+  }
+  const list=`<ol class="order">${sw.order.map((p,i)=>{const g=giftOf(p);return`<li class="${p===sw.actor&&sw.phase!=='done'?'now':''}"><span><b>${i+1}</b>${esc(p)}</span><em>${g?esc(g.desc)+(g.frozen?'<span class="lock">Locked</span>':''):'—'}</em></li>`}).join('')}</ol>`;
+  app.innerHTML=`<div class="sw"><div>${panel}<div class="btns"><button type="button" class="alt" id="swUndo"${swHist.length?'':' disabled'}>Undo</button><button type="button" class="alt" id="swNew">New game</button></div></div><div><h3 class="lbl" style="margin-bottom:4px">Order &amp; gifts</h3>${list}${sw.log.length?`<ul class="swlog">${sw.log.slice(0,8).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>`;
+  $('swOpen')?.addEventListener('click',()=>openGift($('swDesc').value.trim()));
+  $('swDesc')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)openGift(e.target.value.trim())});
+  $('swKeep')?.addEventListener('click',()=>{push();sw.log.unshift(`${sw.actor} kept their gift.`);sw.phase='done';saveSw();drawSwap()});
+  app.querySelectorAll('[data-steal]').forEach(b=>b.addEventListener('click',()=>stealGift(+b.dataset.steal)));
+  $('swUndo').addEventListener('click',()=>{if(swHist.length){sw=JSON.parse(swHist.pop());saveSw();drawSwap()}});
+  $('swNew').addEventListener('click',()=>{if(confirm('Start a new swap? This clears the current game.')){sw=null;swHist=[];saveSw();drawSwap()}});
+}
+
+/* place cards */
+function drawCards(){
+  const names=guestNames(),yr=(partyDay($('fDate')?.value||'')||new Date()).getFullYear();
+  $('pcList').innerHTML=names.length
+    ?names.map(n=>`<div class="pc"><div class="half" aria-hidden="true"><b>${esc(n)}</b><span>Friendsmas ${yr}</span></div><div class="half"><b>${esc(n)}</b><span>Flannel &amp; Friends · ${yr}</span></div></div>`).join('')
+    :`<p class="empty" style="grid-column:1/-1">Add names to the <a href="#guests">guest list</a> and a card appears for each one.</p>`;
+}
+$('printCards').addEventListener('click',()=>{
+  if(!guestNames().length){location.hash='guests';gNames.focus();return}
+  document.body.classList.add('pcprint');window.print();
+});
+addEventListener('afterprint',()=>document.body.classList.remove('pcprint'));
+
+onNames();applyScale();
 }
 </script>
 </body>
