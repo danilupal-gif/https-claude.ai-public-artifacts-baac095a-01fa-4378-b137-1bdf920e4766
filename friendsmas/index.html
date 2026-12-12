@@ -85,6 +85,9 @@ section{margin-top:28px}
 .p1 .sm{font-size:3.4cqw;letter-spacing:.24em;text-transform:uppercase;line-height:1.55}
 .p1 .when{font-size:3.9cqw;letter-spacing:.18em;text-transform:uppercase;margin-top:5cqw;line-height:1.6}
 .p1 .host{font:400 8.4cqw/1.1 "Kaushan Script",cursive;margin:3cqw 0 1cqw}
+.p1 .by{font-size:3cqw;letter-spacing:.28em;text-transform:uppercase;margin-top:4cqw;opacity:.9}
+.p1 .by+.host{margin-top:.5cqw}
+.p1 .by[hidden]{display:none}
 .p1 .addr{white-space:pre-line;font-size:3.6cqw;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
 .p1 .rsvp{font-size:3.3cqw;letter-spacing:.2em;text-transform:uppercase;margin-top:5cqw;line-height:1.55}
 .flake{position:absolute;top:-4%;width:1.4cqw;height:1.4cqw;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
@@ -401,6 +404,7 @@ select{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border:1.5
     <div class="t2 sway"><span class="anim">Friends</span></div>
     <div class="sm">Please join us for a<br>Friendsmas pajama brunch at</div>
     <div class="when"><span id="aDate"></span><br><span id="aTime"></span></div>
+    <div class="by" id="aBy">Hosted by</div>
     <div class="host" id="aHost"></div>
     <div class="addr"><span id="aPlace"></span></div>
     <div class="rsvp">Please RSVP by <span id="aRsvp"></span><br>with one fun fact about you</div>
@@ -695,7 +699,8 @@ const inv=()=>{
   const house=!v.Host?'Our House':/\s(and|&)\s/i.test(v.Host)?v.Host:v.Host+(/s$/i.test(v.Host)?"' House":"'s House");
   $('aDate').textContent=v.Date||'Date to come';
   $('aTime').textContent=v.Time||'Brunch time';
-  $('aHost').textContent=house;
+  $('aBy').hidden=!v.Host;
+  $('aHost').textContent=v.Host||house;
   const pl=(v.Place||'Address to come').replace(', ',',\n');
   $('aPlace').textContent=pl;
   $('aRsvp').textContent=v.Rsvp||'soon';
