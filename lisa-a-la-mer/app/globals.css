@@ -82,6 +82,12 @@ body { background: #0a0e15; overflow-x: clip; }
 .lining { background: linear-gradient(#5e0f1f99, #5e0f1f99), #a3222f url('/textures/silk.webp') center / 140%; background-blend-mode: multiply, soft-light; }
 /* Palm shadows, swaying the way they do on a wall at six in the evening */
 .palm { position: absolute; pointer-events: none; background: url('/textures/palm.webp') top right / contain no-repeat; transform-origin: 100% 0; }
+/* A sun you can hold */
+.sun-range { appearance: none; height: 48px; background: linear-gradient(#f7f3e973, #f7f3e973) center / 100% 1px no-repeat; cursor: grab; touch-action: pan-y; }
+.sun-range::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: radial-gradient(circle, #ffe9cf 0 28%, #ff8a66 62%, #ff6f55); box-shadow: 0 0 26px 8px #ff6f5599; }
+.sun-range::-moz-range-thumb { width: 34px; height: 34px; border-radius: 50%; border: 0; background: radial-gradient(circle, #ffe9cf 0 28%, #ff8a66 62%, #ff6f55); box-shadow: 0 0 26px 8px #ff6f5599; }
+.sun-range:active { cursor: grabbing; }
+.foil { opacity: var(--foil, 0); transition: opacity .35s; mix-blend-mode: soft-light; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #fff 0, #ffd9a0 14%, #ff8e7600 46%), linear-gradient(115deg, #0000 30%, #fff8 48%, #0000 62%) var(--x, 50%) 0 / 260% 100%; }
 .wax { background: radial-gradient(circle at 34% 28%, #ecd5a8 0%, #c5a572 38%, #98753d 78%, #7a5a2a 100%); box-shadow: 0 6px 14px #101b2459, inset 0 0 0 7px #a9854a66, inset 0 2px 5px #fff6; }
 
 /* Entrances run on scroll position in CSS, so nothing is ever hidden if scripts fail. */

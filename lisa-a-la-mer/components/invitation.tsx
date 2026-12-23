@@ -10,6 +10,9 @@ import { Forecast } from './forecast'
 import { Rsvp } from './rsvp'
 import { Gallery, Letters, Songs } from './social'
 import { StyleEdit } from './style-edit'
+import { DaySlider } from './day-slider'
+import { RippleImage } from './ripple'
+import { Tilt } from './tilt'
 import { Water } from './water'
 
 const Section = ({ id, tone, children, className = '' }: { id?: string; tone: string; children: ReactNode; className?: string }) => (
@@ -18,8 +21,8 @@ const Section = ({ id, tone, children, className = '' }: { id?: string; tone: st
 /** Biscayne Bay, imagined: an original rendering, not a photograph of a real place or view. */
 const Scene = ({ time, children }: { time: 'dusk' | 'night'; children: ReactNode }) => (
   <div className="relative h-[88svh] min-h-[34rem] overflow-hidden bg-ink text-ivory">
-    <img src={`/textures/miami-${time}.webp`} alt="" loading="lazy" className="slow-zoom absolute inset-0 h-full w-full object-cover object-[28%_50%] lg:object-[50%_30%]" />
-    <div className="absolute inset-0 bg-[linear-gradient(180deg,#0a0e15_0%,#0a0e1500_24%,#0a0e1500_42%,#0a0e15a6_72%,#0a0e15_100%)]" />
+    <RippleImage src={`/textures/miami-${time}.webp`} className="object-[28%_50%] lg:object-[50%_30%]" />
+    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#0a0e15_0%,#0a0e1500_24%,#0a0e1500_42%,#0a0e15a6_72%,#0a0e15_100%)]" />
     <div className="shell absolute inset-x-0 bottom-14 md:bottom-20">{children}</div>
   </div>
 )
@@ -98,6 +101,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
             <span className="block italic lg:pl-[9%]">Gold on your wrist.</span>
             <span className="block">Nowhere else to be.</span>
           </p>
+          <p className="mt-6 text-ivory/80">Touch the water.</p>
         </Scene>
 
         {after && gallery}
@@ -145,6 +149,8 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
           </div>
         </div>
         </section>
+
+        {!after && <DaySlider arrival={d.arrival} departure={d.departure} returns={d.return} sunset={weather.sunset} byob={!!d.drinks} dining={!!d.dining} />}
 
         {/* ── Table & toast ── */}
         {(d.dining || d.drinks) && (
@@ -240,7 +246,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
                   <a className="btn btn-quiet" href="/api/pass/pdf?save" download>Save as PDF</a>
                 </div>
               </div>
-              <img src="/api/pass/png" width={1080} height={1920} loading="lazy" alt={`Boarding pass for ${d.guest.name}. ${d.date}. Arrive ${d.arrival} sharp, depart ${d.departure}, return ${d.return}. Confirmation ${d.guest.confirmation}.`} className="rise mx-auto h-auto w-full max-w-[23rem] shadow-[0_40px_90px_-20px_#0009]" />
+              <Tilt className="rise mx-auto w-full max-w-[23rem]"><img src="/api/pass/png" width={1080} height={1920} loading="lazy" alt={`Boarding pass for ${d.guest.name}. ${d.date}. Arrive ${d.arrival} sharp, depart ${d.departure}, return ${d.return}. Confirmation ${d.guest.confirmation}.`} className="h-auto w-full shadow-[0_40px_90px_-20px_#0009]" /></Tilt>
             </div>
           </section>
         )}
