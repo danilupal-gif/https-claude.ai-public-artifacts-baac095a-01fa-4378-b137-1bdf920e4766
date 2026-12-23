@@ -44,7 +44,7 @@ export default async function Dashboard() {
   }))
   const messaging = emailReady() || smsReady()
   const toDo = [
-    !row.date_confirmed && 'Confirm the date (January 10 on the booking, January 9 in the first plans)',
+    !row.date_confirmed && 'Confirm the date',
     !site.hero && 'Upload Lisa’s portrait', !site.yacht && 'Upload the yacht photo',
     !row.slip && 'Dock or slip number', !row.parking && 'Parking instructions', !row.dress_code && 'Official dress code',
     !(row.contact_phone || row.contact_email) && 'A host contact for guests',
@@ -72,7 +72,7 @@ export default async function Dashboard() {
           {!row.date_confirmed && (
             <div className="border-2 border-accent bg-field p-6">
               <h2 className="title">Please confirm the date before anyone sees this</h2>
-              <p className="mt-2 max-w-3xl leading-relaxed">The yacht booking says <strong>{row.event_date ? longDate(row.event_date) : 'no date set yet'}</strong>, but the original plan was January 9. Check with Captain Nate and Lisa, then confirm. The invitation stays offline until you do.</p>
+              <p className="mt-2 max-w-3xl leading-relaxed">The invitation is set for <strong>{row.event_date ? longDate(row.event_date) : 'no date set yet'}</strong>. Check it against the yacht booking, then confirm. The invitation stays offline until you do.</p>
               {row.event_date && <div className="mt-4"><Act run={setFlag.bind(null, 'date_confirmed', true)} className="btn !min-h-11">{longDate(row.event_date, { year: false })} is right</Act></div>}
             </div>
           )}
@@ -85,7 +85,7 @@ export default async function Dashboard() {
             {([['Invited', guests.length], ['Confirmed', n('confirmed')], ['Need approval', n('requested')], ['No reply yet', n('pending')], ['Can’t make it', n('declined', 'not_approved')], ['Waitlist', n('waitlisted')]] as const).map(([k, v]) => <div key={k} className="border-b border-r border-rule p-4 sm:p-5"><dt className="text-sm text-muted">{k}</dt><dd className="font-display text-5xl">{v}</dd></div>)}
           </dl>
           <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="title !text-xl">{seatsLeft} guest {seatsLeft === 1 ? 'seat' : 'seats'} open</p><p className="text-sm text-muted">{row.passenger_limit} on board: {row.reserved_spots} set aside for Lisa and crew, {n('confirmed')} confirmed, {n('requested')} held for approval</p></div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="title !text-xl">{seatsLeft} guest {seatsLeft === 1 ? 'seat' : 'seats'} open</p><p className="text-sm text-muted">{row.passenger_limit} on board: {row.reserved_spots} set aside for Lisa, {n('confirmed')} confirmed, {n('requested')} held for approval</p></div>
             <div className="mt-3 flex h-4 gap-1" role="img" aria-label={`${n('confirmed')} confirmed and ${n('requested')} held of ${guestSeats} guest seats`}>
               {Array.from({ length: row.passenger_limit }, (_, i) => <span key={i} className={`flex-1 ${i < row.reserved_spots ? 'bg-navy' : i < row.reserved_spots + n('confirmed') ? 'bg-ocean' : i < row.passenger_limit - seatsLeft ? 'bg-gold' : 'border border-rule bg-field'}`} />)}
             </div>
@@ -107,8 +107,8 @@ export default async function Dashboard() {
               <Field name="arrival_time" type="time" label="Guests arrive" value={row.arrival_time?.slice(0, 5)} required /><Field name="departure_time" type="time" label="Yacht departs" value={row.departure_time?.slice(0, 5)} required /><Field name="return_time" type="time" label="Yacht returns" value={row.return_time?.slice(0, 5)} required />
             </div><p className="mt-3 text-sm text-muted">All times are Miami time.</p></SaveForm></Card>
             <Card title="Passenger limit"><SaveForm action={saveSection.bind(null, 'capacity')}><div className="space-y-4">
-              <Field name="passenger_limit" type="number" min={1} max={200} label="Captain-approved limit" value={row.passenger_limit} hint="The booking lists 13 people. Ask Captain Nate whether that counts him." required />
-              <Field name="reserved_spots" type="number" min={0} max={50} label="Seats set aside" value={row.reserved_spots} hint="Lisa is 1. Add 1 for the captain if he counts toward the limit." required />
+              <Field name="passenger_limit" type="number" min={1} max={200} label="Captain-approved limit" value={row.passenger_limit} hint="Everyone who counts toward the yacht’s capacity, Lisa included." required />
+              <Field name="reserved_spots" type="number" min={0} max={50} label="Seats set aside" value={row.reserved_spots} hint="Lisa’s own seat. Raise it only to hold more places back." required />
               <label className="flex min-h-11 items-center gap-3"><input type="checkbox" name="auto_approve" defaultChecked={row.auto_approve} className="h-5 w-5 accent-ocean" />Confirm RSVPs automatically while seats last</label>
             </div></SaveForm></Card>
             <Card title="Location"><SaveForm action={saveSection.bind(null, 'location')}><div className="space-y-4">
