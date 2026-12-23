@@ -43,7 +43,7 @@ export function fill(template: string, e: ReadyEvent, extra: Record<string, stri
   const vars: Record<string, string> = {
     arrival: clock(e.arrival_time), departure: clock(e.departure_time), return: clock(e.return_time),
     date: longDate(e.event_date, { year: false }), deadline: longDate(e.rsvp_deadline, { weekday: false, year: false }),
-    address: address(e), ...extra,
+    address: address(e).replace(/, Florida (?=\d)/, ', FL '), ...extra,
   }
   return template.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m)
 }

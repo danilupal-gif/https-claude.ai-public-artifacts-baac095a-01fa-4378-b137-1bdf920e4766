@@ -308,10 +308,10 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         {/* ── FAQ ── */}
         <Section id="faq" tone="night">
           <div className="split grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-            <h2 className="display">Before You Board</h2>
+            <div><p className="mb-4 text-sm tracking-[0.14em] text-accent">BEFORE YOU BOARD</p><h2 className="display">Good to know.</h2></div>
             <div className="border-t border-rule">
               {d.faqs.map((f) => (
-                <details key={f.key} className="group border-b border-rule" open={f.key === 'late'}>
+                <details key={f.key} className="group border-b border-rule">
                   <summary className="title flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden className="font-sans text-2xl text-accent transition-transform duration-300 group-open:rotate-45">+</span></summary>
                   <p className="lede whitespace-pre-line pb-7">{f.a}</p>
                 </details>

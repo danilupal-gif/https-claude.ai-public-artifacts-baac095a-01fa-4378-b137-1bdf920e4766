@@ -397,19 +397,18 @@ on conflict (id) do update set public = false, file_size_limit = excluded.file_s
 -- ───────────────────────── starting content ─────────────────────────
 
 insert into public.faqs (key, sort, question, answer) values
-  ('arrive', 1, 'What time should I arrive?', '{arrival} SHARP, at the dock. That is thirty minutes before we leave, and it is the time that matters.'),
-  ('late', 2, 'What happens if I’m late?', 'The yacht departs at {departure} and will not wait. Late guests can’t be accommodated, so please be at the dock by {arrival}.'),
-  ('where', 3, 'Where do we meet?', 'At the dock: {address}. Give yourself extra time for traffic, parking and finding us.'),
-  ('park', 4, 'Where should I park?', null),
-  ('wear', 5, 'What should I wear?', null),
-  ('shoes', 6, 'What shoes are appropriate?', null),
-  ('plus_one', 7, 'Can I bring a guest?', 'Space on board is limited, so your invitation is for you alone. Plus-ones need to be approved by the host.'),
-  ('food', 8, 'Will food and drinks be provided?', 'We’ll dock at a restaurant during the voyage to eat together. Order whatever you like, with each guest looking after their own meal. Drinks on board are BYOB.'),
-  ('byob', 9, 'Can I bring my own drinks?', 'Please do. The yacht is BYOB, so bring your favorite bottle and enough to enjoy for the afternoon.'),
-  ('weather', 10, 'What happens if the weather changes?', 'The captain decides whether conditions are safe for boating. Check the forecast on this page as the day gets closer.'),
+  ('arrive', 1, 'What time should I arrive?', '{arrival} sharp at the dock. The yacht departs promptly at {departure}.'),
+  ('late', 2, 'What if I’m late?', 'The yacht will leave without late guests. Please allow extra time to locate the dock.'),
+  ('plus_one', 3, 'Can I bring someone?', 'No unapproved plus-ones. Please check with the host.'),
+  ('where', 4, 'Where do we meet?', '{address}. Meet at the dock.'),
+  ('food', 5, 'Will food and drinks be provided?', 'Our celebration is BYOB, so please bring your favorite beverages. We’ll dock at a restaurant during the voyage, where each guest will be responsible for their own meal.'),
+  ('gift', 6, 'Are gifts required?', 'Not at all! Your presence means the most.'),
+  ('weather', 7, 'What if the weather changes?', 'Follow any updates from the host and captain. The captain makes the final boating decision.'),
+  ('park', 8, 'Where should I park?', null),
+  ('wear', 9, 'What should I wear?', null),
+  ('shoes', 10, 'What shoes are appropriate?', null),
   ('seasick', 11, 'What if I get seasick?', null),
-  ('gift', 12, 'Can I bring a birthday gift?', 'Your presence is the greatest gift. If you’d like to do a little extra, see “Spoil the Birthday Girl.” It is entirely optional.'),
-  ('contact', 13, 'Who should I contact with questions?', null);
+  ('contact', 12, 'Who should I contact with questions?', null);
 
 insert into public.reminders (kind, subject, body) values
   ('rsvp_soon', 'Lisa is saving you a spot', 'Hi {name}, there’s still time to RSVP for Lisa à la Mer. Kindly reply by {deadline}: {link}'),

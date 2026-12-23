@@ -62,7 +62,7 @@ export default async function Dashboard() {
           <div className="ml-auto flex flex-wrap gap-5 text-sm font-semibold"><a className="link py-3" href="/preview">Preview</a><a className="link py-3" href="/host/keepsake">Lisa’s letters</a><form action={signOut}><button className="link py-3">Sign out</button></form></div>
         </div>
         <nav aria-label="Dashboard" className="shell flex gap-6 overflow-x-auto border-t border-rule text-sm font-semibold">
-          {[['guests', 'Guests'], ['event', 'Event'], ['photos', 'Photos'], ['gifts', 'Gifts'], ['faq', 'FAQ'], ['reminders', 'Reminders'], ['graphics', 'Graphics'], ['songs', 'Songs'], ['letters', 'Letters'], ['gallery', 'Gallery']].map(([h, l]) => <a key={h} href={`#${h}`} className="whitespace-nowrap py-3.5 hover:text-accent">{l}</a>)}
+          {[['guests', 'Guests'], ['event', 'Event'], ['photos', 'Photos'], ['gifts', 'Gifts'], ['faq', 'Good to know'], ['reminders', 'Reminders'], ['graphics', 'Graphics'], ['songs', 'Songs'], ['letters', 'Letters'], ['gallery', 'Gallery']].map(([h, l]) => <a key={h} href={`#${h}`} className="whitespace-nowrap py-3.5 hover:text-accent">{l}</a>)}
         </nav>
       </header>
 
@@ -149,7 +149,7 @@ export default async function Dashboard() {
           </div>
         </Panel>
 
-        <Panel id="faq" title="Before You Board" intro="Questions without an answer stay hidden. {arrival}, {departure} and {address} fill themselves in.">
+        <Panel id="faq" title="Good to Know" intro="Questions without an answer stay hidden. {arrival}, {departure} and {address} fill themselves in.">
           <div className="grid items-start gap-4 lg:grid-cols-2">{faqs.map((f) => <div key={f.key} className="border border-rule bg-field p-5"><p className="font-semibold">{f.question} {!f.answer && <span className="font-normal text-accent">Hidden</span>}</p>{e && f.answer?.includes('{') && <p className="mt-1 text-sm text-muted">{fill(f.answer, e)}</p>}<SaveForm action={saveFaq.bind(null, f.key)}><label className="sr-only" htmlFor={`q-${f.key}`}>Answer</label><textarea id={`q-${f.key}`} name="answer" rows={3} defaultValue={f.answer ?? ''} className="field mt-3 !min-h-0" /></SaveForm></div>)}</div>
         </Panel>
 
