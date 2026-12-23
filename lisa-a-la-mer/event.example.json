@@ -1,0 +1,5 @@
+{
+  "event_date": "2030-01-31", "arrival_time": "12:00", "departure_time": "12:30", "return_time": "17:00", "rsvp_deadline": "2030-01-20",
+  "passenger_limit": 10, "reserved_spots": 1, "address_line1": "Street address", "address_line2": "City, State ZIP", "latitude": 25.7, "longitude": -80.2,
+  "yacht_name": "Yacht", "captain_name": "Captain", "yacht_features": ["Confirmed feature"]
+}

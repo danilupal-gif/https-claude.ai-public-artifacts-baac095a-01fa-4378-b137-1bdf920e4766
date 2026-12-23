@@ -1,0 +1,9 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.vercel
+# Lisa's photos, the dock address and event specifics. This repo is public.
+private/
+deliverables/

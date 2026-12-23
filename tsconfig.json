@@ -38,6 +38,7 @@
   "exclude": [
     "node_modules",
     "consulting-chief-of-staff",
-    "deep-reset-chief-of-staff"
+    "deep-reset-chief-of-staff",
+    "lisa-a-la-mer"
   ]
 }
