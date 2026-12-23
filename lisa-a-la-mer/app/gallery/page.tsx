@@ -10,7 +10,7 @@ export default async function GalleryPage() {
   if (!v?.guest) redirect('/')
   const d = await loadInvitation(v.event, v.guest)
   return (
-    <main className="tone-dusk min-h-dvh py-10">
+    <main className="tone-night min-h-dvh py-10">
       <div className="shell">
         <Link href="/" className="link inline-flex min-h-11 items-center text-sm font-semibold">Back to the invitation</Link>
         <h1 className="display mb-10 mt-6">Paparazzi at Sea</h1>

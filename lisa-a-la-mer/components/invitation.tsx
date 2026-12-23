@@ -15,13 +15,16 @@ import { Water } from './water'
 const Section = ({ id, tone, children, className = '' }: { id?: string; tone: string; children: ReactNode; className?: string }) => (
   <section id={id} className={`section tone-${tone} ${className}`}><div className="shell relative">{children}</div></section>
 )
-const Horizon = ({ time, children }: { time: 'golden' | 'dusk'; children?: ReactNode }) => (
-  <div className="relative h-[62svh] overflow-hidden">
-    <img src={`/textures/ocean-${time}.webp`} alt="" loading="lazy" className="drift absolute inset-0 h-full w-full object-cover" />
-    <div className={`absolute inset-0 ${time === 'golden' ? 'bg-gradient-to-t from-navy/70 via-navy/5 to-transparent' : 'bg-gradient-to-t from-navy to-transparent'}`} />
-    {children && <div className="shell absolute inset-x-0 bottom-12 text-ivory md:bottom-16">{children}</div>}
+/** Biscayne Bay, imagined: an original rendering, not a photograph of a real place or view. */
+const Scene = ({ time, children }: { time: 'dusk' | 'night'; children: ReactNode }) => (
+  <div className="relative h-[88svh] min-h-[34rem] overflow-hidden bg-ink text-ivory">
+    <img src={`/textures/miami-${time}.webp`} alt="" loading="lazy" className="slow-zoom absolute inset-0 h-full w-full object-cover object-[28%_50%] lg:object-[50%_30%]" />
+    <div className="absolute inset-0 bg-[linear-gradient(180deg,#0a0e15_0%,#0a0e1500_24%,#0a0e1500_42%,#0a0e15a6_72%,#0a0e15_100%)]" />
+    <div className="shell absolute inset-x-0 bottom-14 md:bottom-20">{children}</div>
   </div>
 )
+const CLOSE_UP = { width: '260%', left: '-27%', top: '-86%' }
+const Palm = ({ className = '' }: { className?: string }) => <div aria-hidden className={`palm right-0 top-0 aspect-square w-[min(120vw,64rem)] ${className}`} />
 
 export function Invitation({ d, weather, preview = false }: { d: InvitationData; weather: Weather; preview?: boolean }) {
   const after = d.phase === 'after'
@@ -30,7 +33,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
   const rsvpHref = d.guest?.status === 'confirmed' ? '#pass' : '#rsvp'
 
   const gallery = (
-    <Section id="gallery" tone="dusk">
+    <Section id="gallery" tone="night">
       <h2 className="display">{after ? 'The Album' : 'Paparazzi at Sea'}</h2>
       <p className="lede mb-10 mt-6">{after ? 'The light, the laughs, the looks. Everything we caught, all in one place.' : 'Everyone’s a photographer today. Share your best shots and we’ll turn them into an album for Lisa. Only invited guests can see them.'}</p>
       <Gallery items={d.gallery} open={d.galleryOpen} after={after} preview={preview} arrival={d.arrival} />
@@ -43,17 +46,17 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
       <Header from={d.arrival.replace(' PM', '').replace(' AM', '')} to={d.return.replace(' PM', '').replace(' AM', '')} music={d.photos.music} />
       <main>
         {/* ── Hero ── */}
-        <section id="top" className="tone-ocean relative overflow-hidden lg:grid lg:min-h-svh lg:grid-cols-[1fr_minmax(0,46vw)]">
+        <section id="top" className="tone-night relative overflow-hidden lg:grid lg:min-h-svh lg:grid-cols-[1fr_minmax(0,46vw)]">
           <div className="relative h-svh min-h-[40rem] lg:order-2 lg:h-auto">
             <picture>
               {d.photos.hero
                 ? <img src={`${d.photos.hero}&w=1200`} srcSet={[828, 1200, 1600].map((w) => `${d.photos.hero}&w=${w} ${w}w`).join(', ')} sizes="(min-width: 1024px) 46vw, 80vh" alt="Lisa reclining on the net of a yacht in seafoam linen and a silk headscarf, holding a glass, deep blue sea behind her" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[74%_50%] lg:object-[60%_30%]" />
-                : <img src="/textures/ocean-noon.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />}
+                : <img src="/textures/miami-dusk.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />}
             </picture>
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,#073f5899_0%,#073f5822_24%,transparent_40%,transparent_48%,#101b24b3_66%,#101b24f2_90%,#101b24_100%)] lg:bg-[linear-gradient(90deg,#073f58_0%,transparent_14%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,#0a0e15a6_0%,#0a0e1526_24%,transparent_38%,transparent_50%,#0a0e15b8_68%,#0a0e15f5_90%,#0a0e15_100%)] lg:bg-[linear-gradient(90deg,#0a0e15_0%,transparent_22%),linear-gradient(0deg,#0a0e15_0%,transparent_20%)]" />
           </div>
           <div className="pointer-events-none absolute inset-0 flex flex-col justify-between pb-9 pt-[4.5rem] lg:pointer-events-auto lg:relative lg:order-1 lg:justify-center lg:gap-10 lg:py-24 lg:pl-[max(4rem,calc((100vw-1240px)/2+4rem))] lg:pr-10">
-            <Water className="hidden opacity-20 lg:block" />
+            <Water className="hidden opacity-20 lg:block" color={[1, 0.44, 0.33]} />
             <h1 className="relative z-10 px-5 text-center font-display leading-[0.82] lg:px-0 lg:text-left">
               <span className="block text-[min(32vw,15svh)] tracking-[0.02em] lg:text-[17.5vw] lg:tracking-[-0.01em]">LISA</span>
               <span className="sr-only italic lg:not-sr-only lg:mt-[0.3em] lg:block lg:text-[6.4vw]">à la Mer</span>
@@ -63,38 +66,56 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
               <p className="mt-3 font-display text-xl lg:mt-0 lg:text-3xl lg:italic">A Capricorn Affair at Sea</p>
               <p className="mt-2 text-[1.0625rem] font-semibold">{d.date}<span className="hidden sm:inline">, </span><br className="sm:hidden" />Miami, Florida</p>
               <p className="mt-1 text-ivory/85"><HeroCountdown arrival={d.arrivalIso} /></p>
-              {!after && <a href={rsvpHref} className="btn mt-5 min-w-52 !border-gold !bg-gold !text-navy hover:!border-ivory hover:!bg-ivory">{rsvpLabel}</a>}
+              {!after && <a href={rsvpHref} className="btn btn-heat mt-5 min-w-52">{rsvpLabel}</a>}
             </div>
           </div>
         </section>
 
-        {d.announcement && <aside aria-label="Announcement" className="bg-gold py-4 text-navy"><p className="shell text-center font-semibold">{d.announcement}</p></aside>}
+        {d.announcement && <aside aria-label="Announcement" className="bg-heat py-4 text-[#1b080d]"><p className="shell text-center font-semibold">{d.announcement}</p></aside>}
 
-        <Section tone="day">
-          <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-            <p className="font-display text-[clamp(2.1rem,5.2vw,4.25rem)] leading-[1.08] tracking-[-0.01em] text-balance">The ocean is calling, the champagne is chilling, and Capricorn season isn’t over just yet.</p>
-            <div className="lg:pt-3">
-              {first && <p className="title mb-4 italic">{first},</p>}
-              <p className="lede">Join me for an intimate birthday celebration on the waters of Miami. Five hours of sunshine, beautiful views, good music, great company, and unforgettable memories as we celebrate another year of life in true Capricorn style.</p>
-              <p className="mt-6 font-sign text-7xl leading-none text-ocean">Lisa</p>
+        <section className="section tone-night overflow-hidden">
+          <div className="shell relative grid gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-24">
+            <div>
+              <p className="font-display text-[clamp(2.5rem,6.4vw,5.5rem)] leading-[1.02] tracking-[-0.02em] text-balance">The ocean is calling, the champagne is chilling, and <em className="text-accent">Capricorn season</em> isn’t over just yet.</p>
+              <div className="mt-12 lg:ml-[18%]">
+                {first && <p className="title mb-4 italic">{first},</p>}
+                <p className="lede">Join me for an intimate birthday celebration on the waters of Miami. Five hours of sunshine, beautiful views, good music, great company, and unforgettable memories as we celebrate another year of life in true Capricorn style.</p>
+                <p className="mt-7 font-sign text-8xl leading-none text-accent">Lisa</p>
+              </div>
             </div>
+            {d.photos.hero && (
+              <figure className="relative ml-auto aspect-[4/5] w-[78%] self-end overflow-hidden lg:w-full">
+                {/* a closer crop of the same photograph, untouched */}
+                <img src={`${d.photos.hero}&w=1600`} alt="Close on Lisa’s hand raising a dark goblet above the water" loading="lazy" className="absolute max-w-none" style={CLOSE_UP} />
+              </figure>
+            )}
           </div>
-        </Section>
+        </section>
+
+        <Scene time="dusk">
+          <p className="whitespace-nowrap font-display text-[clamp(1.9rem,9.6vw,5rem)] leading-[1.02] tracking-[-0.025em] lg:text-[min(7.4vw,7.25rem)] lg:leading-[0.96]">
+            <span className="block">Salt on your skin.</span>
+            <span className="block italic lg:pl-[9%]">Gold on your wrist.</span>
+            <span className="block">Nowhere else to be.</span>
+          </p>
+        </Scene>
 
         {after && gallery}
 
         {/* ── Countdown ── */}
         {!after && (
-          <section className="section tone-ocean overflow-hidden">
-            <Water className="opacity-30" />
+          <section className="section tone-lagoon overflow-hidden">
+            <Water className="opacity-35" color={[1, 0.5, 0.38]} />
             <div className="shell relative"><Countdown arrival={d.arrivalIso} departure={d.departureIso} returns={d.returnIso} arrivalLabel={d.arrival} departureLabel={d.departure} date={d.dateNoYear} /></div>
           </section>
         )}
 
         {/* ── Voyage ── */}
-        <Section id="voyage" tone="day">
+        <section id="voyage" className="section tone-heat overflow-hidden">
+          <Palm className="opacity-[.28]" />
+          <div className="shell relative">
           <h2 className="sr-only">The Voyage</h2>
-          <div className="rise">
+          <div>
             <p className="title italic text-accent">Be at the dock by</p>
             <p className="mt-5 flex flex-wrap items-end gap-x-7 gap-y-4 font-display leading-[0.82]">
               <span className="text-[clamp(7rem,35vw,10rem)] tracking-[-0.045em] lg:text-[min(27vw,21.5rem)]">{d.arrival.split(' ')[0]}</span>
@@ -121,11 +142,12 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
               ))}
             </ol>
           </div>
-        </Section>
+        </div>
+        </section>
 
         {/* ── Table & toast ── */}
         {(d.dining || d.drinks) && (
-          <Section id="table" tone="sand">
+          <Section id="table" tone="wine">
             <h2 className="display">The Table &amp; the Toast</h2>
             <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-20">
               {d.drinks && <div className="rise border-t-2 border-fg pt-6"><h3 className="title !text-[clamp(1.9rem,4vw,2.75rem)] italic">Bring your bottle</h3><p className="lede mt-4">{d.drinks}</p></div>}
@@ -135,7 +157,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         )}
 
         {/* ── Dock ── */}
-        <Section id="dock" tone="sea">
+        <Section id="dock" tone="night">
           <div className="split grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <div>
               <h2 className="display">Meet Us at the Dock</h2>
@@ -160,18 +182,18 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
                 </div>
               </div>
             </div>
-            <iframe title={`Map of ${d.addressLine}`} src={d.mapEmbed} loading="lazy" referrerPolicy="no-referrer" allowFullScreen className="h-[26rem] w-full border-0 bg-field lg:h-full lg:min-h-[36rem]" />
+            <iframe title={`Map of ${d.addressLine}`} src={d.mapEmbed} loading="lazy" referrerPolicy="no-referrer" allowFullScreen className="h-[26rem] w-full border-0 bg-[#ece7e2] [filter:invert(.91)_hue-rotate(180deg)_saturate(.65)] lg:h-full lg:min-h-[36rem]" />
           </div>
         </Section>
 
         {/* ── Yacht ── */}
-        <section id="yacht" className="section tone-ocean overflow-hidden">
+        <section id="yacht" className="section tone-lagoon overflow-hidden">
           <div className="shell">
             <h2 className="display">Your Yacht for the Day</h2>
             <div className="mt-12 grid items-end gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
               {d.photos.yacht
                 ? <figure><img src={`${d.photos.yacht}&w=1200`} alt={`The ${d.yacht ?? 'yacht'} reserved for the day, under way in blue water`} loading="lazy" className="aspect-[3/2] w-full max-w-[42rem] object-cover" /><figcaption className="mt-3 text-sm text-muted">The actual yacht we’ve reserved</figcaption></figure>
-                : <div className="relative aspect-[3/2] overflow-hidden"><Water className="opacity-40" /></div>}
+                : <div className="relative aspect-[3/2] overflow-hidden"><Water className="opacity-40" color={[1, 0.5, 0.38]} /></div>}
               <div>
                 {d.yacht && <p className="font-display text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.98]">{d.yacht}</p>}
                 <ul className="mt-7">
@@ -182,30 +204,30 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
           </div>
         </section>
 
-        {!after && <Section id="forecast" tone="day"><Forecast initial={weather} date={d.dateNoYear} window={`${d.arrival} to ${d.return}`} note={d.weatherNote} /></Section>}
+        {!after && <Section id="forecast" tone="night"><Forecast initial={weather} date={d.dateNoYear} window={`${d.arrival} to ${d.return}`} note={d.weatherNote} /></Section>}
 
-        {!after && <Section id="style" tone="sand"><StyleEdit dressCode={d.dressCode} photos={d.photos.style} /></Section>}
+        {!after && <section id="style" className="section tone-wine overflow-hidden"><Palm className="opacity-40" /><div className="shell relative"><StyleEdit dressCode={d.dressCode} photos={d.photos.style} /></div></section>}
 
-        <Horizon time="golden"><p className="max-w-3xl font-display text-[clamp(2rem,5vw,3.75rem)] italic leading-[1.05]">Born on Christmas. Celebrated in Paradise.</p></Horizon>
+        <Scene time="night"><p className="max-w-4xl font-display text-[clamp(2.75rem,8vw,6.5rem)] italic leading-[0.98] tracking-[-0.02em]">Born on Christmas. Celebrated in Paradise.</p></Scene>
 
         {/* ── RSVP ── */}
         {!after && (
-          <Section id="rsvp" tone="day">
+          <Section id="rsvp" tone="night">
             <div className="split grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
               <div>
                 <h2 className="display">Your presence is requested.</h2>
                 <p className="title mt-6 italic text-accent">Kindly RSVP by {d.deadline}.</p>
                 <Constellation className="mt-10 hidden w-4/5 text-accent lg:block" title="The constellation Capricornus" />
               </div>
-              <Rsvp guest={d.guest} deadline={d.deadline} open={d.rsvpOpen} full={d.boatFull} contact={d.contact} preview={preview} />
+              <div className="tone-day paper self-start p-6 shadow-[0_40px_120px_-30px_#ff6f5566] sm:p-10"><Rsvp guest={d.guest} deadline={d.deadline} open={d.rsvpOpen} full={d.boatFull} contact={d.contact} preview={preview} /></div>
             </div>
           </Section>
         )}
 
         {/* ── Boarding pass ── */}
         {d.guest?.status === 'confirmed' && (
-          <section id="pass" className="section tone-ocean overflow-hidden">
-            <Water className="opacity-25" />
+          <section id="pass" className="section tone-lagoon overflow-hidden">
+            <Water className="opacity-30" color={[1, 0.5, 0.38]} />
             <div className="split shell relative grid items-center gap-12 lg:grid-cols-2">
               <div>
                 <h2 className="display">Your VIP Boarding Pass</h2>
@@ -222,7 +244,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         )}
 
         {/* ── Gifts ── */}
-        <Section id="gifts" tone="sand">
+        <Section id="gifts" tone="wine">
           <div className="split grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <div>
               <h2 className="display">Spoil the Birthday Girl</h2>
@@ -251,7 +273,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         </Section>
 
         {/* ── Music ── */}
-        <Section id="music" tone="ocean">
+        <Section id="music" tone="lagoon">
           <div className="split grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div>
               <h2 className="display"><span className="block">Good Music.</span> <span className="block">Good Energy.</span> <span className="block">Good Company.</span></h2>
@@ -261,10 +283,8 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
           </div>
         </Section>
 
-        <Horizon time="dusk" />
-
         {/* ── Letters ── */}
-        <Section id="letters" tone="dusk" className="!pt-10">
+        <Section id="letters" tone="night">
           <div className="split grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <div>
               <h2 className="display">Love Letters to Lisa</h2>
@@ -278,7 +298,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         {!after && gallery}
 
         {/* ── FAQ ── */}
-        <Section id="faq" tone="dusk">
+        <Section id="faq" tone="night">
           <div className="split grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
             <h2 className="display">Before You Board</h2>
             <div className="border-t border-rule">
@@ -293,7 +313,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         </Section>
       </main>
 
-      <footer className="tone-dusk relative overflow-hidden pb-32 pt-10 text-center md:pb-20">
+      <footer className="tone-night relative overflow-hidden pb-32 pt-10 text-center md:pb-20">
         <div className="shell">
           <Constellation className="mx-auto w-full max-w-lg text-accent" title="The constellation Capricornus" />
           <p className="mt-4 font-display text-2xl italic">Lisa à la Mer</p>

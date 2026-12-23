@@ -3,16 +3,16 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState, type ReactNode } from 'react'
 
-const DYES = [['Seafoam', '#cfe0c6'], ['Pearl', '#f3ecdc'], ['Champagne', '#d6bb8c'], ['Ocean', '#1c5a74'], ['Midnight', '#22313d']] as const
+const DYES = [['Seafoam', '#cfe0c6'], ['Pearl', '#f3ecdc'], ['Champagne', '#d6bb8c'], ['Ocean', '#1c5a74'], ['Midnight', '#22313d'], ['Hibiscus', '#a8262b']] as const
 
 type Look = { id: string; name: string; note: string; dye: number; fabric: 'silk' | 'linen'; pieces: string[] }
 const GOLD = 'url(#gold)'
 
 // `id` matches the photo slot the host can fill for each look.
 const HERS: Look[] = [
-  { id: 'style_1', name: 'The slip', note: 'Bias-cut silk or satin, bare shoulders, gold at the wrist. The dress that does all the talking.', dye: 0, fabric: 'silk', pieces: ['Flowing resort dress', 'Gold cuff', 'Tinted sunglasses'] },
+  { id: 'style_1', name: 'The slip', note: 'Bias-cut silk, bare shoulders, nothing but gold. Wear it like you were already on your way out.', dye: 5, fabric: 'silk', pieces: ['Flowing resort dress', 'Gold cuff', 'Tinted sunglasses'] },
   { id: 'style_2', name: 'The set', note: 'Breezy linen, shirt open over a bikini top, wide-leg trousers tied low. Lisa’s own signature.', dye: 0, fabric: 'linen', pieces: ['Matching linen separates', 'Silk headscarf', 'Bikini underneath'] },
-  { id: 'style_3', name: 'The dip', note: 'A sculpted swimsuit under a sheer, floor-skimming cover-up. Sun goddess, but make it chic.', dye: 3, fabric: 'silk', pieces: ['Elegant swimsuit', 'Sheer cover-up', 'Body chain'] },
+  { id: 'style_3', name: 'The dip', note: 'A sculpted swimsuit under something sheer and floor-skimming. The sun does the rest.', dye: 4, fabric: 'silk', pieces: ['Elegant swimsuit', 'Sheer cover-up', 'Body chain'] },
   { id: 'style_4', name: 'The caftan', note: 'Yards of movement for when the breeze picks up. Slicked hair, big earrings, zero effort.', dye: 2, fabric: 'silk', pieces: ['Satin caftan', 'Statement earrings', 'Flat gold sandals'] },
 ]
 const HIS: Look[] = [
@@ -26,9 +26,10 @@ function Cloth({ look, dye, photo }: { look: Look; dye: number; photo?: string }
   if (photo) return <img src={`${photo}&w=1200`} alt={`${look.name}: ${look.pieces.join(', ').toLowerCase()}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
   return (
     <div className="absolute inset-0 transition-colors duration-700" style={{ backgroundColor: DYES[dye][1] }}>
-      <img src="/textures/silk.webp" alt="" loading="lazy" className={`absolute inset-0 h-full w-full scale-125 object-cover ${look.fabric === 'silk' ? 'opacity-75 mix-blend-hard-light' : 'opacity-35 mix-blend-hard-light'}`} style={{ rotate: `${(Number(look.id.slice(-1)) % 4) * 90}deg` }} />
+      <img src="/textures/silk.webp" alt="" loading="lazy" className={`absolute inset-0 h-full w-full scale-125 object-cover ${look.fabric === 'silk' ? 'opacity-55 mix-blend-hard-light' : 'opacity-35 mix-blend-hard-light'}`} style={{ rotate: `${(Number(look.id.slice(-1)) % 4) * 90}deg` }} />
       {look.fabric === 'linen' && <div className="absolute inset-0 mix-blend-multiply" style={{ backgroundImage: 'url(/textures/linen.webp)', backgroundSize: '520px' }} />}
       <div className="absolute inset-0 transition-colors duration-700" style={{ backgroundColor: DYES[dye][1], mixBlendMode: 'color' }} />
+      <div aria-hidden className="palm -right-[8%] -top-[4%] aspect-square w-[125%] opacity-45" />
     </div>
   )
 }
@@ -61,7 +62,7 @@ export function StyleEdit({ dressCode, photos }: { dressCode: string | null; pho
           </AnimatePresence>
         </div>
 
-        <div className="flex flex-col justify-between gap-10 bg-field p-6 sm:p-9">
+        <div className="flex min-w-0 flex-col justify-between gap-10 bg-field p-6 sm:p-9">
           <fieldset>
             <legend className="sr-only">Whose looks</legend>
             <div className="grid grid-cols-2 gap-2">
@@ -77,9 +78,9 @@ export function StyleEdit({ dressCode, photos }: { dressCode: string | null; pho
 
           {!photos[look.id] && <fieldset>
             <legend className="label">Try it in <span className="font-normal text-muted">{DYES[dye][0]}</span></legend>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               {DYES.map(([name, hex], i) => (
-                <label key={name} title={name} className="relative h-12 w-12 cursor-pointer rounded-full border border-rule ring-fg ring-offset-4 ring-offset-field has-[:checked]:ring-1 has-[:focus-visible]:ring-2" style={{ background: hex }}>
+                <label key={name} title={name} className="relative h-10 w-10 cursor-pointer sm:h-11 sm:w-11 rounded-full border border-rule ring-fg ring-offset-4 ring-offset-field has-[:checked]:ring-1 has-[:focus-visible]:ring-2" style={{ background: hex }}>
                   <input type="radio" name="dye" className="absolute inset-0 cursor-pointer opacity-0" checked={dye === i} onChange={() => setDye(i)} aria-label={name} />
                 </label>
               ))}

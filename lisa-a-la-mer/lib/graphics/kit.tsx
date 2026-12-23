@@ -10,7 +10,7 @@ import { getSiteMedia } from '../event'
 import { BUCKET } from '../media'
 import { admin } from '../supabase'
 
-export const C = { sea: '#DCE8D4', ocean: '#073F58', ivory: '#F7F3E9', gold: '#C5A572', navy: '#101B24' }
+export const C = { sea: '#DCE8D4', ocean: '#073F58', ivory: '#F7F3E9', gold: '#C5A572', navy: '#101B24', ink: '#0A0E15', heat: '#FF6F55', blush: '#FFB7A3', wine: '#5A0D1C' }
 const asset = (p: string) => readFile(path.join(process.cwd(), 'assets', p))
 
 const FONTS = [
@@ -38,8 +38,13 @@ export async function portrait(width: number, height: number, focusX: number, fo
     .extract({ left: Math.round((w - width) * focusX), top: Math.round((h - height) * focusY), width, height }).jpeg({ quality: 92 }).toBuffer())
 }
 
-export async function ocean(name: 'noon' | 'golden' | 'dusk', width: number, height: number, position = 'centre') {
-  return dataUri(await sharp(await asset(`textures/ocean-${name}.jpg`)).resize(width, height, { fit: 'cover', position }).jpeg({ quality: 90 }).toBuffer())
+export async function ocean(name: 'miami-dusk' | 'miami-night', width: number, height: number, position = 'centre') {
+  return dataUri(await sharp(await asset(`textures/${name}.jpg`)).resize(width, height, { fit: 'cover', position }).jpeg({ quality: 90 }).toBuffer())
+}
+
+/** Palm shadow, thrown from the top right corner. */
+export async function palm(size: number) {
+  return dataUri(await sharp(await asset('textures/palm.png')).resize(size, size).png({ palette: true }).toBuffer(), 'image/png')
 }
 
 export const constellation = (color = C.gold) => dataUri(Buffer.from(constellationSvg(color)), 'image/svg+xml')

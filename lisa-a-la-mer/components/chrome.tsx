@@ -8,24 +8,24 @@ const LINKS = [['#voyage', 'The voyage'], ['#dock', 'The dock'], ['#forecast', '
 export function Header({ from, to, music }: { from: string; to: string; music: string | null }) {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
-    <header className="no-print fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-navy/85 to-navy/50 text-ivory backdrop-blur-sm">
+    <header className="no-print fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-ink/90 to-ink/45 text-ivory backdrop-blur-sm">
       <div className="shell flex h-14 items-center gap-5">
         <a href="#top" className="font-display text-lg tracking-[0.04em]" aria-label="Lisa à la Mer, back to top">L<span className="italic">à</span>M</a>
         <div aria-hidden className="nums flex flex-1 items-center gap-3 text-xs text-ivory/85">
           <span className="whitespace-nowrap">{from}</span>
           <div className="relative h-px flex-1 bg-ivory/35">
-            <div className="absolute inset-x-1.5 inset-y-0"><span className="sun-run absolute left-0 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f3d9a4] shadow-[0_0_14px_4px_#c5a57299]" /></div>
+            <div className="absolute inset-x-1.5 inset-y-0"><span className="sun-run absolute left-0 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ffb199] shadow-[0_0_16px_5px_#ff6f55b3]" /></div>
           </div>
           <span className="whitespace-nowrap">{to}</span>
         </div>
         <SoundToggle track={music} />
         <button className="-mr-3 min-h-11 px-3 text-sm font-semibold" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">Menu</button>
       </div>
-      <dialog ref={dialog} className="tone-ocean m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto p-0 sm:ml-auto sm:max-w-md backdrop:bg-navy/60" onClick={(e) => { if (e.target === dialog.current || (e.target as HTMLElement).closest('a')) dialog.current?.close() }}>
+      <dialog ref={dialog} className="tone-wine m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto p-0 sm:ml-auto sm:max-w-md backdrop:bg-ink/70" onClick={(e) => { if (e.target === dialog.current || (e.target as HTMLElement).closest('a')) dialog.current?.close() }}>
         <div className="flex min-h-full flex-col px-7 pb-10 pt-3">
           <button className="ml-auto min-h-11 px-2 text-sm font-semibold" onClick={() => dialog.current?.close()}>Close</button>
           <nav aria-label="Sections" className="my-auto flex flex-col">
-            {LINKS.map(([href, label]) => <a key={href} href={href} className="py-2 font-display text-3xl hover:text-accent">{label}</a>)}
+            {LINKS.map(([href, label]) => <a key={href} href={href} className="py-2 font-display text-[2.1rem] italic hover:text-accent">{label}</a>)}
           </nav>
         </div>
       </dialog>
@@ -103,7 +103,7 @@ export function RsvpBar({ label }: { label: string }) {
   }, [])
   return (
     <div className={`no-print fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-transform duration-300 md:hidden ${show ? '' : 'translate-y-[120%]'}`} inert={!show}>
-      <a href="#rsvp" className="btn w-full !border-gold !bg-gold !text-navy shadow-[0_10px_30px_#101b2480]">{label}</a>
+      <a href="#rsvp" className="btn w-full !border-ivory !bg-ivory !text-ink shadow-[0_12px_40px_#0a0e1599]">{label}</a>
     </div>
   )
 }

@@ -7,6 +7,9 @@
   --color-gold: #c5a572;
   --color-navy: #101b24;
   --color-sand: #eadcc0;
+  --color-ink: #0a0e15;
+  --color-heat: #ff6f55;
+  --color-wine: #2a0c17;
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
@@ -24,11 +27,17 @@
 .tone-ocean { --bg: #073f58; --fg: #f7f3e9; --muted: #bfd2d2; --accent: #dcc297; --rule: #f7f3e933; --field: #0b4b68; }
 .tone-dusk { --bg: #101b24; --fg: #f7f3e9; --muted: #aab7ba; --accent: #d3b683; --rule: #f7f3e92b; --field: #1a2934; }
 
+/* The guest side: Miami from the water, sundown into night. */
+.tone-night { --bg: #0a0e15; --fg: #f7f3e9; --muted: #a9adb3; --accent: #ff8e76; --rule: #f7f3e926; --field: #151b25; }
+.tone-lagoon { --bg: #04202c; --fg: #f7f3e9; --muted: #a5babd; --accent: #ffa58f; --rule: #f7f3e929; --field: #0a2f3d; }
+.tone-wine { --bg: #2a0c17; --fg: #fbf1e8; --muted: #cfaeac; --accent: #ff9a82; --rule: #fbf1e82b; --field: #3a1522; }
+.tone-heat { --bg: #ff6f55; --fg: #1b080d; --muted: #47131a; --accent: #5a0d1c; --rule: #1b080d45; --field: #ff866f; }
+
 [class*='tone-'] { background-color: var(--bg); color: var(--fg); }
 
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
-body { background: #101b24; overflow-x: clip; }
-::selection { background: #c5a572; color: #101b24; }
+body { background: #0a0e15; overflow-x: clip; }
+::selection { background: #ff6f55; color: #1b080d; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @layer components {
@@ -46,6 +55,8 @@ body { background: #101b24; overflow-x: clip; }
   .btn:disabled { opacity: .55; cursor: default; }
   .btn-quiet { background: transparent; color: var(--fg); border-color: var(--rule); }
   .btn-quiet:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
+  .btn-heat { background: #ff6f55; border-color: #ff6f55; color: #1b080d; box-shadow: 0 10px 44px -8px #ff6f5599; }
+  .btn-heat:hover { background: #ffd9c7; border-color: #ffd9c7; color: #1b080d; }
   .link { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--accent); }
 
   .field { width: 100%; min-height: 52px; padding: .8rem 1rem; font-size: 1rem; background: var(--field); color: var(--fg); border: 1px solid var(--rule); border-radius: 2px; transition: border-color .2s; }
@@ -56,7 +67,7 @@ body { background: #101b24; overflow-x: clip; }
   textarea.field { min-height: 120px; resize: vertical; line-height: 1.6; }
   .label { display: block; font-size: .9375rem; font-weight: 600; margin-bottom: .5rem; }
   .error { color: #9b2f1f; font-size: .9375rem; font-weight: 600; }
-  .tone-ocean .error, .tone-dusk .error { color: #ffb8a8; }
+  .tone-ocean .error, .tone-dusk .error, .tone-night .error, .tone-lagoon .error, .tone-wine .error { color: #ffb8a8; }
 
   .choice { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: .75rem 1rem; border: 1px solid var(--rule); border-radius: 2px; font-weight: 600; cursor: pointer; text-align: center; background: var(--field); transition: background-color .2s, color .2s; }
   .choice:has(input:checked) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -66,6 +77,11 @@ body { background: #101b24; overflow-x: clip; }
 
 /* Ivory stationery and wax */
 .paper { background-color: #f7f3e9; background-image: linear-gradient(160deg, #ffffff80, transparent 45%, #c5a57222), url('/textures/linen.webp'); background-blend-mode: normal, soft-light; background-size: auto, 420px; }
+/* Midnight stationery, lined in hibiscus silk */
+.paper-night { background-color: #121822; background-image: linear-gradient(155deg, #ffffff14, transparent 42%, #ff6f5514), url('/textures/linen.webp'); background-blend-mode: normal, multiply; background-size: auto, 420px; }
+.lining { background: linear-gradient(#5e0f1f99, #5e0f1f99), #a3222f url('/textures/silk.webp') center / 140%; background-blend-mode: multiply, soft-light; }
+/* Palm shadows, swaying the way they do on a wall at six in the evening */
+.palm { position: absolute; pointer-events: none; background: url('/textures/palm.webp') top right / contain no-repeat; transform-origin: 100% 0; }
 .wax { background: radial-gradient(circle at 34% 28%, #ecd5a8 0%, #c5a572 38%, #98753d 78%, #7a5a2a 100%); box-shadow: 0 6px 14px #101b2459, inset 0 0 0 7px #a9854a66, inset 0 2px 5px #fff6; }
 
 /* Entrances run on scroll position in CSS, so nothing is ever hidden if scripts fail. */
@@ -73,9 +89,13 @@ body { background: #101b24; overflow-x: clip; }
   @supports (animation-timeline: view()) {
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     .drift { animation: drift linear both; animation-timeline: view(); }
+    .slow-zoom { animation: slow-zoom linear both; animation-timeline: view(); }
     .sun-run { animation: sun-run linear both; animation-timeline: scroll(root); }
   }
 }
+@media (prefers-reduced-motion: no-preference) { .palm { animation: sway 11s ease-in-out infinite alternate; } }
+@keyframes sway { from { transform: rotate(-1.6deg) skewX(-.8deg); } to { transform: rotate(2.2deg) skewX(1.2deg); } }
+@keyframes slow-zoom { from { scale: 1.16; } to { scale: 1; } }
 @keyframes rise { from { opacity: 0; translate: 0 36px; } }
 @keyframes drift { from { object-position: 50% 25%; } to { object-position: 50% 75%; } }
 @keyframes sun-run { from { left: 0; } to { left: 100%; } }

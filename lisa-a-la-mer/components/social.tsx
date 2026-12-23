@@ -145,7 +145,7 @@ export function Gallery({ items, open, after, preview, arrival }: { items: Galle
         </ul>
       ) : after && <p className="lede mt-8">No pictures yet. If you took some, Lisa would love them.</p>}
 
-      <dialog ref={dialog} onClose={() => setView(null)} onKeyDown={(e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }} className="tone-dusk m-0 h-dvh max-h-none w-screen max-w-none !bg-navy/95 p-0">
+      <dialog ref={dialog} onClose={() => setView(null)} onKeyDown={(e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }} className="tone-night m-0 h-dvh max-h-none w-screen max-w-none !bg-ink/95 p-0">
         {current && (
           <figure className="flex h-full flex-col">
             <div className="flex items-center justify-between px-4 py-2 text-sm"><figcaption className="text-muted">Shared by {current.author}</figcaption><button className="min-h-11 px-3 font-semibold" onClick={() => dialog.current?.close()}>Close</button></div>
