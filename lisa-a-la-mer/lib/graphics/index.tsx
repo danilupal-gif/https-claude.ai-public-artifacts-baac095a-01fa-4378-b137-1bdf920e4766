@@ -67,6 +67,9 @@ export async function boardingPass(e: ReadyEvent, g: { name: string; confirmatio
 export const guestPass = (e: ReadyEvent, g: Guest) =>
   boardingPass(e, { name: guestName(g), confirmation: g.confirmation_no!, token: g.pass_token })
 
+/** Two graceful lines for the shareable cards, only for what the host has filled in. */
+const hosting = (e: ReadyEvent) => [e.drinks_note && 'BYOB, so bring the bottle you love.', e.dining_note && 'We’ll dock to dine, each guest covering their own meal.'].filter((l): l is string => !!l)
+
 async function invitation(e: ReadyEvent, tall: boolean) {
   const [W, H] = [1080, tall ? 1920 : 1350]
   const photo = await portrait(W, H, tall ? 0.72 : 0.5, tall ? 0.5 : 0.12)
@@ -75,17 +78,18 @@ async function invitation(e: ReadyEvent, tall: boolean) {
       <Fill src={photo ?? (await ocean('miami-dusk', W, H))} w={W} h={H} />
       <Shade g={tall
         ? 'linear-gradient(180deg, rgba(10,14,21,.60) 0%, rgba(10,14,21,.16) 24%, rgba(10,14,21,0) 36%, rgba(10,14,21,0) 58%, rgba(10,14,21,.92) 82%, rgba(10,14,21,.98) 100%)'
-        : 'linear-gradient(180deg, rgba(10,14,21,.60) 0%, rgba(10,14,21,.14) 25%, rgba(10,14,21,0) 36%, rgba(10,14,21,0) 54%, rgba(10,14,21,.92) 80%, rgba(10,14,21,.98) 100%)'} />
+        : 'linear-gradient(180deg, rgba(10,14,21,.60) 0%, rgba(10,14,21,.14) 25%, rgba(10,14,21,0) 36%, rgba(10,14,21,0) 52%, rgba(10,14,21,.92) 77%, rgba(10,14,21,.98) 100%)'} />
       <Col position="absolute" top={tall ? 70 : 32} left={0} right={0} alignItems="center">
         <Small size={tall ? 26 : 22} color={C.ivory}>Private invitation</Small>
         <Box marginTop={tall ? 10 : 2}><Lockup size={tall ? 236 : 178} /></Box>
       </Col>
-      <Col position="absolute" bottom={tall ? 120 : 48} left={64} right={64} alignItems="center" color={C.ivory} fontFamily="Bodoni">
+      <Col position="absolute" bottom={tall ? 110 : 40} left={64} right={64} alignItems="center" color={C.ivory} fontFamily="Bodoni">
         <Box fontStyle="italic" fontSize={tall ? 46 : 38}>Born on Christmas. Celebrated in Paradise.</Box>
         <Box width={90} height={3} backgroundColor={C.heat} margin={tall ? '34px 0' : '20px 0'} />
         <Box fontSize={tall ? 62 : 54}>{longDate(e.event_date)}</Box>
         <Box fontFamily="Manrope" fontSize={tall ? 31 : 28} marginTop={14}>{`At the dock by ${clock(e.arrival_time)} sharp. Key Biscayne, Miami.`}</Box>
-        <Box fontFamily="Manrope" fontSize={tall ? 31 : 28} marginTop={6} color={C.blush}>{`RSVP by ${longDate(e.rsvp_deadline, { weekday: false })}`}</Box>
+        {hosting(e).length > 0 && <Col alignItems="center" fontStyle="italic" fontSize={tall ? 37 : 32} lineHeight={1.3} marginTop={tall ? 24 : 12}>{hosting(e).map((l) => <Box key={l}>{l}</Box>)}</Col>}
+        <Box fontFamily="Manrope" fontSize={tall ? 31 : 28} marginTop={tall ? 20 : 12} color={C.blush}>{`RSVP by ${longDate(e.rsvp_deadline, { weekday: false })}`}</Box>
       </Col>
     </Box>, W, H)
 }
@@ -126,6 +130,7 @@ async function dayOf(e: ReadyEvent) {
         <Col alignItems="center">
           <Box fontSize={66} textAlign="center" lineHeight={1.1}>The yacht waits for no one.</Box>
           <Box fontFamily="Manrope" fontSize={34} marginTop={26}>{`We set sail at ${clock(e.departure_time)}.${e.drinks_note ? ' It’s BYOB, so bring the bottle you love.' : ''}`}</Box>
+          {e.dining_note && <Box fontFamily="Manrope" fontSize={34} marginTop={8}>We’ll dock to dine, each guest covering their own meal.</Box>}
           <Box fontFamily="Manrope" fontWeight={600} fontSize={34} marginTop={34} textAlign="center" justifyContent="center" maxWidth={820}>{address(e)}</Box>
         </Col>
       </Col>

@@ -76,7 +76,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         <section className="section tone-night overflow-hidden">
           <div className="shell relative grid gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-24">
             <div>
-              <p className="font-display text-[clamp(2.5rem,6.4vw,5.5rem)] leading-[1.02] tracking-[-0.02em] text-balance">The ocean is calling, the champagne is chilling, and <em className="text-accent">Capricorn season</em> isn’t over just yet.</p>
+              <p className="font-display text-[clamp(2.5rem,6.4vw,5.5rem)] leading-[1.02] tracking-[-0.02em] text-balance">The ocean is calling, your champagne is chilling, and <em className="text-accent">Capricorn season</em> isn’t over just yet.</p>
               <div className="mt-12 lg:ml-[18%]">
                 {first && <p className="title mb-4 italic">{first},</p>}
                 <p className="lede">Join me for an intimate birthday celebration on the waters of Miami. Five hours of sunshine, beautiful views, good music, great company, and unforgettable memories as we celebrate another year of life in true Capricorn style.</p>
@@ -131,7 +131,8 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
               {[
                 { time: d.arrival, title: 'Meet at the Dock', note: undefined as string | undefined },
                 { time: d.departure, title: 'All Aboard & Departure' },
-                { time: `${d.departure}–${d.return}`, title: 'The Birthday Voyage' },
+                { time: `${d.departure}–${d.return}`, title: 'The Birthday Voyage', note: d.drinks ? 'BYOB. Bring the bottle you love.' : undefined },
+                ...(d.dining ? [{ time: 'Along the way', title: 'A Table Ashore', note: 'We dock at a restaurant and dine together, each guest covering their own meal.' }] : []),
                 ...d.itinerary,
                 { time: d.return, title: 'Return to the Marina' },
               ].map((s, i) => (
@@ -217,6 +218,7 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
               <div>
                 <h2 className="display">Your presence is requested.</h2>
                 <p className="title mt-6 italic text-accent">Kindly RSVP by {d.deadline}.</p>
+                {(d.drinks || d.dining) && <p className="lede mt-6">{[d.drinks && 'The yacht is BYOB, so bring something you love to sip.', d.dining && 'We’ll also stop at a restaurant, where each guest orders and settles their own meal.'].filter(Boolean).join(' ')}</p>}
                 <Constellation className="mt-10 hidden w-4/5 text-accent lg:block" title="The constellation Capricornus" />
               </div>
               <div className="tone-day paper self-start p-6 shadow-[0_40px_120px_-30px_#ff6f5566] sm:p-10"><Rsvp guest={d.guest} deadline={d.deadline} open={d.rsvpOpen} full={d.boatFull} contact={d.contact} preview={preview} /></div>
