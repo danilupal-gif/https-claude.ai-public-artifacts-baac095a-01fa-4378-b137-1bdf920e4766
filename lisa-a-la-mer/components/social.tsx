@@ -4,20 +4,26 @@ import { useRouter } from 'next/navigation'
 import { startTransition, useActionState, useRef, useState, type FormEvent } from 'react'
 import { requestSong, sendLetter } from '@/app/actions'
 import type { GalleryItem, InvitationData } from '@/lib/invitation'
-import type { MessageKind } from '@/lib/types'
+import { GENRES, type MessageKind } from '@/lib/types'
 import { ACCEPT_IMAGES, ACCEPT_MEDIA, uploadMedia } from './upload'
 
 export function Songs({ songs, preview }: { songs: InvitationData['songs']; preview: boolean }) {
   const [state, action, pending] = useActionState(requestSong, null)
-  const form = useRef<HTMLFormElement>(null)
+  const [genre, setGenre] = useState('')
   return (
     <div>
-      <form ref={form} action={(fd) => { if (!preview) action(fd) }}>
-        <label className="label" htmlFor="song">Request a song</label>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <input id="song" name="title" className="field" maxLength={200} placeholder="Song and artist" required />
-          <button className="btn shrink-0" disabled={pending || preview}>{pending ? 'Sending…' : 'Send request'}</button>
+      <form action={(fd) => { if (!preview) action(fd) }}>
+        <input type="hidden" name="genre" value={genre} />
+        <div role="group" aria-label="Genre, optional" className="border-t border-rule">
+          {GENRES.map((g) => (
+            <button key={g} type="button" aria-pressed={genre === g} onClick={() => setGenre(genre === g ? '' : g)} className={`flex min-h-16 w-full items-center justify-between gap-4 border-b border-rule text-left font-display text-3xl transition-[color,padding] duration-300 hover:text-accent md:text-4xl ${genre === g ? 'pl-4 italic text-accent' : ''}`}>
+              {g}<span aria-hidden className={`eq ${genre === g ? 'opacity-100' : 'opacity-0'}`}><i /><i /><i /><i /></span>
+            </button>
+          ))}
         </div>
+        <label className="label mt-8" htmlFor="song">{genre ? `Your ${genre} request` : 'Your song request'}</label>
+        <input id="song" name="title" className="field" maxLength={180} placeholder="Song and artist" required />
+        <button className="btn mt-4 w-full sm:w-auto" disabled={pending || preview}>{pending ? 'Sending…' : 'Send a song request'}</button>
         <p role="status" className={`mt-3 empty:hidden ${state?.ok ? 'font-semibold' : 'error'}`}>{state ? (state.ok ? state.message : state.error) : ''}</p>
       </form>
       {songs.length > 0 && (

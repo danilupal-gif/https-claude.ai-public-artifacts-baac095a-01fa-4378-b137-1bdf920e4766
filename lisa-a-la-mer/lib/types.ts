@@ -69,6 +69,8 @@ export type Slot = 'hero' | 'yacht' | `style_${1 | 2 | 3 | 4 | 5 | 6 | 7}` | 'ze
 export interface SiteMedia { slot: Slot; path: string; mime: string; updated_at: string }
 export type ReminderKind = 'rsvp_soon' | 'rsvp_day' | 'week_before' | 'day_before' | 'event_morning'
 export interface Reminder { kind: ReminderKind; subject: string; body: string; armed: boolean; armed_at: string | null; completed_at: string | null }
+export const GENRES = ['R&B', 'Afrobeats', 'Amapiano', 'Dancehall', 'Soulful House'] as const
+
 export interface Faq { key: string; sort: number; question: string; answer: string | null }
 
 export const guestName = (g: Pick<Guest, 'rsvp_name' | 'full_name'>) => g.rsvp_name || g.full_name

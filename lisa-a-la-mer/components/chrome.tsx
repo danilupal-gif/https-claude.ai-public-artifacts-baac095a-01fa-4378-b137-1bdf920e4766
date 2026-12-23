@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-const LINKS = [['#voyage', 'The voyage'], ['#dock', 'The dock'], ['#forecast', 'Forecast'], ['#style', 'Style'], ['#rsvp', 'RSVP'], ['#gifts', 'Gifts'], ['#music', 'Music'], ['#letters', 'Letters'], ['#gallery', 'Gallery'], ['#faq', 'Good to know']] as const
+const LINKS = [['#voyage', 'The voyage'], ['#dock', 'The dock'], ['#forecast', 'Forecast'], ['#style', 'Style'], ['#rsvp', 'RSVP'], ['#gifts', 'Gifts'], ['#music', 'Music'], ['#letters', 'Love letters'], ['#gallery', 'Gallery'], ['#faq', 'Good to know']] as const
 
 /** The day in miniature: a small sun crosses from arrival to return as you scroll. */
 export function Header({ from, to, music }: { from: string; to: string; music: string | null }) {

@@ -82,6 +82,12 @@ body { background: #0a0e15; overflow-x: clip; }
 .lining { background: linear-gradient(#5e0f1f99, #5e0f1f99), #a3222f url('/textures/silk.webp') center / 140%; background-blend-mode: multiply, soft-light; }
 /* Palm shadows, swaying the way they do on a wall at six in the evening */
 .palm { position: absolute; pointer-events: none; background: url('/textures/palm.webp') top right / contain no-repeat; transform-origin: 100% 0; }
+/* Four bars that move while a genre is chosen */
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; transition: opacity .3s; }
+.eq i { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -.5s; } .eq i:nth-child(3) { animation-delay: -.2s; } .eq i:nth-child(4) { animation-delay: -.75s; }
+@keyframes eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none; } }
 /* A sun you can hold */
 .sun-range { appearance: none; height: 48px; background: linear-gradient(#f7f3e973, #f7f3e973) center / 100% 1px no-repeat; cursor: grab; touch-action: pan-y; }
 .sun-range::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: radial-gradient(circle, #ffe9cf 0 28%, #ff8a66 62%, #ff6f55); box-shadow: 0 0 26px 8px #ff6f5599; }

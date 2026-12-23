@@ -11,7 +11,7 @@ import { emailReady } from '@/lib/env'
 import { clientIpHash, getGuest, startGuestSession } from '@/lib/session'
 import { admin } from '@/lib/supabase'
 import { clock, longDate } from '@/lib/time'
-import { firstName, guestName, type ActionResult, type Media, type RsvpStatus } from '@/lib/types'
+import { firstName, GENRES, guestName, type ActionResult, type Media, type RsvpStatus } from '@/lib/types'
 
 const SIGNED_OUT = { ok: false, error: 'Your invitation has timed out on this device. Please open your personal link again.' } as const
 const OOPS = 'Something went wrong on our side and nothing was saved. Please try again in a moment.'
@@ -99,15 +99,17 @@ export async function submitRsvp(_: unknown, form: FormData): Promise<RsvpResult
 export async function requestSong(_: unknown, form: FormData): Promise<ActionResult> {
   const active = await activeGuest()
   if (!active) return SIGNED_OUT
-  const title = String(form.get('title') ?? '').trim().slice(0, 200)
-  if (!title) return { ok: false, error: 'Tell us the song and artist.' }
+  const song = String(form.get('title') ?? '').trim().slice(0, 180)
+  if (!song) return { ok: false, error: 'Tell us the song and artist.' }
+  const genre = GENRES.find((g) => g === form.get('genre'))
+  const title = genre ? `${song} (${genre})` : song
   const db = admin()
   const { count } = await db.from('songs').select('*', { count: 'exact', head: true }).eq('guest_id', active.guest.id)
   if ((count ?? 0) >= 10) return { ok: false, error: 'That’s ten requests from you already. Save some room for everyone else!' }
   const { error } = await db.from('songs').insert({ guest_id: active.guest.id, title })
   if (error) { console.error('requestSong', error); return { ok: false, error: OOPS } }
   revalidatePath('/')
-  return { ok: true, message: `“${title}” is on its way to Lisa.` }
+  return { ok: true, message: `“${song}” is on its way to Lisa.` }
 }
 
 const letterSchema = z.object({

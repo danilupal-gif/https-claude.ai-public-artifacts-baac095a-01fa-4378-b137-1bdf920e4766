@@ -284,10 +284,12 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         <Section id="music" tone="lagoon">
           <div className="split grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div>
-              <h2 className="display"><span className="block">Good Music.</span> <span className="block">Good Energy.</span> <span className="block">Good Company.</span></h2>
+              <p className="mb-4 text-sm tracking-[0.14em] text-accent">GOOD MUSIC. GOOD ENERGY.</p>
+              <h2 className="display"><span className="block">The Lisa</span> <span className="block italic">Edit.</span></h2>
+              <p className="lede mt-6">A birthday soundtrack inspired by R&amp;B, Afrobeats, Amapiano, dancehall and soulful house. Add a song request when you RSVP and help set the vibe.</p>
               {d.playlist && <a className="btn mt-9" href={d.playlist} target="_blank" rel="noreferrer">Listen to the playlist</a>}
             </div>
-            <div><p className="lede mb-8">This is the sound of Lisa, and you’re helping write it. What has to play when we hit open water?</p><Songs songs={d.songs} preview={preview} /></div>
+            <Songs songs={d.songs} preview={preview} />
           </div>
         </Section>
 
@@ -295,8 +297,10 @@ export function Invitation({ d, weather, preview = false }: { d: InvitationData;
         <Section id="letters" tone="night">
           <div className="split grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <div>
-              <h2 className="display">Love Letters to Lisa</h2>
-              <p className="lede mt-6">Leave her something to open long after the sun goes down. Your letter is private: only Lisa and the host can read it.</p>
+              <p className="mb-4 text-sm tracking-[0.14em] text-accent">LOVE LETTERS &amp; MEMORIES</p>
+              <h2 className="display"><span className="block">For the</span> <span className="block italic">birthday girl.</span></h2>
+              <p className="lede mt-6">Leave a private birthday wish with your RSVP. Share a favorite photo before or after the celebration.</p>
+              <p className="mt-6 text-muted">{d.guest ? `Your invitation code is already in, ${firstName(d.guest.name)}. Only Lisa and the host will see what you send.` : 'Enter your invitation code to submit a private memory.'}</p>
               <p className="mt-8 font-sign text-7xl text-accent" aria-hidden>with love</p>
             </div>
             <Letters letters={d.letters} preview={preview} />
