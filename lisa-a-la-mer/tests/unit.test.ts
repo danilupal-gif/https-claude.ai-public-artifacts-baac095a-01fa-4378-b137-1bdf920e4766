@@ -7,7 +7,7 @@ import { toE164 } from '@/lib/messaging'
 import { reminderDate } from '@/lib/reminders'
 import { clock, daysBetween, longDate, zonedDate, zonedToUtc } from '@/lib/time'
 import type { EventRow } from '@/lib/types'
-import { eventHours, forecastHours, overlapping, seasonalHours, summarize, sunsetAt, type Series } from '@/lib/weather'
+import { eventHours, forecastHours, gridSeries, overlapping, seasonalHours, summarize, sunsetAt, type Series } from '@/lib/weather'
 
 const e = ready({
   event_date: '2027-01-10', arrival_time: '12:30:00', departure_time: '13:00:00', return_time: '18:00:00', rsvp_deadline: '2027-01-02',
@@ -62,6 +62,15 @@ describe('weather', () => {
     const s = seasonalHours([series('2025-01-10'), series('2026-01-10')], hours)
     expect(s[2]).toMatchObject({ time: '2 PM', temp: 74, rain: 100, uv: null })
     expect(s[3].rain).toBe(0)
+  })
+  it('reads National Weather Service spans in local time and US units', () => {
+    const span = (value: number) => ({ values: [{ validTime: '2027-01-10T17:00:00+00:00/PT2H', value }, { validTime: '2027-01-10T19:00:00+00:00/P1DT0H', value: value + 1 }] })
+    const s = gridSeries({ temperature: span(25), apparentTemperature: span(25), relativeHumidity: span(70), windSpeed: span(16.09344), windGust: span(32.18688), probabilityOfPrecipitation: span(10) }, '2027-01-10', 'America/New_York')
+    const f = forecastHours(s, hours, '2027-01-10')
+    expect(f).toHaveLength(7)
+    expect(f[0]).toMatchObject({ time: '12 PM', temp: 77, wind: 10, gust: 20, rain: 10, uv: null, code: null })
+    expect(f[2]).toMatchObject({ time: '2 PM', temp: 79, rain: 11 })
+    expect(s.temperature_2m[11]).toBeNull() // before the first span: no guess
   })
   it('knows sunset in Miami', () => expect(sunsetAt(e)).toMatch(/^5:4[678] PM$/)) // 5:47 by hand from the solar declination
   it('shows only advisories that touch our hours', () => {

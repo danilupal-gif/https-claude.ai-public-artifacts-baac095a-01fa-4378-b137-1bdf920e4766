@@ -4,13 +4,13 @@ import { Invitation } from '@/components/invitation'
 import { getEventRow, ready } from '@/lib/event'
 import { loadInvitation } from '@/lib/invitation'
 import { requireHost } from '@/lib/session'
-import { getWeather } from '@/lib/weather'
+import { getWeatherQuickly } from '@/lib/weather'
 
 export default async function Preview() {
   await requireHost('/preview')
   const event = ready(await getEventRow())
   if (!event) redirect('/host#event')
-  const [d, weather] = await Promise.all([loadInvitation(event, null), getWeather(event)])
+  const [d, weather] = await Promise.all([loadInvitation(event, null), getWeatherQuickly(event)])
   return (
     <>
       <Invitation d={d} weather={weather} preview />

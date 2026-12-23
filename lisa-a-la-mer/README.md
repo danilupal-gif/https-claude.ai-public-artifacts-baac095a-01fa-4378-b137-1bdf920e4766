@@ -47,7 +47,7 @@ Weather (Open-Meteo, National Weather Service), maps and calendars need no keys.
 - **Capacity** is enforced in the database. Seats set aside + held RSVPs + confirmed guests can never pass the limit, even if everyone replies at once. Extra yeses join a waitlist, and an open seat goes to the waitlist before a new reply.
 - **RSVPs** close at midnight Miami time at the end of the deadline day. Hosts can still make changes.
 - **Changing the date** takes the invitation offline until it is confirmed again.
-- **Weather** shows labeled ten-year averages until the event is 15 days away, then the live forecast. It refreshes every 3 hours, then hourly in the last week, then every 10 minutes from the day before.
+- **Weather** shows labeled ten-year averages until the event is 15 days away, then the live forecast. It refreshes every 3 hours, then hourly in the last week, then every 10 minutes from the day before.  If Open-Meteo is unreachable or over its shared daily limit, the final week falls back to the official National Weather Service forecast (which has no UV index). With neither, the page says so.
 - **Reminders** run daily at 13:00 UTC (8 AM Miami time in winter) and send only what a host has scheduled. No one is messaged twice.
 - **Uploads** are private, checked by content, and re-encoded on the guest's phone, which strips photo location data. Videos are uploaded as they are. Gallery items wait for host approval.
 - **Day of:** sign in to `/host` on a phone, then scan boarding passes with the normal camera to check guests in.

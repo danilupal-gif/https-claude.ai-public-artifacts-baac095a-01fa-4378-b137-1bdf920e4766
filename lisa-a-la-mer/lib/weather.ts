@@ -2,12 +2,13 @@ import 'server-only'
 import { unstable_cache } from 'next/cache'
 import { getTimes } from 'suncalc'
 import type { ReadyEvent } from './event'
-import { clockAt, daysBetween, zonedDate } from './time'
+import { clockAt, daysBetween, zonedDate, zonedToUtc } from './time'
 
 // Open-Meteo (forecast + ERA5 archive, no key needed) and the National Weather
 // Service (official marine alerts). Both are called only from the server.
 
 export const FORECAST_DAYS = 15 // Open-Meteo publishes 16 days counting today
+export type Source = 'Open-Meteo' | 'National Weather Service'
 export const EARLY_LOOK_DAYS = 7 // beyond this, hourly detail is a rough outlook
 
 export interface Hour {
@@ -19,8 +20,8 @@ export interface Summary { temp: number; tempLow: number; feels: number; rain: n
 export interface Alert { event: string; headline: string; area: string; url: string }
 
 export type Weather =
-  | { kind: 'forecast'; early: boolean; opensOn: string; hours: Hour[]; summary: Summary; sunset: string; updatedAt: string; alerts: Alert[] | null }
-  | { kind: 'seasonal'; years: [number, number]; opensOn: string; hours: Hour[]; summary: Summary; sunset: string; updatedAt: string }
+  | { kind: 'forecast'; source: Source; early: boolean; opensOn: string; hours: Hour[]; summary: Summary; sunset: string; updatedAt: string; alerts: Alert[] | null }
+  | { kind: 'seasonal'; years: [number, number]; opensOn: string; hours: Hour[]; summary: Summary; sunset: string }
   | { kind: 'unavailable'; opensOn: string; sunset: string }
 
 const VARS = ['temperature_2m', 'apparent_temperature', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m'] as const
@@ -97,18 +98,55 @@ async function fetchForecast(lat: number, lon: number, date: string, tz: string)
   return { hourly: data.hourly as Series, at: new Date().toISOString() }
 }
 
+const NWS = { 'User-Agent': 'private-event-invitation', Accept: 'application/geo+json' }
+type Layer = { values: { validTime: string; value: number | null }[] }
+
+/** The National Weather Service publishes each value for a span ("…T17:00:00+00:00/PT2H"). Spread it over local hours. */
+export function gridSeries(p: Record<string, Layer | undefined>, date: string, tz: string): Series {
+  const time = Array.from({ length: 24 }, (_, h) => `${date}T${String(h).padStart(2, '0')}:00`)
+  const read = (layer: Layer | undefined, convert = (x: number) => x) => time.map((t) => {
+    const at = zonedToUtc(date, t.slice(11), tz).getTime()
+    const hit = layer?.values.find(({ validTime }) => {
+      const [from, span] = validTime.split('/')
+      const [, d, h] = span.match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?.*)?$/) ?? []
+      const start = Date.parse(from)
+      return at >= start && at < start + (Number(d ?? 0) * 24 + Number(h ?? 0)) * 3_600_000
+    })
+    return hit?.value == null ? null : convert(hit.value)
+  })
+  const f = (c: number) => c * 1.8 + 32
+  const mph = (k: number) => k / 1.609344
+  return {
+    time, temperature_2m: read(p.temperature, f), apparent_temperature: read(p.apparentTemperature, f), relative_humidity_2m: read(p.relativeHumidity),
+    wind_speed_10m: read(p.windSpeed, mph), wind_gusts_10m: read(p.windGust, mph), precipitation_probability: read(p.probabilityOfPrecipitation),
+  } as unknown as Series
+}
+
+/** Second source for the final week, if Open-Meteo is down or over its shared daily limit. */
+async function fetchNws(lat: number, lon: number, date: string, tz: string) {
+  const point = await getJson(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`, NWS)
+  const grid = await getJson(point.properties.forecastGridData, NWS)
+  return { hourly: gridSeries(grid.properties, date, tz), at: new Date().toISOString() }
+}
+
+async function fetchPastYear(lat: number, lon: number, start: string, end: string, tz: string) {
+  const q = new URLSearchParams({
+    latitude: String(lat), longitude: String(lon), timezone: tz, start_date: start, end_date: end, ...UNITS,
+    hourly: [...VARS, 'precipitation'].join(','),
+  })
+  return (await getJson(`https://archive-api.open-meteo.com/v1/archive?${q}`)).hourly as Series
+}
+
+/** The two weeks around the date in each of the last ten years. Every year is cached alone, so a hiccup never costs more than one. */
 async function fetchSeasonal(lat: number, lon: number, date: string, tz: string) {
   const year = Number(date.slice(0, 4))
   const years = Array.from({ length: 10 }, (_, i) => year - 10 + i)
   const shift = (y: number, d: number) => new Date(Date.UTC(y, Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10)) + d)).toISOString().slice(0, 10)
-  const series = await Promise.all(years.map(async (y) => {
-    const q = new URLSearchParams({
-      latitude: String(lat), longitude: String(lon), timezone: tz, start_date: shift(y, -7), end_date: shift(y, 7), ...UNITS,
-      hourly: [...VARS, 'precipitation'].join(','),
-    })
-    return (await getJson(`https://archive-api.open-meteo.com/v1/archive?${q}`)).hourly as Series
-  }))
-  return { series, years: [years[0], years[9]] as [number, number], at: new Date().toISOString() }
+  const load = unstable_cache(fetchPastYear, ['past-year'], { revalidate: 60 * 60 * 24 * 90 })
+  const settled = await Promise.allSettled(years.map((y) => load(lat, lon, shift(y, -7), shift(y, 7), tz)))
+  const missing = settled.find((r) => r.status === 'rejected')
+  if (missing) throw missing.reason // all ten or nothing: the page names the years it averages
+  return { series: settled.map((r) => (r as PromiseFulfilledResult<Series>).value), years: [years[0], years[9]] as [number, number] }
 }
 
 export function overlapping(features: { properties: Record<string, string | null> }[], from: Date, to: Date): Alert[] {
@@ -123,10 +161,9 @@ export function overlapping(features: { properties: Record<string, string | null
 }
 
 async function fetchAlerts(lat: number, lon: number, zones: string) {
-  const headers = { 'User-Agent': 'private-event-invitation', Accept: 'application/geo+json' }
   const [marine, land] = await Promise.all([
-    getJson(`https://api.weather.gov/alerts/active?zone=${encodeURIComponent(zones)}`, headers),
-    getJson(`https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`, headers),
+    getJson(`https://api.weather.gov/alerts/active?zone=${encodeURIComponent(zones)}`, NWS),
+    getJson(`https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`, NWS),
   ])
   return [...marine.features, ...land.features] as { properties: Record<string, string | null> }[]
 }
@@ -142,20 +179,31 @@ export async function getWeather(e: ReadyEvent, now = new Date()): Promise<Weath
   if (daysOut <= FORECAST_DAYS) {
     // Refresh faster as the day approaches: 3 h, then hourly, then every 10 minutes.
     const revalidate = daysOut > EARLY_LOOK_DAYS ? 10_800 : daysOut > 1 ? 3600 : 600
-    try {
-      const { hourly, at } = await unstable_cache(fetchForecast, ['forecast'], { revalidate })(lat, lon, e.event_date, e.timezone)
-      const hours = forecastHours(hourly, wanted, e.event_date)
-      if (hours.length) {
+    const sources = [['Open-Meteo', fetchForecast], ['National Weather Service', fetchNws]] as const
+    for (const [source, load] of sources) {
+      try {
+        const { hourly, at } = await unstable_cache(load, ['forecast', source], { revalidate })(lat, lon, e.event_date, e.timezone)
+        const hours = forecastHours(hourly, wanted, e.event_date)
+        if (hours.length < wanted.length) continue // a partial day would hide the hours that matter
         const alerts = await unstable_cache(fetchAlerts, ['alerts'], { revalidate: 600 })(lat, lon, e.marine_zones)
           .then((f) => overlapping(f, e.arrivalAt, e.returnAt)).catch((err) => { console.error('alerts', err); return null })
-        return { kind: 'forecast', early: daysOut > EARLY_LOOK_DAYS, opensOn, hours, summary: summarize(hours), sunset, updatedAt: at, alerts }
-      }
-    } catch (err) { console.error('forecast', err) }
+        return { kind: 'forecast', source, early: daysOut > EARLY_LOOK_DAYS, opensOn, hours, summary: summarize(hours), sunset, updatedAt: at, alerts }
+      } catch (err) { console.error('forecast', source, err) }
+    }
   }
   try {
-    const { series, years, at } = await unstable_cache(fetchSeasonal, ['seasonal'], { revalidate: 60 * 60 * 24 * 30 })(lat, lon, e.event_date, e.timezone)
+    const { series, years } = await fetchSeasonal(lat, lon, e.event_date, e.timezone)
     const hours = seasonalHours(series, wanted)
-    if (hours.length) return { kind: 'seasonal', years, opensOn, hours, summary: summarize(hours), sunset, updatedAt: at }
+    if (hours.length) return { kind: 'seasonal', years, opensOn, hours, summary: summarize(hours), sunset }
   } catch (err) { console.error('seasonal', err) }
   return { kind: 'unavailable', opensOn, sunset }
+}
+
+/** For page loads: a slow weather service must never hold up the invitation. The page asks again once it is open. */
+export function getWeatherQuickly(e: ReadyEvent): Promise<Weather> {
+  const opensOn = new Date(Date.parse(`${e.event_date}T12:00:00Z`) - FORECAST_DAYS * 86_400_000).toISOString().slice(0, 10)
+  return Promise.race([
+    getWeather(e),
+    new Promise<Weather>((done) => setTimeout(done, 1500, { kind: 'unavailable', opensOn, sunset: sunsetAt(e) })),
+  ])
 }

@@ -29,14 +29,17 @@ export function Forecast({ initial, date, window: win, note }: { initial: Weathe
     setBusy(true)
     try { const r = await fetch('/api/weather'); if (r.ok) setW(await r.json()) } catch { /* keep the last reading; its timestamp says how old it is */ } finally { setBusy(false) }
   }, [])
+  const missing = initial.kind === 'unavailable'
   useEffect(() => {
+    const first = missing ? setTimeout(refresh, 0) : undefined
     const t = setInterval(() => { if (!document.hidden) void refresh() }, 10 * 60_000)
     const onShow = () => { if (!document.hidden) void refresh() }
     document.addEventListener('visibilitychange', onShow)
-    return () => { clearInterval(t); document.removeEventListener('visibilitychange', onShow) }
-  }, [refresh])
+    return () => { clearTimeout(first); clearInterval(t); document.removeEventListener('visibilitychange', onShow) }
+  }, [refresh, missing])
 
   const live = w.kind === 'forecast'
+  const soon = Date.parse(`${w.opensOn}T12:00:00Z`) > Date.now()
   return (
     <div>
       <div className="split grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
@@ -47,8 +50,8 @@ export function Forecast({ initial, date, window: win, note }: { initial: Weathe
           </p>
           <p className="lede mt-4">
             {live ? `${date}, ${win}, right at our dock.${w.early ? ' It sharpens up in the final week.' : ''}`
-              : w.kind === 'seasonal' ? `These are averages for the same hours in the two weeks around our date, ${w.years[0]} to ${w.years[1]}. The real forecast appears here on ${day(w.opensOn)}.`
-              : `We couldn’t reach the weather service just now. ${Date.parse(`${w.opensOn}T12:00:00Z`) > Date.now() ? `The real forecast appears here on ${day(w.opensOn)}.` : 'Please check back shortly.'}`}
+              : w.kind === 'seasonal' ? `These are averages for the same hours in the two weeks around our date, ${w.years[0]} to ${w.years[1]}. ${soon ? `The real forecast appears here on ${day(w.opensOn)}.` : 'The live forecast can’t be reached just now, so please check back shortly.'}`
+              : `We couldn’t reach the weather service just now. ${soon ? `The real forecast appears here on ${day(w.opensOn)}.` : 'Please check back shortly.'}`}
           </p>
         </div>
       </div>
@@ -73,7 +76,7 @@ export function Forecast({ initial, date, window: win, note }: { initial: Weathe
             <Stat k={live ? 'Wind' : 'Average wind'} v={`${w.summary.wind} mph`} />
             <Stat k={live ? 'Gusts' : 'Average gusts'} v={`${w.summary.gust} mph`} />
             <Stat k="Humidity" v={`${w.summary.humidity}%`} />
-            <Stat k="UV index" v={w.summary.uv === null ? '—' : String(w.summary.uv)} sub={w.summary.uv === null ? 'comes with the forecast' : uvWord(w.summary.uv)} />
+            <Stat k="UV index" v={w.summary.uv === null ? '—' : String(w.summary.uv)} sub={w.summary.uv === null ? (live ? 'not available' : 'comes with the forecast') : uvWord(w.summary.uv)} />
             <Stat k="Sunset" v={w.sunset} />
           </dl>
           <Hours hours={w.hours} live={live} />
@@ -95,9 +98,11 @@ export function Forecast({ initial, date, window: win, note }: { initial: Weathe
           <p className="mt-4 leading-relaxed">Whatever this page shows, the captain decides whether conditions are safe for boating.</p>
           {note && <p className="mt-4 font-semibold text-fg">{note}</p>}
           {live && <p className="mt-4 leading-relaxed">{w.alerts === null ? 'Marine advisories couldn’t be checked just now.' : w.alerts.length === 0 ? 'No National Weather Service advisories are posted for our hours on the water.' : ''}</p>}
-          {w.kind !== 'unavailable' && <p className="mt-6 text-sm" suppressHydrationWarning>{live ? 'Last updated' : 'Averages compiled'} {new Date(w.updatedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })} ET</p>}
+          {live && <p className="mt-6 text-sm" suppressHydrationWarning>Last updated {new Date(w.updatedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })} ET</p>}
           <button className="link mt-1 min-h-11 text-sm font-semibold text-fg" onClick={refresh} disabled={busy}>{busy ? 'Checking…' : 'Check again'}</button>
-          <p className="mt-1 text-sm">Weather data by <a className="link" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p>
+          <p className="mt-1 text-sm">Weather data by {live && w.source === 'National Weather Service'
+            ? <a className="link" href="https://www.weather.gov/mfl/" target="_blank" rel="noreferrer">National Weather Service</a>
+            : <a className="link" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>}</p>
         </div>
       </div>
     </div>
@@ -115,7 +120,7 @@ function Hours({ hours, live }: { hours: Hour[]; live: boolean }) {
         <caption className="sr-only">Hour by hour, {live ? 'forecast' : 'historical averages'}</caption>
         <thead><tr><td />{hours.map((h) => <th key={h.time} scope="col" className="pb-3 text-sm font-semibold">{h.time}</th>)}</tr></thead>
         <tbody>
-          {live && <tr><th scope="row" className="sr-only">Conditions</th>{hours.map((h) => <td key={h.time} className="pb-2"><div className="flex justify-center"><Glyph code={h.code} /></div><span className="sr-only">{describe(h.code)}</span></td>)}</tr>}
+          {live && hours.some((h) => h.code !== null) && <tr><th scope="row" className="sr-only">Conditions</th>{hours.map((h) => <td key={h.time} className="pb-2"><div className="flex justify-center"><Glyph code={h.code} /></div><span className="sr-only">{describe(h.code)}</span></td>)}</tr>}
           <Row label="Temp" big cells={hours.map((h) => `${h.temp}°`)} />
           <Row label="Feels" cells={hours.map((h) => `${h.feels}°`)} />
           <Row label="Rain" cells={hours.map((h) => `${h.rain}%`)} />

@@ -6,7 +6,7 @@ import { loadInvitation } from '@/lib/invitation'
 import { getGuest } from '@/lib/session'
 import { longDate } from '@/lib/time'
 import { firstName, guestName } from '@/lib/types'
-import { getWeather } from '@/lib/weather'
+import { getWeatherQuickly } from '@/lib/weather'
 
 export default async function Page({ searchParams }: PageProps<'/'>) {
   const [row, guest, jar, query] = await Promise.all([getEventRow(), getGuest(), cookies(), searchParams])
@@ -17,7 +17,7 @@ export default async function Page({ searchParams }: PageProps<'/'>) {
   if (!guest) {
     return <Envelope guest={null} date={date} startOpen={false} notice={query.link ? 'That link is no longer active. Enter your code, or ask the host for a new link.' : undefined} />
   }
-  const [d, weather] = await Promise.all([loadInvitation(event, guest), getWeather(event)])
+  const [d, weather] = await Promise.all([loadInvitation(event, guest), getWeatherQuickly(event)])
   return (
     <Envelope guest={firstName(guestName(guest))} date={date} startOpen={jar.has('lalm_opened')}>
       <Invitation d={d} weather={weather} />
